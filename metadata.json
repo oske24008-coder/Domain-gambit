@@ -1,0 +1,6 @@
+{
+  "name": "Anime Satranç: Domain Gambit",
+  "description": "DIO, Gojo, Sukuna, Saitama ve diğer anime karakterleriyle Stockfish motoruna karşı özel yetenekler, domain açılımları ve özelleştirilebilir satranç setiyle oynanan anime satranç oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

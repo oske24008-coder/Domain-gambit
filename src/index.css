@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body {
+    font-family: var(--font-body);
+    background-color: #0b0d13;
+    color: #f3f4f6;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes board-shake-heavy {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  15% { transform: translate3d(-8px, 6px, 0) rotate(-0.8deg); }
+  30% { transform: translate3d(8px, -6px, 0) rotate(0.8deg); }
+  45% { transform: translate3d(-6px, -4px, 0) rotate(-0.5deg); }
+  60% { transform: translate3d(6px, 4px, 0) rotate(0.4deg); }
+  75% { transform: translate3d(-3px, 2px, 0) rotate(-0.2deg); }
+}
+
+@keyframes board-shake-light {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-3px, 2px, 0); }
+  50% { transform: translate3d(3px, -2px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+@keyframes table-flip-heave {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  35% { transform: translate3d(0, -18px, 0) scale(1.08) rotate(-10deg); }
+  70% { transform: translate3d(0, -6px, 0) scale(0.96) rotate(6deg); }
+  100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+@keyframes za-warudo-invert {
+  0% { filter: invert(0) saturate(1); }
+  20% { filter: invert(0.92) hue-rotate(180deg) contrast(1.25); }
+  70% { filter: invert(0.85) sepia(0.35) contrast(1.2); }
+  100% { filter: saturate(0.45) sepia(0.28) contrast(1.08); }
+}
+
+@keyframes cutin-slide {
+  0% { opacity: 0; transform: translate3d(-56px, 0, 0) scale(0.95) skewX(-10deg); }
+  12% { opacity: 1; transform: translate3d(4px, 0, 0) scale(1.02) skewX(-8deg); }
+  20% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) skewX(-8deg); }
+  84% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) skewX(-8deg); }
+  100% { opacity: 0; transform: translate3d(48px, 0, 0) scale(0.97) skewX(-10deg); }
+}
+
+@keyframes piece-arrive {
+  0% { transform: scale3d(1.2, 0.86, 1) translate3d(0, -6px, 0); }
+  55% { transform: scale3d(0.95, 1.07, 1) translate3d(0, 1px, 0); }
+  100% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
+}
+
+@keyframes ability-target-pulse {
+  0%, 100% { transform: scale3d(0.96, 0.96, 1); opacity: 0.78; }
+  50% { transform: scale3d(1.03, 1.03, 1); opacity: 1; }
+}
+
+@keyframes check-alarm-pulse {
+  0%, 100% { opacity: 0.65; transform: scale3d(0.96, 0.96, 1); }
+  50% { opacity: 1; transform: scale3d(1.04, 1.04, 1); }
+}
+
+@keyframes marker-glow-pulse {
+  0%, 100% { opacity: 0.72; transform: scale3d(0.95, 0.95, 1); }
+  50% { opacity: 1; transform: scale3d(1.05, 1.05, 1); }
+}
+
+@keyframes selected-ring-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.animate-board-shake-heavy {
+  animation: board-shake-heavy 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-board-shake-light {
+  animation: board-shake-light 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-table-flip-heave {
+  animation: table-flip-heave 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-za-warudo {
+  animation: za-warudo-invert 700ms ease-out forwards;
+}
+
+.animate-cutin {
+  animation: cutin-slide 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-piece-arrive {
+  animation: piece-arrive 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-ability-target {
+  animation: ability-target-pulse 1.15s ease-in-out infinite;
+}
+
+.animate-check-alarm {
+  animation: check-alarm-pulse 0.95s ease-in-out infinite;
+}
+
+.animate-marker-pulse {
+  animation: marker-glow-pulse 1.8s ease-in-out infinite;
+}
+
+.animate-selected-ring {
+  animation: selected-ring-pulse 1.3s ease-in-out infinite;
+}
+
+.time-frozen-board {
+  filter: saturate(0.45) sepia(0.28) contrast(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-board-shake-heavy,
+  .animate-board-shake-light,
+  .animate-table-flip-heave,
+  .animate-za-warudo,
+  .animate-cutin,
+  .animate-piece-arrive,
+  .animate-ability-target,
+  .animate-check-alarm,
+  .animate-marker-pulse,
+  .animate-selected-ring {
+    animation: none !important;
+  }
+}
