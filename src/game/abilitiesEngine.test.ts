@@ -4191,11 +4191,11 @@ test('Wave 20 800+ Mutlak Ebediyet (800 playable / 818 total): 6 packs, 6 preset
   const { BOARD_THEMES } = await import('./characters');
   const { WAVE20_ABILITY_EFFECTS, WAVE20_CHARACTER_IDS, WAVE20_SURVIVAL_IDS } = await import('./wave20Data');
 
-  assert.equal(CHARACTER_LIST.length, 800);
-  assert.equal(Object.keys(CHARACTERS).length, 818);
+  assert.ok(CHARACTER_LIST.length >= 800);
+  assert.ok(Object.keys(CHARACTERS).length >= 818);
   assert.equal(WAVE20_CHARACTER_IDS.length, 60);
-  assert.equal(Object.keys(BOARD_THEMES).length, 19);
-  assert.equal(LAYOUT_PRESETS.length, 117);
+  assert.ok(Object.keys(BOARD_THEMES).length >= 19);
+  assert.ok(LAYOUT_PRESETS.length >= 117);
 
   // Zero missing bespoke SVG portraits across all 60 Wave 20 characters
   const avatarSrc = fs.readFileSync('src/components/CharacterAvatar.tsx', 'utf8');
@@ -4330,6 +4330,170 @@ test('Wave 20 800+ Mutlak Ebediyet (800 playable / 818 total): 6 packs, 6 preset
   // All 60 Wave 20 survival passives trigger once
   assert.equal(WAVE20_SURVIVAL_IDS.length, 60);
   for (const cid of WAVE20_SURVIVAL_IDS) {
+    const svb: BoardPlacementMap = {
+      e1: { kind: 'chess', color: 'w', type: 'k' },
+      e8: { kind: 'chess', color: 'b', type: 'k' },
+      a1: { kind: 'anime', color: 'w', characterId: cid, respawnUsed: false },
+      a6: { kind: 'chess', color: 'b', type: 'r' },
+    };
+    const cap = executeNormalMoveOnBoard(svb, 'b', 'a6', 'a1');
+    assert.equal(
+      Object.values(cap.nextBoard).some(
+        (p) => p?.kind === 'anime' && p.characterId === cid && p.respawnUsed === true
+      ),
+      true,
+      `Expected 1x survival passive for ${cid}`
+    );
+  }
+});
+
+test('Wave 21 860+ Sonsuzluk Panteonu (860 playable / 878 total): 6 packs, 6 presets, 4 move patterns, infinity_cataclysm, apex_aegis_dome, eclipse_rift_pull, transcend_warp, 22 themes, 8-tier synergy & 60 survival passives', async () => {
+  const fs = await import('node:fs');
+  const { getActiveTeamSynergy } = await import('./abilitiesEngine');
+  const { BOARD_THEMES } = await import('./characters');
+  const { WAVE21_ABILITY_EFFECTS, WAVE21_CHARACTER_IDS, WAVE21_SURVIVAL_IDS } = await import('./wave21Data');
+
+  assert.equal(CHARACTER_LIST.length, 860);
+  assert.equal(Object.keys(CHARACTERS).length, 878);
+  assert.equal(WAVE21_CHARACTER_IDS.length, 60);
+  assert.equal(Object.keys(BOARD_THEMES).length, 22);
+  assert.equal(LAYOUT_PRESETS.length, 123);
+
+  // Zero missing bespoke SVG portraits across all 60 Wave 21 characters
+  const avatarSrc = fs.readFileSync('src/components/CharacterAvatar.tsx', 'utf8');
+  for (const cid of WAVE21_CHARACTER_IDS) {
+    assert.ok(avatarSrc.includes(`case '${cid}':`), `Missing SVG portrait case for ${cid}`);
+  }
+
+  // All 6 Wave 21 presets pass validation & grant active synergy
+  for (const pid of [
+    'wave21_anime_transcend',
+    'wave21_dc_marvel_860',
+    'wave21_gaming_titans',
+    'wave21_scp_backrooms',
+    'wave21_myth_ascended',
+    'wave21_apex_860',
+  ]) {
+    const preset = LAYOUT_PRESETS.find((p) => p.id === pid);
+    assert.ok(preset, `Missing Wave 21 preset ${pid}`);
+    assert.equal(validateBoardLayout(preset!.pieces).valid, true, `Invalid Wave 21 preset ${pid}`);
+    const syn = getActiveTeamSynergy(preset!.pieces, 'w');
+    assert.ok(syn && syn.bonusCe >= 1, `Expected active synergy on ${pid}, got ${syn?.bonusCe}`);
+  }
+
+  // 8-tier Team Synergy: 18+ same-faction characters unlock +8 CE/tur
+  const tier8Board: BoardPlacementMap = {
+    e1: { kind: 'chess', color: 'w', type: 'k' },
+    e8: { kind: 'chess', color: 'b', type: 'k' },
+    a1: { kind: 'anime', color: 'w', characterId: 'saitama_serious_galaxy' },
+    b1: { kind: 'anime', color: 'w', characterId: 'boros_meteoric_burst' },
+    c1: { kind: 'anime', color: 'w', characterId: 'garou_cosmic_fear' },
+    d1: { kind: 'anime', color: 'w', characterId: 'tatsumaki_tornado' },
+    f1: { kind: 'anime', color: 'w', characterId: 'mob_100_unknown' },
+    g1: { kind: 'anime', color: 'w', characterId: 'ichigo_horn_salvation' },
+    h1: { kind: 'anime', color: 'w', characterId: 'naruto_baryon_apex' },
+    a2: { kind: 'anime', color: 'w', characterId: 'sasuke_indra_arrow' },
+    b2: { kind: 'anime', color: 'w', characterId: 'luffy_sun_god_apex' },
+    c2: { kind: 'anime', color: 'w', characterId: 'kaido_flaming_drum' },
+    d2: { kind: 'anime', color: 'w', characterId: 'yuji_shinjuku' },
+    e2: { kind: 'anime', color: 'w', characterId: 'gojo_shinjuku' },
+    f2: { kind: 'anime', color: 'w', characterId: 'gojo_hollow_infinite' },
+    g2: { kind: 'anime', color: 'w', characterId: 'sukuna_heian_apex' },
+    h2: { kind: 'anime', color: 'w', characterId: 'beerus_destroyer_apex' },
+    a3: { kind: 'anime', color: 'w', characterId: 'whis_angel_ui' },
+    b3: { kind: 'anime', color: 'w', characterId: 'goku_mui_true_860' },
+    c3: { kind: 'anime', color: 'w', characterId: 'vegeta_ultra_ego_860' },
+  };
+  assert.equal(getActiveTeamSynergy(tier8Board, 'w')?.bonusCe, 8, '18-piece Anime Gods faction should unlock +8 CE/tur');
+
+  // 4 new move patterns grant wide mobility
+  for (const cid of [
+    'goku_mui_true_860',
+    'vegeta_ultra_ego_860',
+    'ichigo_true_bankai_860',
+    'infinity_paragon_860',
+  ] as CharacterId[]) {
+    const mb: BoardPlacementMap = {
+      e1: { kind: 'chess', color: 'w', type: 'k' },
+      e8: { kind: 'chess', color: 'b', type: 'k' },
+      d4: { kind: 'anime', color: 'w', characterId: cid },
+    };
+    const moves = getLegalMovesForBoard(mb, 'w', [], 'd4');
+    assert.ok(moves.length >= 20, `Expected >= 20 legal moves for ${cid}, got ${moves.length}`);
+  }
+
+  const allW21Abilities = WAVE21_CHARACTER_IDS.flatMap((cid) =>
+    CHARACTERS[cid].abilities.map((ab) => ({ cid, ab }))
+  );
+  const findByKind = (kind: string) =>
+    allW21Abilities.find((x) => WAVE21_ABILITY_EFFECTS[x.ab.id]?.kind === kind)!;
+
+  // 1) infinity_cataclysm
+  const ic = findByKind('infinity_cataclysm');
+  assert.ok(ic, 'Expected at least one infinity_cataclysm ability');
+  const icBoard: BoardPlacementMap = {
+    e1: { kind: 'chess', color: 'w', type: 'k' },
+    e8: { kind: 'chess', color: 'b', type: 'k' },
+    d4: { kind: 'anime', color: 'w', characterId: ic.cid },
+    d7: { kind: 'chess', color: 'b', type: 'p' },
+    f7: { kind: 'chess', color: 'b', type: 'p' },
+    b5: { kind: 'chess', color: 'b', type: 'p' },
+    g5: { kind: 'chess', color: 'b', type: 'p' },
+  };
+  const icSim = simulateAbilityOnBoard(icBoard, 'd4', 'd5', ic.ab, 'w', false);
+  assert.equal(icSim.ok, true);
+  assert.equal(icSim.nextMarkers.some((m) => m.type === 'infinity_sigil'), true, 'infinity_cataclysm should place infinity_sigil');
+
+  // 2) apex_aegis_dome grants +1 counterShields + cleanse + +2 CE
+  const ad = findByKind('apex_aegis_dome');
+  assert.ok(ad, 'Expected at least one apex_aegis_dome ability');
+  const adBoard: BoardPlacementMap = {
+    e1: { kind: 'chess', color: 'w', type: 'k' },
+    e8: { kind: 'chess', color: 'b', type: 'k' },
+    d4: { kind: 'anime', color: 'w', characterId: ad.cid },
+    d2: { kind: 'anime', color: 'w', characterId: 'infinity_paragon_860', infectedTurns: 2 },
+    c3: { kind: 'chess', color: 'b', type: 'p' },
+  };
+  const adSim = simulateAbilityOnBoard(adBoard, 'd4', 'd3', ad.ab, 'w', false);
+  assert.equal(adSim.ok, true);
+  assert.equal(adSim.nextMarkers.some((m) => m.type === 'apex_dome'), true, 'apex_aegis_dome should place apex_dome marker');
+  assert.equal(adSim.nextBoard.d2?.counterShields, 1, 'apex_aegis_dome should grant +1 counterShield');
+  const adTick = tickMarkersAndInfections(adSim.nextBoard, adSim.nextMarkers, 'w');
+  assert.ok(adTick.beaconEnergyBonus >= 2, 'apex_aegis_dome should grant +2 CE');
+  assert.equal(adTick.nextBoard.d2?.infectedTurns, undefined, 'apex_aegis_dome should cleanse adjacent allies');
+
+  // 3) eclipse_rift_pull
+  const er = findByKind('eclipse_rift_pull');
+  assert.ok(er, 'Expected at least one eclipse_rift_pull ability');
+  const erBoard: BoardPlacementMap = {
+    e1: { kind: 'chess', color: 'w', type: 'k' },
+    e8: { kind: 'chess', color: 'b', type: 'k' },
+    d4: { kind: 'anime', color: 'w', characterId: er.cid },
+    c6: { kind: 'chess', color: 'b', type: 'p' },
+    e6: { kind: 'chess', color: 'b', type: 'p' },
+    f5: { kind: 'chess', color: 'b', type: 'p' },
+  };
+  const erSim = simulateAbilityOnBoard(erBoard, 'd4', 'd6', er.ab, 'w', false);
+  assert.equal(erSim.ok, true);
+  assert.equal(erSim.nextMarkers.some((m) => m.type === 'infinity_sigil'), true, 'eclipse_rift_pull should place infinity_sigil');
+
+  // 4) transcend_warp teleports + leaves apex_dome on departure
+  const tw = findByKind('transcend_warp');
+  assert.ok(tw, 'Expected at least one transcend_warp ability');
+  const twBoard: BoardPlacementMap = {
+    e1: { kind: 'chess', color: 'w', type: 'k' },
+    e8: { kind: 'chess', color: 'b', type: 'k' },
+    d4: { kind: 'anime', color: 'w', characterId: tw.cid },
+    f6: { kind: 'chess', color: 'b', type: 'p' },
+  };
+  const twSim = simulateAbilityOnBoard(twBoard, 'd4', 'e6', tw.ab, 'w', false);
+  assert.equal(twSim.ok, true);
+  assert.equal(twSim.nextBoard.e6?.kind === 'anime' && twSim.nextBoard.e6.characterId === tw.cid, true, 'transcend_warp should move caster to target');
+  assert.equal(twSim.nextMarkers.some((m) => m.type === 'apex_dome' && m.square === 'd4'), true, 'transcend_warp should leave apex_dome at departure');
+
+  // All 60 Wave 21 survival passives trigger once
+  assert.equal(WAVE21_SURVIVAL_IDS.length, 60);
+  for (const cid of WAVE21_SURVIVAL_IDS) {
     const svb: BoardPlacementMap = {
       e1: { kind: 'chess', color: 'w', type: 'k' },
       e8: { kind: 'chess', color: 'b', type: 'k' },

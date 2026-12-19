@@ -330,7 +330,11 @@ export default function App() {
         evt.vfxType === 'eternity_star_burst' ||
         evt.vfxType === 'omega_sanctuary_aura' ||
         evt.vfxType === 'oblivion_cascade_wave' ||
-        evt.vfxType === 'phase_ascension_flash'
+        evt.vfxType === 'phase_ascension_flash' ||
+        evt.vfxType === 'infinity_nova_burst' ||
+        evt.vfxType === 'apex_dome_pulse' ||
+        evt.vfxType === 'eclipse_rift_wave' ||
+        evt.vfxType === 'transcend_warp_arc'
       ) {
         triggerShake('heavy');
       } else {
@@ -2152,6 +2156,16 @@ export default function App() {
                 {markers.filter((m) => m.type === 'omega_sanctuary').length > 0 && (
                   <div className="rounded-lg border border-amber-200/70 bg-amber-950/45 px-3 py-2 text-xs text-amber-100">
                     OMEGA MABEDİ · {markers.filter((m) => m.type === 'omega_sanctuary').length} aktif mabet (+2 CE, arınma, kalkan &amp; donma)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'infinity_sigil').length > 0 && (
+                  <div className="rounded-lg border border-sky-300/70 bg-sky-950/45 px-3 py-2 text-xs text-sky-100">
+                    SONSUZLUK MÜHRÜ · {markers.filter((m) => m.type === 'infinity_sigil').length} aktif mühür (piyonu siler, rakibi kilitler)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'apex_dome').length > 0 && (
+                  <div className="rounded-lg border border-yellow-200/70 bg-cyan-950/45 px-3 py-2 text-xs text-cyan-100">
+                    APEX KUBBESİ · {markers.filter((m) => m.type === 'apex_dome').length} aktif kubbe (+2 CE, arınma, kalkan &amp; staz)
                   </div>
                 )}
                 {activeDomains

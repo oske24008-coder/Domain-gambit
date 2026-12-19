@@ -12,6 +12,7 @@ import { WAVE17_CHARACTERS, WAVE17_PRESETS } from './wave17Data';
 import { WAVE18_CHARACTERS, WAVE18_PRESETS } from './wave18Data';
 import { WAVE19_CHARACTERS, WAVE19_PRESETS } from './wave19Data';
 import { WAVE20_CHARACTERS, WAVE20_PRESETS } from './wave20Data';
+import { WAVE21_CHARACTERS, WAVE21_PRESETS } from './wave21Data';
 
 export const CHARACTERS: Record<CharacterId, AnimeCharacter> = {
   three_headed_knight: {
@@ -22291,6 +22292,7 @@ export const CHARACTERS: Record<CharacterId, AnimeCharacter> = {
   ...WAVE18_CHARACTERS,
   ...WAVE19_CHARACTERS,
   ...WAVE20_CHARACTERS,
+  ...WAVE21_CHARACTERS,
 };
 
 
@@ -22451,6 +22453,30 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
     darkSquare: '#230d0f',
     borderAccent: '#f59e0b',
     arenaBg: '#0d0506',
+  },
+  astral_sapphire: {
+    id: 'astral_sapphire',
+    name: 'Astral Safir Sonsuzluğu',
+    lightSquare: '#1e3a5f',
+    darkSquare: '#0b182c',
+    borderAccent: '#38bdf8',
+    arenaBg: '#040914',
+  },
+  imperial_obsidian: {
+    id: 'imperial_obsidian',
+    name: 'İmparatorluk Obsidyeni',
+    lightSquare: '#342c3e',
+    darkSquare: '#130f1a',
+    borderAccent: '#fde047',
+    arenaBg: '#07050b',
+  },
+  prismatic_dawn: {
+    id: 'prismatic_dawn',
+    name: 'Prizmatik Şafak Panteonu',
+    lightSquare: '#4b3b5c',
+    darkSquare: '#1f162b',
+    borderAccent: '#5eead4',
+    arenaBg: '#090612',
   },
 };
 
@@ -23960,6 +23986,7 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   ...WAVE18_PRESETS,
   ...WAVE19_PRESETS,
   ...WAVE20_PRESETS,
+  ...WAVE21_PRESETS,
 ];
 
 export const PIECE_LABELS_TR: Record<string, string> = {

@@ -30,6 +30,11 @@ import {
   WAVE20_BOSS_WEIGHT_IDS,
   WAVE20_SURVIVAL_IDS,
 } from './wave20Data';
+import {
+  WAVE21_ABILITY_EFFECTS,
+  WAVE21_BOSS_WEIGHT_IDS,
+  WAVE21_SURVIVAL_IDS,
+} from './wave21Data';
 import type {
   AbilityDefinition,
   ActiveDomain,
@@ -173,6 +178,7 @@ export const SURVIVAL_CHARACTER_IDS = new Set<CharacterId>([
   ...WAVE18_SURVIVAL_IDS,
   ...WAVE19_SURVIVAL_IDS,
   ...WAVE20_SURVIVAL_IDS,
+  ...WAVE21_SURVIVAL_IDS,
 ]);
 
 const WAVE16_BOSS_WEIGHT_SET = new Set<string>(WAVE16_BOSS_WEIGHT_IDS);
@@ -180,6 +186,7 @@ const WAVE17_BOSS_WEIGHT_SET = new Set<string>(WAVE17_BOSS_WEIGHT_IDS);
 const WAVE18_BOSS_WEIGHT_SET = new Set<string>(WAVE18_BOSS_WEIGHT_IDS);
 const WAVE19_BOSS_WEIGHT_SET = new Set<string>(WAVE19_BOSS_WEIGHT_IDS);
 const WAVE20_BOSS_WEIGHT_SET = new Set<string>(WAVE20_BOSS_WEIGHT_IDS);
+const WAVE21_BOSS_WEIGHT_SET = new Set<string>(WAVE21_BOSS_WEIGHT_IDS);
 
 export const ALL_SQUARES: Square[] = (() => {
   const list: Square[] = [];
@@ -1415,6 +1422,41 @@ function getPseudoTargetsForPiece(
       pushRay(DIAG_DIRS, 7);
       pushLeaper([
         ...KNIGHT_OFFSETS,
+        { dc: 2, dr: 0 }, { dc: -2, dr: 0 }, { dc: 0, dr: 2 }, { dc: 0, dr: -2 },
+      ]);
+      break;
+    case 'infinity_lance_move':
+      pushRay(ORTHO_DIRS, 7);
+      pushRay(DIAG_DIRS, 7);
+      pushLeaper([
+        ...KNIGHT_OFFSETS,
+        { dc: 3, dr: 1 }, { dc: 3, dr: -1 }, { dc: -3, dr: 1 }, { dc: -3, dr: -1 },
+        { dc: 1, dr: 3 }, { dc: -1, dr: 3 }, { dc: 1, dr: -3 }, { dc: -1, dr: -3 },
+      ]);
+      break;
+    case 'apex_phantom_move':
+      pushRay(DIAG_DIRS, 6);
+      pushRay(ORTHO_DIRS, 6);
+      pushLeaper([
+        { dc: 3, dr: 2 }, { dc: 3, dr: -2 }, { dc: -3, dr: 2 }, { dc: -3, dr: -2 },
+        { dc: 2, dr: 3 }, { dc: -2, dr: 3 }, { dc: 2, dr: -3 }, { dc: -2, dr: -3 },
+        { dc: 2, dr: 2 }, { dc: 2, dr: -2 }, { dc: -2, dr: 2 }, { dc: -2, dr: -2 },
+      ]);
+      break;
+    case 'pantheon_crown_move':
+      pushRay(DIAG_DIRS, 7);
+      pushRay(ORTHO_DIRS, 7);
+      pushLeaper([
+        ...KNIGHT_OFFSETS,
+        { dc: 2, dr: 0 }, { dc: -2, dr: 0 }, { dc: 0, dr: 2 }, { dc: 0, dr: -2 },
+      ]);
+      break;
+    case 'transcendent_god_move':
+      pushRay(ORTHO_DIRS, 7);
+      pushRay(DIAG_DIRS, 7);
+      pushLeaper([
+        ...KNIGHT_OFFSETS,
+        { dc: 2, dr: 2 }, { dc: 2, dr: -2 }, { dc: -2, dr: 2 }, { dc: -2, dr: -2 },
         { dc: 2, dr: 0 }, { dc: -2, dr: 0 }, { dc: 0, dr: 2 }, { dc: 0, dr: -2 },
       ]);
       break;
@@ -3174,6 +3216,40 @@ export function executeNormalMoveOnBoard(
         };
       }
     }
+    // Stepping onto Infinity Sigil (Wave 21) inflicts infinity_lock for 2 turns
+    const hitInfinitySigil = nextMarkers.find((m) => m.square === to && m.type === 'infinity_sigil' && m.owner !== turn);
+    if (hitInfinitySigil) {
+      const stepped = nextBoard[to];
+      nextMarkers = nextMarkers.filter((m) => !(m.square === to && m.type === 'infinity_sigil'));
+      if (stepped && !isClassicKing(stepped)) {
+        extraStunnedSquares.push({ square: to, turnsRemaining: 2, reason: 'infinity_lock' });
+        passiveVfx = {
+          vfxType: 'infinity_nova_burst',
+          characterId: 'infinity_paragon_860',
+          title: 'SONSUZLUK MÜHRÜ!',
+          subtitle: `${to.toUpperCase()} karesindeki rakip taş 2 tur sonsuzluk kilidine alındı!`,
+          color: '#38bdf8',
+          affectedSquares: get3x3Zone(to),
+        };
+      }
+    }
+    // Stepping onto Apex Dome (Wave 21) inflicts dome_stasis for 2 turns
+    const hitApexDome = nextMarkers.find((m) => m.square === to && m.type === 'apex_dome' && m.owner !== turn);
+    if (hitApexDome) {
+      const stepped = nextBoard[to];
+      nextMarkers = nextMarkers.filter((m) => !(m.square === to && m.type === 'apex_dome'));
+      if (stepped && !isClassicKing(stepped)) {
+        extraStunnedSquares.push({ square: to, turnsRemaining: 2, reason: 'dome_stasis' });
+        passiveVfx = {
+          vfxType: 'apex_dome_pulse',
+          characterId: 'infinity_paragon_860',
+          title: 'APEX KUBBE STAZI!',
+          subtitle: `${to.toUpperCase()} karesindeki rakip taş apex kubbesinde 2 tur donduruldu!`,
+          color: '#22d3ee',
+          affectedSquares: [to],
+        };
+      }
+    }
   }
 
   // Doctor Doom Latverian Legion Passive (6+ captures/charge -> awakened 6-sq Queen, separate from God Emperor Doom!)
@@ -4241,6 +4317,64 @@ export function getValidAbilityTargets(
       };
     }
     if (w18.kind === 'swap_strike') {
+      const pieces = ALL_SQUARES.filter((sq) => {
+        const occ = board[sq];
+        return sq !== casterSquare && occ && !isClassicKing(occ);
+      });
+      return {
+        validTargets: pieces,
+        reason: pieces.length === 0 ? 'Yer değiştirilecek taş yok.' : undefined,
+      };
+    }
+  }
+
+  const w21 = WAVE21_ABILITY_EFFECTS[ability.id];
+  if (w21) {
+    if (w21.kind === 'instant_stasis' || w21.kind === 'instant_summon') {
+      return { validTargets: [casterSquare] };
+    }
+    if (w21.kind === 'ray_3hit') {
+      const { col: cCol, row: cRow } = squareToCoords(casterSquare);
+      const targets: Square[] = [];
+      for (const d of [...ORTHO_DIRS, ...DIAG_DIRS]) {
+        for (let step = 1; step <= 7; step++) {
+          const sq = coordsToSquare(cCol + d.dc * step, cRow + d.dr * step);
+          if (sq) targets.push(sq);
+        }
+      }
+      return { validTargets: targets.length > 0 ? targets : ALL_SQUARES };
+    }
+    if (
+      w21.kind === 'infinity_cataclysm' ||
+      w21.kind === 'apex_aegis_dome' ||
+      w21.kind === 'eclipse_rift_pull' ||
+      w21.kind === 'transcend_warp' ||
+      w21.kind === 'eternity_nova' ||
+      w21.kind === 'omega_sanctuary' ||
+      w21.kind === 'oblivion_cascade' ||
+      w21.kind === 'phase_ascension' ||
+      w21.kind === 'imperial_superburst' ||
+      w21.kind === 'chrono_sanctum' ||
+      w21.kind === 'singularity_pull' ||
+      w21.kind === 'star_blink'
+    ) {
+      const empties = ALL_SQUARES.filter((sq) => sq !== casterSquare && !board[sq]);
+      return {
+        validTargets: empties,
+        reason: empties.length === 0 ? 'Boş kare bulunamadı.' : undefined,
+      };
+    }
+    if (w21.kind === 'chain_lightning' || w21.kind === 'enemy_seal') {
+      const enemies = ALL_SQUARES.filter((sq) => {
+        const occ = board[sq];
+        return occ && occ.color === enemyColor && !isClassicKing(occ);
+      });
+      return {
+        validTargets: enemies,
+        reason: enemies.length === 0 ? 'Hedeflenebilir rakip taş yok.' : undefined,
+      };
+    }
+    if (w21.kind === 'swap_strike') {
       const pieces = ALL_SQUARES.filter((sq) => {
         const occ = board[sq];
         return sq !== casterSquare && occ && !isClassicKing(occ);
@@ -5564,6 +5698,248 @@ export function simulateAbilityOnBoard(
       ok: true,
       nextBoard,
       nextTurn: keepTurnForTimeStop || grantsTimeStopMoves > 0 ? casterColor : enemyColor,
+      nextMarkers,
+      affectedSquares,
+      capturedPieces,
+      stunnedToAdd,
+      grantsTimeStopMoves: grantsTimeStopMoves > 0 ? grantsTimeStopMoves : undefined,
+      summaryText,
+    };
+  }
+
+  const w21 = WAVE21_ABILITY_EFFECTS[ability.id];
+  if (w21) {
+    const stunReason21 = w21.stunReason ?? 'infinity_lock';
+    if (w21.kind === 'infinity_cataclysm' || w21.kind === 'eternity_nova' || w21.kind === 'imperial_superburst') {
+      const { col: tCol, row: tRow } = squareToCoords(targetSquare);
+      const starSquares: Square[] = [targetSquare];
+      for (const d of ORTHO_DIRS) {
+        for (let step = 1; step <= 4; step++) {
+          const sq = coordsToSquare(tCol + d.dc * step, tRow + d.dr * step);
+          if (sq) starSquares.push(sq);
+        }
+      }
+      for (const d of DIAG_DIRS) {
+        for (let step = 1; step <= 3; step++) {
+          const sq = coordsToSquare(tCol + d.dc * step, tRow + d.dr * step);
+          if (sq) starSquares.push(sq);
+        }
+      }
+      let hits = 0;
+      const maxK = w21.maxKills ?? 4;
+      for (const sq of starSquares) {
+        affectedSquares.push(sq);
+        const occ = nextBoard[sq];
+        if (!occ || occ.color !== enemyColor || isClassicKing(occ)) continue;
+        if (hits < maxK) {
+          capturedPieces.push({ square: sq, piece: occ });
+          delete nextBoard[sq];
+          hits++;
+        } else {
+          stunnedToAdd.push({ square: sq, turnsRemaining: 2, reason: 'infinity_lock' });
+        }
+      }
+      if (!nextBoard[targetSquare]) {
+        nextMarkers = nextMarkers.filter((m) => !(m.square === targetSquare && m.type === 'infinity_sigil'));
+        nextMarkers.push({ square: targetSquare, type: 'infinity_sigil', owner: casterColor, turnsRemaining: w21.duration ?? 3 });
+      }
+      summaryText = `${ability.name}! Sonsuzluk Yıkımı ${hits} rakip taşı silip mühür bıraktı!`;
+    } else if (w21.kind === 'apex_aegis_dome' || w21.kind === 'omega_sanctuary' || w21.kind === 'chrono_sanctum') {
+      if (nextBoard[targetSquare]) {
+        return {
+          ok: false,
+          nextBoard: sourceBoard,
+          nextTurn: casterColor,
+          nextMarkers: sourceMarkers,
+          affectedSquares,
+          capturedPieces,
+          stunnedToAdd,
+          summaryText: '',
+        };
+      }
+      nextMarkers = nextMarkers.filter((m) => !(m.square === targetSquare && m.type === 'apex_dome'));
+      nextMarkers.push({ square: targetSquare, type: 'apex_dome', owner: casterColor, turnsRemaining: w21.duration ?? 4 });
+      const curCaster = nextBoard[casterSquare];
+      if (curCaster && (curCaster.infectedTurns || curCaster.soulMarkTurns || curCaster.pestilenceMarked)) {
+        nextBoard[casterSquare] = { ...curCaster, infectedTurns: undefined, soulMarkTurns: undefined, pestilenceMarked: false };
+      }
+      let shielded = 0;
+      let stunned = 0;
+      for (const zSq of get3x3Zone(targetSquare)) {
+        affectedSquares.push(zSq);
+        const occ = nextBoard[zSq];
+        if (!occ) continue;
+        if (occ.color === casterColor && occ.kind === 'anime') {
+          nextBoard[zSq] = {
+            ...occ,
+            infectedTurns: undefined,
+            soulMarkTurns: undefined,
+            pestilenceMarked: false,
+            counterShields: Math.min(3, (occ.counterShields ?? 0) + 1),
+          };
+          shielded++;
+        } else if (occ.color === enemyColor && !isClassicKing(occ) && stunned < 2) {
+          stunnedToAdd.push({ square: zSq, turnsRemaining: 2, reason: 'dome_stasis' });
+          stunned++;
+        }
+      }
+      summaryText = `${ability.name}! ${targetSquare.toUpperCase()} karesine Apex Kalkan Kubbesi kuruldu (${shielded} müttefike kalkan)!`;
+    } else if (w21.kind === 'eclipse_rift_pull' || w21.kind === 'oblivion_cascade' || w21.kind === 'singularity_pull') {
+      const zone = get5x5Zone(targetSquare);
+      let hits = 0;
+      const maxK = w21.maxKills ?? 4;
+      for (const zSq of zone) {
+        affectedSquares.push(zSq);
+        const occ = nextBoard[zSq];
+        if (!occ || occ.color !== enemyColor || isClassicKing(occ)) continue;
+        if (hits < maxK) {
+          capturedPieces.push({ square: zSq, piece: occ });
+          delete nextBoard[zSq];
+          hits++;
+        } else {
+          stunnedToAdd.push({ square: zSq, turnsRemaining: 2, reason: 'infinity_lock' });
+        }
+      }
+      if (!nextBoard[targetSquare]) {
+        nextMarkers = nextMarkers.filter((m) => !(m.square === targetSquare && m.type === 'infinity_sigil'));
+        nextMarkers.push({ square: targetSquare, type: 'infinity_sigil', owner: casterColor, turnsRemaining: w21.duration ?? 3 });
+      }
+      summaryText = `${ability.name}! 5×5 Tutulma Yarığı ${hits} rakip taşı silip sonsuzluk mührü bıraktı!`;
+    } else if (w21.kind === 'transcend_warp' || w21.kind === 'phase_ascension' || w21.kind === 'star_blink') {
+      if (nextBoard[targetSquare]) {
+        return {
+          ok: false,
+          nextBoard: sourceBoard,
+          nextTurn: casterColor,
+          nextMarkers: sourceMarkers,
+          affectedSquares,
+          capturedPieces,
+          stunnedToAdd,
+          summaryText: '',
+        };
+      }
+      nextBoard[targetSquare] = casterPiece;
+      delete nextBoard[casterSquare];
+      affectedSquares.push(casterSquare, targetSquare);
+      nextMarkers = nextMarkers.filter((m) => !(m.square === casterSquare && m.type === 'apex_dome'));
+      nextMarkers.push({ square: casterSquare, type: 'apex_dome', owner: casterColor, turnsRemaining: w21.duration ?? 4 });
+      let hits = 0;
+      const maxK = w21.maxKills ?? 2;
+      const candidates = [...new Set([...get3x3Zone(targetSquare), ...get3x3Zone(casterSquare)])];
+      for (const zSq of candidates) {
+        if (zSq === targetSquare) continue;
+        affectedSquares.push(zSq);
+        const occ = nextBoard[zSq];
+        if (occ && occ.color === enemyColor && !isClassicKing(occ) && hits < maxK) {
+          capturedPieces.push({ square: zSq, piece: occ });
+          delete nextBoard[zSq];
+          hits++;
+        }
+      }
+      summaryText = `${ability.name}! ${targetSquare.toUpperCase()} karesine Aşkın Sıçrayış yapıldı, ${hits} rakip silindi ve Apex Kubbesi bırakıldı!`;
+    } else if (w21.kind === 'chain_lightning') {
+      let hits = 0;
+      const maxK = w21.maxKills ?? 3;
+      const first = nextBoard[targetSquare];
+      if (first && first.color === enemyColor && !isClassicKing(first)) {
+        affectedSquares.push(targetSquare);
+        capturedPieces.push({ square: targetSquare, piece: first });
+        delete nextBoard[targetSquare];
+        hits++;
+      }
+      const rest = ALL_SQUARES.filter((sq) => {
+        const occ = nextBoard[sq];
+        return occ && occ.color === enemyColor && !isClassicKing(occ);
+      });
+      for (const sq of rest) {
+        if (hits >= maxK) break;
+        const occ = nextBoard[sq];
+        if (!occ) continue;
+        affectedSquares.push(sq);
+        capturedPieces.push({ square: sq, piece: occ });
+        delete nextBoard[sq];
+        hits++;
+      }
+      summaryText = `${ability.name}! Zincirleme enerji ${hits} rakip taşı vurdu!`;
+    } else if (w21.kind === 'swap_strike') {
+      const targetOcc = nextBoard[targetSquare];
+      if (!targetOcc || isClassicKing(targetOcc)) {
+        return {
+          ok: false,
+          nextBoard: sourceBoard,
+          nextTurn: casterColor,
+          nextMarkers: sourceMarkers,
+          affectedSquares,
+          capturedPieces,
+          stunnedToAdd,
+          summaryText: '',
+        };
+      }
+      nextBoard[targetSquare] = casterPiece;
+      nextBoard[casterSquare] = targetOcc;
+      affectedSquares.push(casterSquare, targetSquare);
+      if (targetOcc.color === enemyColor) {
+        stunnedToAdd.push({ square: casterSquare, turnsRemaining: 2, reason: stunReason21 });
+      }
+      summaryText = `${ability.name}! ${targetSquare.toUpperCase()} ile yer değiştirildi ve çevresi kilitlendi!`;
+    } else if (w21.kind === 'ray_3hit') {
+      const { col: cCol, row: cRow } = squareToCoords(casterSquare);
+      const { col: tCol, row: tRow } = squareToCoords(targetSquare);
+      const dc = Math.sign(tCol - cCol);
+      const dr = Math.sign(tRow - cRow);
+      let hits = 0;
+      const maxK = w21.maxKills ?? 3;
+      if (dc !== 0 || dr !== 0) {
+        for (let step = 1; step <= 7; step++) {
+          const sq = coordsToSquare(cCol + dc * step, cRow + dr * step);
+          if (!sq) break;
+          affectedSquares.push(sq);
+          const occ = nextBoard[sq];
+          if (occ && occ.color === enemyColor && !isClassicKing(occ) && hits < maxK) {
+            capturedPieces.push({ square: sq, piece: occ });
+            delete nextBoard[sq];
+            hits++;
+          }
+        }
+      }
+      summaryText = `${ability.name}! Hat kesişi ${hits} rakip taşı biçti!`;
+    } else if (w21.kind === 'enemy_seal') {
+      const occ = nextBoard[targetSquare];
+      if (occ && occ.color === enemyColor && !isClassicKing(occ)) {
+        nextBoard[targetSquare] = { ...occ, counterShields: 0 };
+        stunnedToAdd.push({ square: targetSquare, turnsRemaining: 2, reason: stunReason21 });
+        affectedSquares.push(targetSquare);
+      }
+      summaryText = `${ability.name}! ${targetSquare.toUpperCase()} karesindeki rakibin kalkanı kırıldı ve 2 tur kilitlendi!`;
+    } else if (w21.kind === 'instant_stasis') {
+      for (const sq of ALL_SQUARES) {
+        const occ = nextBoard[sq];
+        if (occ && occ.color === enemyColor && !isClassicKing(occ)) {
+          stunnedToAdd.push({ square: sq, turnsRemaining: 1, reason: stunReason21 });
+          affectedSquares.push(sq);
+        }
+      }
+      grantsTimeStopMoves = 1;
+      summaryText = `${ability.name}! Tüm rakipler 1 tur donduruldu ve +1 ek hamle kazanıldı!`;
+    } else if (w21.kind === 'instant_summon') {
+      const summonId = w21.summonId ?? 'void_shade';
+      const empties = get3x3Zone(casterSquare).filter((sq) => sq !== casterSquare && !nextBoard[sq]);
+      let spawned = 0;
+      for (const sq of empties.slice(0, 2)) {
+        nextBoard[sq] = {
+          kind: 'anime',
+          color: casterColor,
+          characterId: summonId,
+        };
+        affectedSquares.push(sq);
+        spawned++;
+      }
+      summaryText = `${ability.name}! ${spawned} dost müttefik çağrıldı!`;
+    }
+    return {
+      ok: true,
+      nextBoard,
+      nextTurn: grantsTimeStopMoves > 0 ? casterColor : enemyColor,
       nextMarkers,
       affectedSquares,
       capturedPieces,
@@ -11853,7 +12229,9 @@ export function tickMarkersAndInfections(
       m.type !== 'imperial_seal' &&
       m.type !== 'chrono_sanctum' &&
       m.type !== 'eternity_brand' &&
-      m.type !== 'omega_sanctuary'
+      m.type !== 'omega_sanctuary' &&
+      m.type !== 'infinity_sigil' &&
+      m.type !== 'apex_dome'
     ) {
       nextMarkers.push(m);
       continue;
@@ -12179,6 +12557,53 @@ export function tickMarkersAndInfections(
         });
         if (hitSq) {
           stunnedFromMarkers.push({ square: hitSq, turnsRemaining: 1, reason: 'sanctuary_freeze' });
+        }
+      }
+      const rem = (m.turnsRemaining ?? 4) - 1;
+      if (rem > 0) nextMarkers.push({ ...m, turnsRemaining: rem });
+      continue;
+    }
+    if (m.type === 'infinity_sigil') {
+      if (m.owner !== endingTurnColor) {
+        const hitSq = get3x3Zone(m.square).find((zSq) => {
+          const foe = nextBoard[zSq];
+          return foe && foe.color === endingTurnColor && !isClassicKing(foe);
+        });
+        if (hitSq) {
+          const foe = nextBoard[hitSq];
+          if (foe && foe.kind === 'chess' && foe.type === 'p') {
+            delete nextBoard[hitSq];
+          } else if (foe) {
+            stunnedFromMarkers.push({ square: hitSq, turnsRemaining: 1, reason: 'infinity_lock' });
+          }
+        }
+      }
+      const rem = (m.turnsRemaining ?? 3) - 1;
+      if (rem > 0) nextMarkers.push({ ...m, turnsRemaining: rem });
+      continue;
+    }
+    if (m.type === 'apex_dome') {
+      if (m.owner === endingTurnColor) {
+        for (const zSq of get3x3Zone(m.square)) {
+          const ally = nextBoard[zSq];
+          if (ally && ally.color === endingTurnColor) {
+            nextBoard[zSq] = {
+              ...ally,
+              infectedTurns: undefined,
+              soulMarkTurns: undefined,
+              pestilenceMarked: false,
+              counterShields: ally.kind === 'anime' ? Math.min(3, (ally.counterShields ?? 0) + 1) : ally.counterShields,
+            };
+          }
+        }
+        beaconEnergyBonus = Math.min(4, beaconEnergyBonus + 2);
+      } else {
+        const hitSq = get3x3Zone(m.square).find((zSq) => {
+          const occ = nextBoard[zSq];
+          return occ && occ.color === endingTurnColor && !isClassicKing(occ);
+        });
+        if (hitSq) {
+          stunnedFromMarkers.push({ square: hitSq, turnsRemaining: 1, reason: 'dome_stasis' });
         }
       }
       const rem = (m.turnsRemaining ?? 4) - 1;
@@ -12697,7 +13122,8 @@ function evaluateBoardMaterial(board: BoardPlacementMap): number {
           WAVE17_BOSS_WEIGHT_SET.has(cid) ||
           WAVE18_BOSS_WEIGHT_SET.has(cid) ||
           WAVE19_BOSS_WEIGHT_SET.has(cid) ||
-          WAVE20_BOSS_WEIGHT_SET.has(cid)
+          WAVE20_BOSS_WEIGHT_SET.has(cid) ||
+          WAVE21_BOSS_WEIGHT_SET.has(cid)
             ? 1250 + centerBonus
             : cid === 'void_shade' ||
               cid === 'scp_049_2' ||
@@ -13073,7 +13499,22 @@ export function getActiveTeamSynergy(board: BoardPlacementMap, color: Color): Te
   for (const d of defs) {
     const cnt = counts[d.key];
     if (cnt >= 3 && (!best || cnt > best.count)) {
-      const bonusCe = cnt >= 16 ? 7 : cnt >= 14 ? 6 : cnt >= 12 ? 5 : cnt >= 10 ? 4 : cnt >= 8 ? 3 : cnt >= 6 ? 2 : 1;
+      const bonusCe =
+        cnt >= 18
+          ? 8
+          : cnt >= 16
+            ? 7
+            : cnt >= 14
+              ? 6
+              : cnt >= 12
+                ? 5
+                : cnt >= 10
+                  ? 4
+                  : cnt >= 8
+                    ? 3
+                    : cnt >= 6
+                      ? 2
+                      : 1;
       best = {
         id: d.key,
         label: d.label,

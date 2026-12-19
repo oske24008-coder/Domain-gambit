@@ -410,6 +410,18 @@ export function AnimeVfxOverlay({
     } else if (activeEvent.vfxType === 'phase_ascension_flash') {
       spawnBurst(targetPt.x, targetPt.y, 78, '#7dd3fc', 550, 'spark');
       spawnBurst(targetPt.x, targetPt.y, 56, '#f472b6', 500, 'ring');
+    } else if (activeEvent.vfxType === 'infinity_nova_burst') {
+      spawnBurst(targetPt.x, targetPt.y, 108, '#38bdf8', 680, 'spark');
+      spawnBurst(targetPt.x, targetPt.y, 76, '#fef08a', 610, 'ring');
+    } else if (activeEvent.vfxType === 'apex_dome_pulse') {
+      spawnBurst(targetPt.x, targetPt.y, 82, '#22d3ee', 540, 'ring');
+      spawnBurst(targetPt.x, targetPt.y, 64, '#fde047', 490, 'spark');
+    } else if (activeEvent.vfxType === 'eclipse_rift_wave') {
+      spawnBurst(targetPt.x, targetPt.y, 100, '#c084fc', 640, 'shard');
+      spawnBurst(targetPt.x, targetPt.y, 72, '#fb7185', 580, 'ring');
+    } else if (activeEvent.vfxType === 'transcend_warp_arc') {
+      spawnBurst(targetPt.x, targetPt.y, 86, '#a78bfa', 580, 'spark');
+      spawnBurst(targetPt.x, targetPt.y, 60, '#5eead4', 520, 'ring');
     } else {
       spawnBurst(targetPt.x, targetPt.y, 28, activeEvent.color, 290, 'spark');
     }
@@ -472,7 +484,11 @@ export function AnimeVfxOverlay({
           activeEvent.vfxType === 'eternity_star_burst' ||
           activeEvent.vfxType === 'omega_sanctuary_aura' ||
           activeEvent.vfxType === 'oblivion_cascade_wave' ||
-          activeEvent.vfxType === 'phase_ascension_flash'
+          activeEvent.vfxType === 'phase_ascension_flash' ||
+          activeEvent.vfxType === 'infinity_nova_burst' ||
+          activeEvent.vfxType === 'apex_dome_pulse' ||
+          activeEvent.vfxType === 'eclipse_rift_wave' ||
+          activeEvent.vfxType === 'transcend_warp_arc'
         ? 1.2
         : 0.98;
 
@@ -2562,10 +2578,13 @@ export function AnimeVfxOverlay({
           activeEvent.vfxType === 'supernova_starburst' ||
           activeEvent.vfxType === 'rift_cataclysm' ||
           activeEvent.vfxType === 'imperial_star_nova' ||
-          activeEvent.vfxType === 'eternity_star_burst'
+          activeEvent.vfxType === 'eternity_star_burst' ||
+          activeEvent.vfxType === 'infinity_nova_burst'
         ) {
           ctx.fillStyle =
-            activeEvent.vfxType === 'eternity_star_burst'
+            activeEvent.vfxType === 'infinity_nova_burst'
+              ? 'rgba(56, 189, 248, 0.76)'
+              : activeEvent.vfxType === 'eternity_star_burst'
               ? 'rgba(232, 121, 249, 0.72)'
               : activeEvent.vfxType === 'imperial_star_nova'
                 ? 'rgba(251, 191, 36, 0.72)'
@@ -2582,13 +2601,16 @@ export function AnimeVfxOverlay({
           activeEvent.vfxType === 'supernova_starburst' ||
           activeEvent.vfxType === 'rift_cataclysm' ||
           activeEvent.vfxType === 'imperial_star_nova' ||
-          activeEvent.vfxType === 'eternity_star_burst'
+          activeEvent.vfxType === 'eternity_star_burst' ||
+          activeEvent.vfxType === 'infinity_nova_burst'
         ) {
           ctx.save();
           ctx.translate(targetPt.x, targetPt.y);
           ctx.rotate(Math.PI / 4);
           ctx.fillStyle =
-            activeEvent.vfxType === 'eternity_star_burst'
+            activeEvent.vfxType === 'infinity_nova_burst'
+              ? 'rgba(254, 240, 138, 0.78)'
+              : activeEvent.vfxType === 'eternity_star_burst'
               ? 'rgba(254, 240, 138, 0.72)'
               : activeEvent.vfxType === 'imperial_star_nova'
                 ? 'rgba(254, 240, 138, 0.68)'
@@ -2603,16 +2625,17 @@ export function AnimeVfxOverlay({
           activeEvent.vfxType === 'prism_kaleidoscope' ||
           activeEvent.vfxType === 'mirror_dimension_fold' ||
           activeEvent.vfxType === 'chrono_sanctum_dome' ||
-          activeEvent.vfxType === 'omega_sanctuary_aura'
+          activeEvent.vfxType === 'omega_sanctuary_aura' ||
+          activeEvent.vfxType === 'apex_dome_pulse'
         ) {
           ctx.save();
           ctx.translate(targetPt.x, targetPt.y);
           ctx.rotate(t * Math.PI * 2);
-          ctx.strokeStyle = activeEvent.vfxType === 'omega_sanctuary_aura' ? '#fef08a' : activeEvent.vfxType === 'chrono_sanctum_dome' ? '#22d3ee' : '#38bdf8';
+          ctx.strokeStyle = activeEvent.vfxType === 'apex_dome_pulse' ? '#22d3ee' : activeEvent.vfxType === 'omega_sanctuary_aura' ? '#fef08a' : activeEvent.vfxType === 'chrono_sanctum_dome' ? '#22d3ee' : '#38bdf8';
           ctx.lineWidth = 2.5;
           ctx.strokeRect(-r * 0.48, -r * 0.48, r * 0.96, r * 0.96);
           ctx.rotate(Math.PI / 4);
-          ctx.strokeStyle = activeEvent.vfxType === 'omega_sanctuary_aura' ? '#38bdf8' : activeEvent.vfxType === 'chrono_sanctum_dome' ? '#fde047' : '#f472b6';
+          ctx.strokeStyle = activeEvent.vfxType === 'apex_dome_pulse' ? '#fde047' : activeEvent.vfxType === 'omega_sanctuary_aura' ? '#38bdf8' : activeEvent.vfxType === 'chrono_sanctum_dome' ? '#fde047' : '#f472b6';
           ctx.strokeRect(-r * 0.48, -r * 0.48, r * 0.96, r * 0.96);
           ctx.restore();
         }
@@ -2624,13 +2647,17 @@ export function AnimeVfxOverlay({
           activeEvent.vfxType === 'singularity_collapse' ||
           activeEvent.vfxType === 'star_blink_arc' ||
           activeEvent.vfxType === 'oblivion_cascade_wave' ||
-          activeEvent.vfxType === 'phase_ascension_flash'
+          activeEvent.vfxType === 'phase_ascension_flash' ||
+          activeEvent.vfxType === 'eclipse_rift_wave' ||
+          activeEvent.vfxType === 'transcend_warp_arc'
         ) {
           ctx.strokeStyle =
             activeEvent.vfxType === 'hydra_maelstrom' || activeEvent.vfxType === 'aegis_sanctum_pulse'
               ? '#34d399'
-              : activeEvent.vfxType === 'singularity_collapse'
+              : activeEvent.vfxType === 'singularity_collapse' || activeEvent.vfxType === 'eclipse_rift_wave'
                 ? '#c084fc'
+                : activeEvent.vfxType === 'transcend_warp_arc'
+                  ? '#5eead4'
                 : '#38bdf8';
           ctx.lineWidth = 3.2;
           ctx.beginPath();

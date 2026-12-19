@@ -22,11 +22,13 @@ import { WAVE17_CHARACTER_IDS } from '../game/wave17Data';
 import { WAVE18_CHARACTER_IDS } from '../game/wave18Data';
 import { WAVE19_CHARACTER_IDS } from '../game/wave19Data';
 import { WAVE20_CHARACTER_IDS } from '../game/wave20Data';
+import { WAVE21_CHARACTER_IDS } from '../game/wave21Data';
 const WAVE16_CHARACTER_ID_SET = new Set<string>(WAVE16_CHARACTER_IDS);
 const WAVE17_CHARACTER_ID_SET = new Set<string>(WAVE17_CHARACTER_IDS);
 const WAVE18_CHARACTER_ID_SET = new Set<string>(WAVE18_CHARACTER_IDS);
 const WAVE19_CHARACTER_ID_SET = new Set<string>(WAVE19_CHARACTER_IDS);
 const WAVE20_CHARACTER_ID_SET = new Set<string>(WAVE20_CHARACTER_IDS);
+const WAVE21_CHARACTER_ID_SET = new Set<string>(WAVE21_CHARACTER_IDS);
 import type { BoardPlacementMap, BoardPiece, BoardThemeId, CharacterId } from '../game/types';
 import { CharacterAvatar } from './CharacterAvatar';
 import { ClassicChessPiece } from './ClassicChessPiece';
@@ -64,7 +66,7 @@ export function ChessSetEditorModal({
   const [draftThemeId, setDraftThemeId] = useState<BoardThemeId>(initialLayout.boardThemeId);
   const [activeTab, setActiveTab] = useState<'w' | 'b' | 'presets'>('w');
   const [categoryFilter, setCategoryFilter] = useState<
-    'all' | 'wave20_800' | 'omega_legends' | 'wave19_740' | 'myth_gods_apex' | 'wave18_680' | 'analog_cosmic' | 'wave17_620' | 'warhammer_scifi' | 'wave16_560' | 'scp_korku' | 'wave15_500' | 'mitoloji' | 'doom' | 'dc_cosmic' | 'gods_tier' | 'hollow_knight' | 'movie' | 'game' | 'myth_horror' | 'original' | 'anime_marvel' | 'beast' | 'survival'
+    'all' | 'wave21_860' | 'infinity_tier' | 'wave20_800' | 'omega_legends' | 'wave19_740' | 'myth_gods_apex' | 'wave18_680' | 'analog_cosmic' | 'wave17_620' | 'warhammer_scifi' | 'wave16_560' | 'scp_korku' | 'wave15_500' | 'mitoloji' | 'doom' | 'dc_cosmic' | 'gods_tier' | 'hollow_knight' | 'movie' | 'game' | 'myth_horror' | 'original' | 'anime_marvel' | 'beast' | 'survival'
   >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleLimit, setVisibleLimit] = useState(120);
@@ -501,6 +503,8 @@ export function ChessSetEditorModal({
                     {(
                       [
                         { id: 'all', label: 'Tümü' },
+                        { id: 'wave21_860', label: '860+ Sonsuzluk' },
+                        { id: 'infinity_tier', label: '860 Zirve' },
                         { id: 'wave20_800', label: '800+ Ebediyet' },
                         { id: 'omega_legends', label: '800 Zirve' },
                         { id: 'wave19_740', label: '740+ İmparatorluk' },
@@ -548,6 +552,16 @@ export function ChessSetEditorModal({
                       const s = char.series.toLowerCase();
                       const isMythHorror =
                         s.includes('mitoloji') || s.includes('korku') || s.includes('çizgi film');
+                      if (categoryFilter === 'wave21_860' && !WAVE21_CHARACTER_ID_SET.has(char.id)) return false;
+                      if (
+                        categoryFilter === 'infinity_tier' &&
+                        !char.name.includes('860') &&
+                        !char.name.includes('800') &&
+                        !char.name.includes('Paragon') &&
+                        !s.includes('860+')
+                      ) {
+                        return false;
+                      }
                       if (categoryFilter === 'wave20_800' && !WAVE20_CHARACTER_ID_SET.has(char.id)) return false;
                       if (
                         categoryFilter === 'omega_legends' &&

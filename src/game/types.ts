@@ -847,7 +847,67 @@ export type CharacterId =
   | 'error404_sans_apex'
   | 'moon_lord_apex'
   | 'calamitas_supreme_apex'
-  | 'eternal_omega_800';
+  | 'eternal_omega_800'
+  | 'goku_mui_true_860'
+  | 'vegeta_ultra_ego_860'
+  | 'ichigo_true_bankai_860'
+  | 'naruto_six_paths_860'
+  | 'sasuke_rinnegan_860'
+  | 'luffy_joyboy_860'
+  | 'zoro_king_hell_860'
+  | 'jinwoo_shadow_monarch_860'
+  | 'rimuru_void_god_860'
+  | 'anos_venuzdonoa_860'
+  | 'presence_celestial_860'
+  | 'lucifer_lightbringer_860'
+  | 'michael_demiurgos_860'
+  | 'manhattan_watchmen_860'
+  | 'cas_thought_robot_860'
+  | 'mandrakk_dax_nov_860'
+  | 'darkest_knight_860'
+  | 'perpetua_multiverse_860'
+  | 'galactus_lifebringer_860'
+  | 'knull_void_god_860'
+  | 'kratos_hope_860'
+  | 'doom_slayer_860'
+  | 'dante_sdt_860'
+  | 'vergil_alpha_omega_860'
+  | 'sephiroth_safer_860'
+  | 'alduin_world_eater_860'
+  | 'nameless_king_860'
+  | 'artorias_prime_860'
+  | 'isshin_sword_saint_860'
+  | 'radahn_starscourge_860'
+  | 'scp_3812_transcend_860'
+  | 'scp_682_leviathan_860'
+  | 'scarlet_king_860'
+  | 'scp_001_gate_860'
+  | 'scp_001_when_day_860'
+  | 'yog_sothoth_gate_860'
+  | 'azathoth_dreamer_860'
+  | 'backrooms_king_860'
+  | 'entity_096_860'
+  | 'alt_gabriel_860'
+  | 'zeus_thunder_860'
+  | 'poseidon_abyss_860'
+  | 'hades_helm_860'
+  | 'shiva_cosmic_860'
+  | 'kali_time_860'
+  | 'sun_wukong_buddha_860'
+  | 'nezha_lotus_860'
+  | 'quetzalcoatl_860'
+  | 'kronos_scythe_860'
+  | 'nyx_night_860'
+  | 'knight_shade_lord_860'
+  | 'hornet_weaver_860'
+  | 'grimm_nightmare_860'
+  | 'sans_infinity_860'
+  | 'frisk_pacifist_860'
+  | 'steve_operator_860'
+  | 'terraguy_zenith_860'
+  | 'yukari_boundary_860'
+  | 'reimu_fantasy_860'
+  | 'infinity_paragon_860';
 
 export type AbilityId = string;
 
@@ -1852,7 +1912,11 @@ export type MovePattern =
   | 'eternity_lance_move'
   | 'omega_wraith_move'
   | 'horizon_emperor_move'
-  | 'ascended_god_move';
+  | 'ascended_god_move'
+  | 'infinity_lance_move'
+  | 'apex_phantom_move'
+  | 'pantheon_crown_move'
+  | 'transcendent_god_move';
 
 export interface AbilityDefinition {
   id: AbilityId;
@@ -1984,7 +2048,11 @@ export interface AbilityDefinition {
     | 'eternity_star_burst'
     | 'omega_sanctuary_aura'
     | 'oblivion_cascade_wave'
-    | 'phase_ascension_flash';
+    | 'phase_ascension_flash'
+    | 'infinity_nova_burst'
+    | 'apex_dome_pulse'
+    | 'eclipse_rift_wave'
+    | 'transcend_warp_arc';
 }
 
 export interface AnimeCharacter {
@@ -2087,7 +2155,10 @@ export type BoardThemeId =
   | 'aurora_void'
   | 'eclipse_nebula'
   | 'celestial_pearl'
-  | 'crimson_valhalla';
+  | 'crimson_valhalla'
+  | 'astral_sapphire'
+  | 'imperial_obsidian'
+  | 'prismatic_dawn';
 
 export interface BoardTheme {
   id: BoardThemeId;
@@ -2154,7 +2225,9 @@ export interface StunnedSquare {
     | 'imperial_lock'
     | 'sanctum_stasis'
     | 'eternity_lock'
-    | 'sanctuary_freeze';
+    | 'sanctuary_freeze'
+    | 'infinity_lock'
+    | 'dome_stasis';
 }
 
 export interface BoardMarker {
@@ -2191,7 +2264,9 @@ export interface BoardMarker {
     | 'imperial_seal'
     | 'chrono_sanctum'
     | 'eternity_brand'
-    | 'omega_sanctuary';
+    | 'omega_sanctuary'
+    | 'infinity_sigil'
+    | 'apex_dome';
   owner: Color;
   turnsRemaining?: number;
 }
@@ -2276,7 +2351,13 @@ export type BossBotId =
   | 'radagon_marika_bot'
   | 'scp_001_ouroboros_bot'
   | 'odin_allfather_bot'
-  | 'eternal_omega_800_bot';
+  | 'eternal_omega_800_bot'
+  | 'goku_mui_860_bot'
+  | 'presence_celestial_860_bot'
+  | 'kratos_hope_860_bot'
+  | 'scp_3812_transcend_860_bot'
+  | 'sun_wukong_buddha_860_bot'
+  | 'infinity_paragon_860_bot';
 
 export type BotId = NormalBotId | MarvelBotId | BossBotId;
 export type BotCategory = 'normal' | 'marvel' | 'boss';

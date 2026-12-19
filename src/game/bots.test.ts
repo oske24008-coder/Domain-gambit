@@ -20,8 +20,8 @@ const ALL_EVENTS: BotDialogueEvent[] = [
 test('Normal, Marvel, and Boss bots have valid ELO/Stockfish profiles and ordering', () => {
   assert.equal(NORMAL_BOTS.length, 8);
   assert.equal(MARVEL_BOTS.length, 8);
-  assert.equal(BOSS_BOTS.length, 58);
-  assert.equal(ALL_BOTS.length, 74);
+  assert.equal(BOSS_BOTS.length, 64);
+  assert.equal(ALL_BOTS.length, 80);
 
   const seenIds = new Set<string>();
 
@@ -125,6 +125,12 @@ test('Normal, Marvel, and Boss bots have valid ELO/Stockfish profiles and orderi
   assert.equal(getBotById('scp_001_ouroboros_bot').elo, 2998);
   assert.equal(getBotById('odin_allfather_bot').elo, 2999);
   assert.equal(getBotById('eternal_omega_800_bot').elo, 3000);
+  assert.equal(getBotById('goku_mui_860_bot').elo, 2994);
+  assert.equal(getBotById('presence_celestial_860_bot').elo, 2996);
+  assert.equal(getBotById('kratos_hope_860_bot').elo, 2997);
+  assert.equal(getBotById('scp_3812_transcend_860_bot').elo, 2998);
+  assert.equal(getBotById('sun_wukong_buddha_860_bot').elo, 2999);
+  assert.equal(getBotById('infinity_paragon_860_bot').elo, 3000);
 });
 
 test('Every Normal, Marvel, and Boss bot has authentic non-empty dialogues for all events and avoids repeating previous line', () => {

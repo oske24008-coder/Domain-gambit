@@ -415,6 +415,18 @@ export function ChessBoard({
                     title={`Omega Mabedi (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe donma!)`}
                   />
                 )}
+                {marker?.type === 'infinity_sigil' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-sky-400/24 border border-sky-200/95"
+                    title={`Sonsuzluk Mührü (${marker.turnsRemaining ?? 3} tur — rakip piyonu siler, diğerlerini sonsuzluk kilidine alır!)`}
+                  />
+                )}
+                {marker?.type === 'apex_dome' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-cyan-400/24 border border-yellow-200/95"
+                    title={`Apex Kalkan Kubbesi (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe staz!)`}
+                  />
+                )}
 
                 {!piece && marker?.type === 'dark_fountain' && (
                   <div
@@ -827,6 +839,32 @@ export function ChessBoard({
                       <circle cx="32" cy="32" r="24" fill="#1e293b" fillOpacity="0.9" stroke="#fde047" strokeWidth="2.6" />
                       <path d="M20 46 H26 V41 C20 38 18 30 22 23 C26 16 38 16 42 23 C46 30 44 38 38 41 V46 H44" fill="none" stroke="#fef08a" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
                       <circle cx="32" cy="30" r="4" fill="#38bdf8" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'infinity_sigil' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Sonsuzluk Mührü"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <circle cx="32" cy="32" r="25" fill="#082f49" fillOpacity="0.92" stroke="#38bdf8" strokeWidth="2.4" />
+                      <path d="M16 32 C16 23 26 23 32 32 C38 41 48 41 48 32 C48 23 38 23 32 32 C26 41 16 41 16 32 Z" fill="none" stroke="#fef08a" strokeWidth="3.4" strokeLinecap="round" />
+                      <circle cx="32" cy="32" r="3.5" fill="#7dd3fc" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'apex_dome' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Apex Kalkan Kubbesi"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#083344" fillOpacity="0.9" stroke="#22d3ee" strokeWidth="2.5" />
+                      <polygon points="32,16 44,23 44,41 32,48 20,41 20,23" fill="none" stroke="#fde047" strokeWidth="2.2" />
+                      <circle cx="32" cy="32" r="6" fill="#fef08a" />
                     </svg>
                   </div>
                 )}

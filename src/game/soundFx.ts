@@ -790,14 +790,19 @@ class SoundEngine {
       type === 'eternity_star_burst' ||
       type === 'omega_sanctuary_aura' ||
       type === 'oblivion_cascade_wave' ||
-      type === 'phase_ascension_flash'
+      type === 'phase_ascension_flash' ||
+      type === 'infinity_nova_burst' ||
+      type === 'apex_dome_pulse' ||
+      type === 'eclipse_rift_wave' ||
+      type === 'transcend_warp_arc'
     ) {
       const freqs =
         type === 'omniversal_ascension' ||
         type === 'supernova_starburst' ||
         type === 'galaxia_vortex' ||
         type === 'imperial_star_nova' ||
-        type === 'eternity_star_burst'
+        type === 'eternity_star_burst' ||
+        type === 'infinity_nova_burst'
           ? [293.7, 440, 587.3, 880]
           : type === 'astral_obelisk_pulse' ||
               type === 'chrono_nexus_wave' ||
@@ -807,7 +812,9 @@ class SoundEngine {
               type === 'chrono_sanctum_dome' ||
               type === 'star_blink_arc' ||
               type === 'omega_sanctuary_aura' ||
-              type === 'phase_ascension_flash'
+              type === 'phase_ascension_flash' ||
+              type === 'apex_dome_pulse' ||
+              type === 'transcend_warp_arc'
             ? [329.6, 493.9, 659.3, 987.7]
             : type === 'chain_lightning_arc'
               ? [523.3, 698.5, 1046.5]
@@ -815,7 +822,8 @@ class SoundEngine {
                   type === 'eclipse_x_blast' ||
                   type === 'rift_cataclysm' ||
                   type === 'singularity_collapse' ||
-                  type === 'oblivion_cascade_wave'
+                  type === 'oblivion_cascade_wave' ||
+                  type === 'eclipse_rift_wave'
                 ? [110, 164.8, 220]
                 : type === 'hydra_maelstrom'
                   ? [92.5, 138.6, 185, 277.2]
@@ -835,7 +843,10 @@ class SoundEngine {
         type === 'star_blink_arc' ||
         type === 'eternity_star_burst' ||
         type === 'omega_sanctuary_aura' ||
-        type === 'phase_ascension_flash';
+        type === 'phase_ascension_flash' ||
+        type === 'infinity_nova_burst' ||
+        type === 'apex_dome_pulse' ||
+        type === 'transcend_warp_arc';
       for (const freq of freqs) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
