@@ -13,6 +13,9 @@ import { WAVE18_CHARACTERS, WAVE18_PRESETS } from './wave18Data';
 import { WAVE19_CHARACTERS, WAVE19_PRESETS } from './wave19Data';
 import { WAVE20_CHARACTERS, WAVE20_PRESETS } from './wave20Data';
 import { WAVE21_CHARACTERS, WAVE21_PRESETS } from './wave21Data';
+import { WAVE22_CHARACTERS, WAVE22_PRESETS } from './wave22Data';
+import { WAVE23_CHARACTERS, WAVE23_PRESETS } from './wave23Data';
+import { WAVE24_CHARACTERS, WAVE24_PRESETS } from './wave24Data';
 
 export const CHARACTERS: Record<CharacterId, AnimeCharacter> = {
   three_headed_knight: {
@@ -22293,6 +22296,9 @@ export const CHARACTERS: Record<CharacterId, AnimeCharacter> = {
   ...WAVE19_CHARACTERS,
   ...WAVE20_CHARACTERS,
   ...WAVE21_CHARACTERS,
+  ...WAVE22_CHARACTERS,
+  ...WAVE23_CHARACTERS,
+  ...WAVE24_CHARACTERS,
 };
 
 
@@ -22477,6 +22483,78 @@ export const BOARD_THEMES: Record<BoardThemeId, BoardTheme> = {
     darkSquare: '#1f162b',
     borderAccent: '#5eead4',
     arenaBg: '#090612',
+  },
+  celestial_amethyst: {
+    id: 'celestial_amethyst',
+    name: 'Göksel Ametist Tekilliği',
+    lightSquare: '#3e2b5e',
+    darkSquare: '#180f2b',
+    borderAccent: '#c084fc',
+    arenaBg: '#07040e',
+  },
+  solar_obsidian: {
+    id: 'solar_obsidian',
+    name: 'Güneş Obsidyeni Kalesi',
+    lightSquare: '#463722',
+    darkSquare: '#1a130b',
+    borderAccent: '#fde047',
+    arenaBg: '#0b0804',
+  },
+  abyssal_turquoise: {
+    id: 'abyssal_turquoise',
+    name: 'Uçurum Turkuaz Tapınağı',
+    lightSquare: '#1a474f',
+    darkSquare: '#081f24',
+    borderAccent: '#2dd4bf',
+    arenaBg: '#030c0e',
+  },
+  imperial_crimson: {
+    id: 'imperial_crimson',
+    name: 'İmparatorluk Kızıl Tutulması',
+    lightSquare: '#4b232d',
+    darkSquare: '#1d0b10',
+    borderAccent: '#fb7185',
+    arenaBg: '#0b0306',
+  },
+  astral_nebula: {
+    id: 'astral_nebula',
+    name: 'Astral Nebula Panteonu',
+    lightSquare: '#27305c',
+    darkSquare: '#0e132b',
+    borderAccent: '#38bdf8',
+    arenaBg: '#040612',
+  },
+  eternal_jade: {
+    id: 'eternal_jade',
+    name: 'Ebedi Yeşim Sunağı',
+    lightSquare: '#1f4439',
+    darkSquare: '#0a1e18',
+    borderAccent: '#4ade80',
+    arenaBg: '#030b08',
+  },
+  celestial_dawn: {
+    id: 'celestial_dawn',
+    name: 'Göksel Şafak Panteonu',
+    lightSquare: '#374166',
+    darkSquare: '#141930',
+    borderAccent: '#fde047',
+    arenaBg: '#060814',
+  },
+  quantum_obsidian: {
+    id: 'quantum_obsidian',
+    name: 'Kuantum Obsidyen Uçurumu',
+    lightSquare: '#3b2854',
+    darkSquare: '#150b24',
+    borderAccent: '#38bdf8',
+    arenaBg: '#070410',
+  },
+  milat_aurelia: {
+    id: 'milat_aurelia',
+    name: '1040+ Aurelia Tahtı',
+    lightSquare: '#4b3a24',
+    darkSquare: '#1a130a',
+    borderAccent: '#fbbf24',
+    arenaBg: '#090603',
   },
 };
 
@@ -23987,6 +24065,9 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   ...WAVE19_PRESETS,
   ...WAVE20_PRESETS,
   ...WAVE21_PRESETS,
+  ...WAVE22_PRESETS,
+  ...WAVE23_PRESETS,
+  ...WAVE24_PRESETS,
 ];
 
 export const PIECE_LABELS_TR: Record<string, string> = {

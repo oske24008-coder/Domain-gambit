@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { Dices, Play, SlidersHorizontal } from 'lucide-react';
+import { Award, Coins, Dices, Flame, Play, SlidersHorizontal, Sparkles, Trophy, Zap } from 'lucide-react';
 import titleArenaBg from '../assets/images/title_arena_bg_1796852464384.jpg';
 import { BOSS_BOTS, MARVEL_BOTS, NORMAL_BOTS, getBotById } from '../game/bots';
 import { LAYOUT_PRESETS } from '../game/characters';
+import {
+  GAME_MODES,
+  MAX_EQUIPPED_RELICS,
+  type GameModeId,
+  type RelicId,
+} from '../game/gameSystems';
 import type { BotCategory, BotId, PowerMode } from '../game/types';
 import { CharacterAvatar, NormalBotAvatar } from './CharacterAvatar';
 
@@ -11,8 +17,17 @@ interface TitleScreenProps {
   powerMode: PowerMode;
   botPowersEnabled: boolean;
   activeLayoutName: string;
+  gameMode: GameModeId;
+  equippedRelics: RelicId[];
+  careerLevel: number;
+  careerGold: number;
+  unlockedAchievementsCount: number;
+  onSelectMode: (mode: GameModeId) => void;
+  onOpenRelics: () => void;
+  onOpenCareer: () => void;
   onSelectPreset: (presetId: string) => void;
   onRandomizeSquad: () => void;
+  onQuickClash: () => void;
   onSelectBot: (botId: BotId) => void;
   onChangePowerMode: (m: PowerMode) => void;
   onToggleBotPowers: (enabled: boolean) => void;
@@ -25,8 +40,17 @@ export function TitleScreen({
   powerMode,
   botPowersEnabled,
   activeLayoutName,
+  gameMode,
+  equippedRelics,
+  careerLevel,
+  careerGold,
+  unlockedAchievementsCount,
+  onSelectMode,
+  onOpenRelics,
+  onOpenCareer,
   onSelectPreset,
   onRandomizeSquad,
+  onQuickClash,
   onSelectBot,
   onChangePowerMode,
   onToggleBotPowers,
@@ -69,67 +93,132 @@ export function TitleScreen({
       />
 
       {/* Main Content Anchored in Left Calm Negative Space */}
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-10 py-6 sm:py-8 flex flex-col justify-between min-h-[100dvh]">
-        <div className="my-auto max-w-2xl space-y-5">
-          {/* Bespoke Inline SVG Title Emblem */}
+      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-10 py-3 sm:py-4 flex flex-col justify-between min-h-[100dvh]">
+        <div className="my-auto max-w-2xl space-y-3">
+          {/* Bespoke Inline SVG Title Emblem + Quick Career / Relic Pills */}
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <svg
+                viewBox="0 0 580 110"
+                className="w-full max-w-[390px] h-auto"
+                role="img"
+                aria-label="Anime Satranç: Domain Gambit"
+              >
+                <defs>
+                  <linearGradient id="goldEmblem" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#fef08a" />
+                    <stop offset="50%" stopColor="#f59e0b" />
+                    <stop offset="100%" stopColor="#ea580c" />
+                  </linearGradient>
+                </defs>
+                {/* Crown + Slash Crest */}
+                <path
+                  d="M14 54 L26 24 L42 40 L56 16 L70 40 L86 24 L98 54 Z"
+                  fill="none"
+                  stroke="url(#goldEmblem)"
+                  strokeWidth="3.5"
+                  strokeLinejoin="round"
+                />
+                <path d="M8 62 L104 62" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
+                <text
+                  x="118"
+                  y="54"
+                  fill="#f8fafc"
+                  fontFamily="Barlow Condensed, sans-serif"
+                  fontWeight="800"
+                  fontSize="44"
+                  letterSpacing="2"
+                >
+                  ANİME SATRANÇ
+                </text>
+                <text
+                  x="120"
+                  y="82"
+                  fill="#f59e0b"
+                  fontFamily="Barlow Condensed, sans-serif"
+                  fontWeight="700"
+                  fontSize="16"
+                  letterSpacing="1.8"
+                >
+                  2.0 · KULE, YADİGÂR &amp; KAOS ARENASI
+                </text>
+              </svg>
+            </div>
+
+            <div className="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                data-testid="title-relics-btn"
+                onClick={onOpenRelics}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200 hover:bg-amber-500/25 transition-colors whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Yadigârlar ({equippedRelics.length}/{MAX_EQUIPPED_RELICS})</span>
+              </button>
+              <button
+                type="button"
+                data-testid="title-career-btn"
+                onClick={onOpenCareer}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-200 hover:bg-emerald-500/25 transition-colors whitespace-nowrap"
+              >
+                <Trophy className="w-3.5 h-3.5" />
+                <span>Sv.{careerLevel}</span>
+                <span className="text-yellow-300 font-mono-num inline-flex items-center gap-0.5">
+                  <Coins className="w-3 h-3" />
+                  {careerGold}
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-0.5 text-emerald-300 font-mono-num">
+                  <Award className="w-3 h-3" />
+                  {unlockedAchievementsCount}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* 4 Game Mode Selector Strip */}
           <div>
-            <svg
-              viewBox="0 0 580 118"
-              className="w-full max-w-[460px] h-auto"
-              role="img"
-              aria-label="Anime Satranç: Domain Gambit"
-            >
-              <defs>
-                <linearGradient id="goldEmblem" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#fef08a" />
-                  <stop offset="50%" stopColor="#f59e0b" />
-                  <stop offset="100%" stopColor="#ea580c" />
-                </linearGradient>
-              </defs>
-              {/* Crown + Slash Crest */}
-              <path
-                d="M14 54 L26 24 L42 40 L56 16 L70 40 L86 24 L98 54 Z"
-                fill="none"
-                stroke="url(#goldEmblem)"
-                strokeWidth="3.5"
-                strokeLinejoin="round"
-              />
-              <path d="M8 62 L104 62" stroke="#f59e0b" strokeWidth="3" strokeLinecap="round" />
-              <text
-                x="118"
-                y="54"
-                fill="#f8fafc"
-                fontFamily="Barlow Condensed, sans-serif"
-                fontWeight="800"
-                fontSize="44"
-                letterSpacing="2"
-              >
-                ANİME SATRANÇ
-              </text>
-              <text
-                x="120"
-                y="84"
-                fill="#f59e0b"
-                fontFamily="Barlow Condensed, sans-serif"
-                fontWeight="700"
-                fontSize="17"
-                letterSpacing="1.8"
-              >
-                NORMAL BOTLAR · ANİME & VİDEO EFSANELERİ
-              </text>
-            </svg>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-              Kulüp ve büyükusta satranç botlarına karşı Üç Başlı At, Keskin Nişancı Şah, Canavar Fil, Azrail ve diğer efsane taşlarla klasik satranç oynayın.
-            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" data-testid="mode-selector-grid">
+              {GAME_MODES.map((m) => {
+                const active = gameMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    data-mode-id={m.id}
+                    onClick={() => onSelectMode(m.id)}
+                    className={`rounded-xl border px-2.5 py-2 text-left transition-all ${
+                      active
+                        ? 'bg-[#1d2336] shadow-md'
+                        : 'border-white/10 bg-[#141927]/90 hover:border-white/30'
+                    }`}
+                    style={
+                      active
+                        ? { borderColor: m.accentColor, boxShadow: `0 0 0 1px ${m.accentColor}55` }
+                        : undefined
+                    }
+                  >
+                    <div
+                      className="text-[9px] font-mono-num font-extrabold uppercase tracking-wider flex items-center gap-1"
+                      style={{ color: m.accentColor }}
+                    >
+                      {m.id === 'chaos_arena' && <Flame className="w-2.5 h-2.5" />}
+                      <span>{m.badge}</span>
+                    </div>
+                    <div className="text-xs font-bold text-white truncate mt-0.5">{m.name}</div>
+                    <div className="text-[10px] text-slate-400 truncate">{m.tagline}</div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Match Configuration Controls */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             {/* Quick Mode / Board Layout Preset */}
             <div>
               <label
                 htmlFor="title-preset-select"
-                className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5"
+                className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
               >
                 Tahta Düzeni & Evren Modu
               </label>
@@ -222,8 +311,8 @@ export function TitleScreen({
               )}
 
               <div
-                className={`grid grid-cols-1 sm:grid-cols-2 gap-2 ${
-                  botCategory === 'boss' ? 'max-h-[310px] overflow-y-auto pr-1' : ''
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-1.5 ${
+                  botCategory === 'boss' ? 'max-h-[250px] overflow-y-auto pr-1' : ''
                 }`}
                 data-testid="bot-selection-grid"
               >
@@ -350,23 +439,31 @@ export function TitleScreen({
           </div>
 
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 pt-1">
             <button
               type="button"
               data-start="true"
               onClick={onStartGame}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-3 text-xs sm:text-[13px] font-bold text-slate-950 shadow-lg hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>Oyuna Başla</span>
+              <span>
+                {gameMode === 'boss_rush'
+                  ? 'Kuleye Başla'
+                  : gameMode === 'chaos_arena'
+                  ? 'Kaosa Gir'
+                  : gameMode === 'quest_duel'
+                  ? 'Görevli Başla'
+                  : 'Oyuna Başla'}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={onOpenEditor}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#151a29]/90 px-5 py-3.5 text-sm font-semibold text-white hover:border-white/40 hover:bg-[#1c2336] transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-[#151a29]/90 px-3.5 py-3 text-xs sm:text-[13px] font-semibold text-white hover:border-white/40 hover:bg-[#1c2336] transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
-              <SlidersHorizontal className="w-4 h-4" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Satranç Setini Düzenle</span>
             </button>
 
@@ -374,17 +471,27 @@ export function TitleScreen({
               type="button"
               data-testid="title-random-squad"
               onClick={onRandomizeSquad}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/15 px-4 py-3.5 text-sm font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-500/25 transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/15 px-3.5 py-3 text-xs sm:text-[13px] font-semibold text-sky-200 hover:border-sky-400/60 hover:bg-sky-500/25 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
-              <Dices className="w-4 h-4" />
+              <Dices className="w-3.5 h-3.5" />
               <span>Rastgele Kadro</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="title-quick-clash"
+              onClick={onQuickClash}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/15 px-3.5 py-3 text-xs sm:text-[13px] font-semibold text-fuchsia-200 hover:border-fuchsia-400/70 hover:bg-fuchsia-500/25 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+            >
+              <Zap className="w-3.5 h-3.5" />
+              <span>Rastgele Düello</span>
             </button>
           </div>
         </div>
 
         {/* Flat Single-Line Control Hint */}
-        <div className="pt-4 text-xs text-slate-400">
-          Taş Seç: Tıkla veya Dokun · Özel Güçler: Seçili taşın altında açılır · Başlat: Enter / Space
+        <div className="pt-2 text-xs text-slate-400">
+          {GAME_MODES.find((m) => m.id === gameMode)?.description}
         </div>
       </main>
     </div>

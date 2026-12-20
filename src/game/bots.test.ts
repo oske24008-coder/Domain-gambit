@@ -20,8 +20,8 @@ const ALL_EVENTS: BotDialogueEvent[] = [
 test('Normal, Marvel, and Boss bots have valid ELO/Stockfish profiles and ordering', () => {
   assert.equal(NORMAL_BOTS.length, 8);
   assert.equal(MARVEL_BOTS.length, 8);
-  assert.equal(BOSS_BOTS.length, 64);
-  assert.equal(ALL_BOTS.length, 80);
+  assert.equal(BOSS_BOTS.length, 82);
+  assert.equal(ALL_BOTS.length, 98);
 
   const seenIds = new Set<string>();
 
@@ -52,7 +52,7 @@ test('Normal, Marvel, and Boss bots have valid ELO/Stockfish profiles and orderi
     assert.equal(boss.category, 'boss');
     assert.ok(boss.characterId);
     assert.ok(CHARACTERS[boss.characterId], `Boss ${boss.id} references missing characterId ${boss.characterId}`);
-    assert.ok(boss.elo >= 2000 && boss.elo <= 3000);
+    assert.ok(boss.elo >= 2000 && boss.elo <= 3050);
     assert.ok(boss.skill >= 15 && boss.skill <= 20);
     assert.ok(boss.depth >= 8 && boss.depth <= 14);
     assert.ok(boss.moveTimeMs >= 500);
@@ -131,6 +131,24 @@ test('Normal, Marvel, and Boss bots have valid ELO/Stockfish profiles and orderi
   assert.equal(getBotById('scp_3812_transcend_860_bot').elo, 2998);
   assert.equal(getBotById('sun_wukong_buddha_860_bot').elo, 2999);
   assert.equal(getBotById('infinity_paragon_860_bot').elo, 3000);
+  assert.equal(getBotById('saitama_limitless_920_bot').elo, 2995);
+  assert.equal(getBotById('beyonder_supreme_920_bot').elo, 2996);
+  assert.equal(getBotById('malenia_goddess_920_bot').elo, 2997);
+  assert.equal(getBotById('azathoth_waking_920_bot').elo, 2998);
+  assert.equal(getBotById('odin_rune_920_bot').elo, 2999);
+  assert.equal(getBotById('singularity_sovereign_920_bot').elo, 3000);
+  assert.equal(getBotById('goku_true_omni_980_bot').elo, 2995);
+  assert.equal(getBotById('lucifer_morningstar_980_bot').elo, 2996);
+  assert.equal(getBotById('kratos_hope_980_bot').elo, 2997);
+  assert.equal(getBotById('scarlet_king_980_bot').elo, 2998);
+  assert.equal(getBotById('zeus_olympus_980_bot').elo, 2999);
+  assert.equal(getBotById('infinity_sovereign_980_bot').elo, 3000);
+  assert.equal(getBotById('goku_cosmic_milat_1040_bot').elo, 3005);
+  assert.equal(getBotById('lucifer_milat_dawn_1040_bot').elo, 3012);
+  assert.equal(getBotById('kratos_milat_sparta_1040_bot').elo, 3020);
+  assert.equal(getBotById('scarlet_king_milat_1040_bot').elo, 3030);
+  assert.equal(getBotById('zeus_milat_thunder_1040_bot').elo, 3040);
+  assert.equal(getBotById('transcendent_emperor_1040_bot').elo, 3050);
 });
 
 test('Every Normal, Marvel, and Boss bot has authentic non-empty dialogues for all events and avoids repeating previous line', () => {

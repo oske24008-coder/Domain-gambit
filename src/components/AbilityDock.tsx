@@ -37,6 +37,8 @@ interface AbilityDockProps {
   activeAbility: AbilityDefinition | null;
   playerColor: Color;
   playerEnergy: number;
+  energyCap?: number;
+  freeAbilityReady?: boolean;
   powerMode: PowerMode;
   cooldowns: Record<string, number>;
   markers: BoardMarker[];
@@ -56,6 +58,8 @@ export function AbilityDock({
   activeAbility,
   playerColor,
   playerEnergy,
+  energyCap = 10,
+  freeAbilityReady = false,
   powerMode,
   cooldowns,
   markers,
@@ -100,7 +104,7 @@ export function AbilityDock({
           </div>
         </div>
         <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono-num text-amber-300 shrink-0">
-          <span>{powerMode === 'unlimited' ? '∞ CE' : `${playerEnergy}/10 CE`}</span>
+          <span>{powerMode === 'unlimited' ? '∞ CE' : `${playerEnergy}/${energyCap} CE`}</span>
         </div>
       </div>
     );
@@ -255,9 +259,16 @@ export function AbilityDock({
             <span>İptal</span>
           </button>
         ) : (
-          <span className="text-xs font-mono-num text-amber-300 whitespace-nowrap shrink-0">
-            {powerMode === 'unlimited' ? '∞ Enerji' : `${playerEnergy}/10 CE`}
-          </span>
+          <div className="flex flex-col items-end shrink-0">
+            <span className="text-xs font-mono-num text-amber-300 whitespace-nowrap">
+              {powerMode === 'unlimited' ? '∞ Enerji' : `${playerEnergy}/${energyCap} CE`}
+            </span>
+            {freeAbilityReady && powerMode !== 'unlimited' && (
+              <span className="text-[10px] font-bold text-rose-300 whitespace-nowrap">
+                İlk Güç: 0 CE
+              </span>
+            )}
+          </div>
         )}
       </div>
 

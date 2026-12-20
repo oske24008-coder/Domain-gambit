@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Color } from 'chess.js';
-import { Crown, Pause, Play, RotateCcw, Home } from 'lucide-react';
+import { Award, Coins, Crown, Pause, Play, RotateCcw, Home, Sparkles } from 'lucide-react';
 import { PIECE_LABELS_TR } from '../game/characters';
+import type { AchievementDef } from '../game/gameSystems';
 import type { CharacterId, NormalBotId } from '../game/types';
 import { CharacterAvatar, NormalBotAvatar } from './CharacterAvatar';
 import { ClassicChessPiece } from './ClassicChessPiece';
@@ -117,6 +118,13 @@ export function GameOverModal({
   botNormalAvatarVariant,
   botElo,
   botQuote,
+  xpEarned,
+  goldEarned,
+  leveledUp,
+  newAchievements,
+  towerFloor,
+  towerTotalFloors,
+  onNextTowerFloor,
   onRestart,
   onGoTitle,
 }: {
@@ -132,11 +140,24 @@ export function GameOverModal({
   botNormalAvatarVariant?: NormalBotId;
   botElo?: number;
   botQuote?: string;
+  xpEarned?: number;
+  goldEarned?: number;
+  leveledUp?: boolean;
+  newAchievements?: AchievementDef[];
+  towerFloor?: number | null;
+  towerTotalFloors?: number;
+  onNextTowerFloor?: () => void;
   onRestart: () => void;
   onGoTitle: () => void;
 }) {
   const isPlayerWin = winner === 'w';
   const isDraw = winner === 'draw';
+  const canAdvanceTower =
+    isPlayerWin &&
+    typeof towerFloor === 'number' &&
+    typeof towerTotalFloors === 'number' &&
+    towerFloor < towerTotalFloors &&
+    typeof onNextTowerFloor === 'function';
 
   return (
     <div
@@ -200,16 +221,59 @@ export function GameOverModal({
           </div>
         </div>
 
+        {(typeof xpEarned === 'number' || (newAchievements && newAchievements.length > 0)) && (
+          <div className="rounded-xl border border-emerald-400/30 bg-emerald-950/25 p-3 text-left space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num">
+              <span className="inline-flex items-center gap-1 font-bold text-emerald-300">
+                <Sparkles className="w-3.5 h-3.5" />+{xpEarned ?? 0} XP {leveledUp ? '· SEVİYE ATLADIN!' : ''}
+              </span>
+              <span className="inline-flex items-center gap-1 font-bold text-yellow-300">
+                <Coins className="w-3.5 h-3.5" />+{goldEarned ?? 0} Altın
+              </span>
+            </div>
+            {newAchievements && newAchievements.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {newAchievements.map((ach) => (
+                  <span
+                    key={ach.id}
+                    className="inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold"
+                    style={{
+                      borderColor: `${ach.color}66`,
+                      backgroundColor: `${ach.color}20`,
+                      color: ach.color,
+                    }}
+                  >
+                    <Award className="w-3 h-3" />
+                    {ach.name}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button
-            type="button"
-            data-start="true"
-            onClick={onRestart}
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors min-h-[46px]"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Tekrar Oyna</span>
-          </button>
+          {canAdvanceTower ? (
+            <button
+              type="button"
+              data-testid="tower-next-floor-btn"
+              onClick={onNextTowerFloor}
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-purple-500 px-5 py-3 text-sm font-bold text-white hover:bg-purple-400 transition-colors min-h-[46px]"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Yadigâr Seç · Kat {(towerFloor ?? 1) + 1}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-start="true"
+              onClick={onRestart}
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors min-h-[46px]"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>Tekrar Oyna</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onGoTitle}

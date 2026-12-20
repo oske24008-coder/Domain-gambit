@@ -10953,6 +10953,726 @@ function CustomCharacterSvgModel({
       const a = color === 'w' ? '#38bdf8' : '#fef08a';
       return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#040818" /><circle cx="50" cy="48" r="44" fill="none" stroke={a} strokeWidth="3" strokeDasharray="10 3" /><polygon points="50,2 60,24 84,22 66,40 76,64 50,50 24,64 34,40 16,22 40,24" fill="#38bdf8" opacity="0.45" /><path d="M16 96 L28 56 L72 56 L84 96 Z" fill="#0f172a" stroke="#fef08a" strokeWidth="2.8" /><circle cx="50" cy="48" r="24" fill="#09090b" stroke="#38bdf8" strokeWidth="2.8" /><text x="50" y="54" textAnchor="middle" fill="#fef08a" fontSize="14" fontWeight="900">860+</text></svg>);
     }
+    case 'saitama_limitless_920': {
+      const a = color === 'w' ? '#fde047' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1204" /><circle cx="50" cy="48" r="42" fill="none" stroke={a} strokeWidth="2.6" strokeDasharray="9 3" /><circle cx="50" cy="44" r="20" fill="#fef3c7" stroke="#b45309" strokeWidth="2.2" /><path d="M40 42 H46 M54 42 H60" stroke="#09090b" strokeWidth="2.6" /><path d="M22 96 L34 66 L66 66 L78 96 Z" fill="#fde047" stroke="#dc2626" strokeWidth="2.8" /></svg>);
+    }
+    case 'garou_zero_920': {
+      const a = color === 'w' ? '#c084fc' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#070516" /><circle cx="50" cy="48" r="38" fill="none" stroke={a} strokeWidth="2.4" /><polygon points="26,34 38,10 50,24 62,10 74,34" fill="#18181b" stroke={a} strokeWidth="2" /><circle cx="50" cy="48" r="16" fill="#09090b" stroke="#38bdf8" strokeWidth="2.2" /><circle cx="44" cy="46" r="2.8" fill="#fef08a" /><circle cx="56" cy="46" r="2.8" fill="#38bdf8" /><path d="M22 96 L32 64 L68 64 L78 96 Z" fill="#1e1b4b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'mob_psycho_920': {
+      const a = color === 'w' ? '#38bdf8' : '#f472b6';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050d1e" /><circle cx="50" cy="46" r="36" fill="none" stroke={a} strokeWidth="2.2" strokeDasharray="5 4" /><circle cx="50" cy="46" r="18" fill="#09090b" stroke={a} strokeWidth="2.2" /><circle cx="43" cy="46" r="3.4" fill="#f8fafc" /><circle cx="57" cy="46" r="3.4" fill="#f8fafc" /><path d="M24 96 L34 66 L66 66 L76 96 Z" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'gilgamesh_ea_920': {
+      const a = color === 'w' ? '#fbbf24' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1004" /><polygon points="14,82 86,14 90,22 22,88" fill="#dc2626" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="46" r="16" fill="#fef3c7" stroke="#92400e" strokeWidth="2" /><polygon points="32,26 42,10 50,22 58,10 68,26" fill={a} /><path d="M20 96 L32 62 L68 62 L80 96 Z" fill="#d97706" stroke="#fef08a" strokeWidth="2.4" /></svg>);
+    }
+    case 'saber_excalibur_920': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0a1628" /><rect x="47" y="6" width="6" height="44" fill={a} /><circle cx="50" cy="48" r="16" fill="#fef08a" stroke="#1e3a8a" strokeWidth="2" /><path d="M22 96 L32 64 L68 64 L78 96 Z" fill="#1d4ed8" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'aizen_transcend_920': {
+      const a = color === 'w' ? '#a855f7' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#10061e" /><circle cx="50" cy="48" r="36" fill="none" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="46" r="16" fill="#f8fafc" stroke="#581c87" strokeWidth="2" /><circle cx="50" cy="68" r="5" fill="#38bdf8" stroke="#f8fafc" strokeWidth="1.5" /><path d="M22 96 L32 64 L68 64 L78 96 Z" fill="#e2e8f0" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'yhwach_almighty_920': {
+      const a = color === 'w' ? '#f8fafc' : '#94a3b8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#08080e" /><circle cx="38" cy="34" r="5" fill={a} /><circle cx="62" cy="34" r="5" fill={a} /><circle cx="50" cy="24" r="5" fill={a} /><circle cx="50" cy="48" r="17" fill="#09090b" stroke={a} strokeWidth="2.4" /><path d="M18 96 L30 62 L70 62 L82 96 Z" fill="#f8fafc" stroke="#09090b" strokeWidth="2.4" /></svg>);
+    }
+    case 'madara_infinite_920': {
+      const a = color === 'w' ? '#ef4444' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#18050b" /><circle cx="50" cy="24" r="14" fill="#ef4444" stroke={a} strokeWidth="2" /><circle cx="50" cy="48" r="16" fill="#e2e8f0" stroke="#7f1d1d" strokeWidth="2" /><circle cx="50" cy="40" r="3" fill={a} /><path d="M18 96 L30 62 L70 62 L82 96 Z" fill="#991b1b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'kaguya_rabbit_920': {
+      const a = color === 'w' ? '#f8fafc' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#100818" /><polygon points="34,36 28,8 44,28 56,28 72,8 66,36" fill={a} stroke="#1e293b" strokeWidth="1.8" /><circle cx="50" cy="48" r="16" fill="#f1f5f9" stroke="#475569" strokeWidth="2" /><circle cx="50" cy="38" r="3.4" fill="#ef4444" /><path d="M22 96 L32 64 L68 64 L78 96 Z" fill="#e2e8f0" stroke="#a855f7" strokeWidth="2.2" /></svg>);
+    }
+    case 'hashirama_sage_920': {
+      const a = color === 'w' ? '#22c55e' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06160c" /><circle cx="50" cy="46" r="38" fill="none" stroke={a} strokeWidth="2.4" strokeDasharray="6 4" /><circle cx="50" cy="46" r="16" fill="#fde68a" stroke="#78350f" strokeWidth="2" /><circle cx="50" cy="38" r="2.8" fill="#166534" /><path d="M20 96 L32 62 L68 62 L80 96 Z" fill="#991b1b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'beyonder_supreme_920': {
+      const a = color === 'w' ? '#e2e8f0' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061020" /><polygon points="50,4 64,28 92,32 70,50 76,78 50,64 24,78 30,50 8,32 36,28" fill={a} opacity="0.28" /><circle cx="50" cy="46" r="17" fill="#f8fafc" stroke={a} strokeWidth="2.6" /><path d="M20 96 L32 62 L68 62 L80 96 Z" fill="#0f172a" stroke={a} strokeWidth="2.6" /></svg>);
+    }
+    case 'toaa_radiant_920': {
+      const a = color === 'w' ? '#fef08a' : '#f59e0b';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1204" /><circle cx="50" cy="46" r="40" fill="#fef08a" fillOpacity="0.22" stroke={a} strokeWidth="3" /><circle cx="50" cy="46" r="16" fill="#ffffff" stroke="#d97706" strokeWidth="2.4" /><path d="M20 96 L34 62 L66 62 L80 96 Z" fill="#f59e0b" stroke="#fef08a" strokeWidth="2.6" /></svg>);
+    }
+    case 'living_tribunal_920': {
+      const a = color === 'w' ? '#fbbf24' : '#60a5fa';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#100e1c" /><circle cx="32" cy="46" r="12" fill="#d97706" stroke={a} strokeWidth="2" /><circle cx="68" cy="46" r="12" fill="#d97706" stroke={a} strokeWidth="2" /><circle cx="50" cy="42" r="16" fill="#fef08a" stroke="#92400e" strokeWidth="2.2" /><path d="M18 96 L30 62 L70 62 L82 96 Z" fill="#1e3a8a" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'eternity_cosmic_920': {
+      const a = color === 'w' ? '#38bdf8' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050718" /><circle cx="50" cy="48" r="38" fill="#1e1b4b" stroke={a} strokeWidth="2.8" /><circle cx="36" cy="36" r="3" fill="#fef08a" /><circle cx="64" cy="40" r="2.5" fill="#38bdf8" /><circle cx="50" cy="54" r="16" fill="#09090b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'infinity_cosmic_920': {
+      const a = color === 'w' ? '#22d3ee' : '#f472b6';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#08061a" /><path d="M22 48 C22 30 42 30 50 48 C58 66 78 66 78 48 C78 30 58 30 50 48 C42 66 22 66 22 48 Z" fill="none" stroke={a} strokeWidth="4.2" /><circle cx="50" cy="48" r="6" fill="#fef08a" /></svg>);
+    }
+    case 'molecule_man_920': {
+      const a = color === 'w' ? '#c084fc' : '#34d399';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#091018" /><ellipse cx="50" cy="46" rx="36" ry="12" fill="none" stroke={a} strokeWidth="2.2" transform="rotate(30 50 46)" /><ellipse cx="50" cy="46" rx="36" ry="12" fill="none" stroke="#34d399" strokeWidth="2.2" transform="rotate(-30 50 46)" /><circle cx="50" cy="46" r="12" fill="#e2e8f0" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'white_phoenix_920': {
+      const a = color === 'w' ? '#f8fafc' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#181408" /><path d="M8 46 Q28 8 48 44 M92 46 Q72 8 52 44" fill="none" stroke={a} strokeWidth="5.5" /><circle cx="50" cy="46" r="16" fill="#ffffff" stroke="#fde047" strokeWidth="2.4" /><path d="M22 96 L34 62 L66 62 L78 96 Z" fill="#fef08a" stroke="#f8fafc" strokeWidth="2.6" /></svg>);
+    }
+    case 'anti_monitor_920': {
+      const a = color === 'w' ? '#ef4444' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#14060c" /><rect x="28" y="22" width="44" height="40" rx="8" fill="#334155" stroke={a} strokeWidth="2.6" /><rect x="34" y="38" width="32" height="8" fill="#38bdf8" /><path d="M18 96 L30 62 L70 62 L82 96 Z" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'superboy_prime_920': {
+      const a = color === 'w' ? '#3b82f6' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#081226" /><circle cx="50" cy="44" r="16" fill="#fde68a" stroke="#1e293b" strokeWidth="2" /><circle cx="43" cy="42" r="3" fill="#ef4444" /><circle cx="57" cy="42" r="3" fill="#ef4444" /><polygon points="34,64 66,64 50,86" fill="#fde047" stroke="#ef4444" strokeWidth="2.2" /><path d="M18 96 L30 62 L70 62 L82 96 Z" fill="#1d4ed8" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'spectre_wrath_920': {
+      const a = color === 'w' ? '#22c55e' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#05160a" /><polygon points="28,16 72,16 66,56 34,56" fill="#14532d" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="44" r="14" fill="#f8fafc" stroke="#166534" strokeWidth="2" /><path d="M20 96 L32 60 L68 60 L80 96 Z" fill="#15803d" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'malenia_goddess_920': {
+      const a = color === 'w' ? '#f43f5e' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1e060e" /><path d="M10 46 Q28 12 46 44 M90 46 Q72 12 54 44" fill="none" stroke={a} strokeWidth="4.5" /><polygon points="32,20 50,8 68,20 62,54 38,54" fill="#fbbf24" stroke="#9f1239" strokeWidth="2" /><path d="M22 96 L34 60 L66 60 L78 96 Z" fill="#be123c" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'radagon_golden_920': {
+      const a = color === 'w' ? '#fbbf24' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#160c04" /><line x1="20" y1="20" x2="80" y2="80" stroke={a} strokeWidth="3" /><line x1="80" y1="20" x2="20" y2="80" stroke={a} strokeWidth="3" /><circle cx="50" cy="46" r="16" fill="#09090b" stroke={a} strokeWidth="2.4" /><path d="M24 96 L34 64 L66 64 L76 96 Z" fill="#78350f" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'elden_beast_920': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#080e20" /><ellipse cx="50" cy="48" rx="34" ry="20" fill="none" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="48" r="14" fill="#fef08a" opacity="0.7" /><path d="M22 96 Q50 56 78 96 Z" fill="#0c4a6e" stroke={a} strokeWidth="2.2" /></svg>);
+    }
+    case 'bayle_dread_920': {
+      const a = color === 'w' ? '#f97316' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0804" /><polygon points="18,18 42,38 58,38 82,18 70,62 30,62" fill="#431407" stroke={a} strokeWidth="2.6" /><circle cx="42" cy="44" r="3.8" fill="#fef08a" /><circle cx="58" cy="44" r="3.8" fill="#fef08a" /></svg>);
+    }
+    case 'messmer_abyss_920': {
+      const a = color === 'w' ? '#dc2626' : '#fb923c';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#140406" /><polygon points="36,28 50,6 64,28 60,56 40,56" fill="#7f1d1d" stroke={a} strokeWidth="2.4" /><path d="M20 96 L32 60 L68 60 L80 96 Z" fill="#09090b" stroke={a} strokeWidth="2.6" /></svg>);
+    }
+    case 'gael_darksoul_920': {
+      const a = color === 'w' ? '#ef4444' : '#94a3b8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#180608" /><polygon points="24,18 76,18 68,56 32,56" fill="#7f1d1d" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="44" r="14" fill="#cbd5e1" stroke="#334155" strokeWidth="2" /><path d="M18 96 L30 60 L70 60 L82 96 Z" fill="#991b1b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'midir_darkeater_920': {
+      const a = color === 'w' ? '#a855f7' : '#ec4899';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0d051a" /><polygon points="16,20 44,40 56,40 84,20 72,64 28,64" fill="#1e1b4b" stroke={a} strokeWidth="2.6" /><circle cx="42" cy="44" r="4" fill={a} /><circle cx="58" cy="44" r="4" fill={a} /></svg>);
+    }
+    case 'ludwig_moonlight_920': {
+      const a = color === 'w' ? '#22d3ee' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041820" /><line x1="16" y1="84" x2="84" y2="16" stroke={a} strokeWidth="5.5" /><circle cx="50" cy="48" r="18" fill="#083344" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="48" r="6" fill="#fef08a" /></svg>);
+    }
+    case 'kos_orphan_920': {
+      const a = color === 'w' ? '#f472b6' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0c1020" /><circle cx="50" cy="48" r="22" fill="#334155" stroke={a} strokeWidth="2.4" /><path d="M26 24 Q50 8 74 24" fill="none" stroke={a} strokeWidth="3.5" /><circle cx="43" cy="46" r="3" fill="#fef08a" /><circle cx="57" cy="46" r="3" fill="#fef08a" /></svg>);
+    }
+    case 'gehr_hunter_920': {
+      const a = color === 'w' ? '#cbd5e1' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0b101a" /><path d="M20 14 Q76 8 84 48" fill="none" stroke={a} strokeWidth="4.2" /><rect x="34" y="20" width="32" height="18" fill="#18181b" stroke={a} strokeWidth="2" /><circle cx="50" cy="48" r="14" fill="#e2e8f0" stroke="#334155" strokeWidth="2" /><path d="M22 96 L34 64 L66 64 L78 96 Z" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'azathoth_waking_920': {
+      const a = color === 'w' ? '#a855f7' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06020c" /><circle cx="50" cy="50" r="38" fill="none" stroke={a} strokeWidth="2.6" strokeDasharray="6 4" /><circle cx="50" cy="50" r="22" fill="#09090b" stroke="#f43f5e" strokeWidth="3" /><circle cx="50" cy="50" r="7" fill="#fef08a" /></svg>);
+    }
+    case 'nyarlathotep_crawl_920': {
+      const a = color === 'w' ? '#ef4444' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#160408" /><polygon points="34,12 66,12 72,56 28,56" fill="#09090b" stroke={a} strokeWidth="2.4" /><path d="M40 36 H60 M44 46 H56" stroke={a} strokeWidth="3" /><path d="M20 96 L32 60 L68 60 L80 96 Z" fill="#450a0a" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'cthulhu_rlyeh_920': {
+      const a = color === 'w' ? '#10b981' : '#06b6d4';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041814" /><circle cx="50" cy="40" r="22" fill="#065f46" stroke={a} strokeWidth="2.4" /><path d="M36 58 Q34 80 28 92 M46 60 Q46 82 44 92 M54 60 Q54 82 56 92 M64 58 Q66 80 72 92" fill="none" stroke={a} strokeWidth="4" /><circle cx="42" cy="38" r="3.4" fill="#ef4444" /><circle cx="58" cy="38" r="3.4" fill="#ef4444" /></svg>);
+    }
+    case 'hastur_yellow_920': {
+      const a = color === 'w' ? '#fde047' : '#d97706';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1e1604" /><polygon points="28,16 72,16 64,58 36,58" fill="#eab308" stroke="#78350f" strokeWidth="2.4" /><circle cx="50" cy="40" r="10" fill="#09090b" /><path d="M18 96 L30 58 L70 58 L82 96 Z" fill="#ca8a04" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'shub_niggurath_920': {
+      const a = color === 'w' ? '#4ade80' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061208" /><polygon points="20,26 42,40 58,40 80,26 68,62 32,62" fill="#09090b" stroke={a} strokeWidth="2.4" /><circle cx="40" cy="44" r="3.5" fill="#4ade80" /><circle cx="60" cy="44" r="3.5" fill="#4ade80" /></svg>);
+    }
+    case 'scp_3125_fifth_920': {
+      const a = color === 'w' ? '#ec4899' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#14061a" /><polygon points="50,8 90,38 74,84 26,84 10,38" fill="none" stroke={a} strokeWidth="3" /><circle cx="50" cy="48" r="12" fill={a} opacity="0.7" /></svg>);
+    }
+    case 'scp_2747_anafabula_920': {
+      const a = color === 'w' ? '#f43f5e' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#16040a" /><rect x="22" y="18" width="56" height="64" fill="#09090b" stroke={a} strokeWidth="2.6" /><line x1="22" y1="18" x2="78" y2="82" stroke={a} strokeWidth="3" /><line x1="78" y1="18" x2="22" y2="82" stroke={a} strokeWidth="3" /></svg>);
+    }
+    case 'scp_173_koitern_920': {
+      const a = color === 'w' ? '#fbbf24' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1917" /><ellipse cx="50" cy="44" rx="22" ry="28" fill="#d6d3d1" stroke="#44403c" strokeWidth="2.4" /><circle cx="42" cy="36" r="4" fill="#09090b" /><circle cx="58" cy="36" r="4" fill="#09090b" /><circle cx="50" cy="52" r="5" fill={a} /></svg>);
+    }
+    case 'scp_343_creator_920': {
+      const a = color === 'w' ? '#fef08a' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#16140c" /><circle cx="50" cy="46" r="34" fill="none" stroke={a} strokeWidth="2.2" /><circle cx="50" cy="46" r="16" fill="#fef3c7" stroke="#b45309" strokeWidth="2" /><path d="M22 96 L34 62 L66 62 L78 96 Z" fill="#f8fafc" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'zalgo_corrupt_920': {
+      const a = color === 'w' ? '#dc2626' : '#09090b';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#180204" /><rect x="18" y="20" width="64" height="12" fill="#dc2626" opacity="0.6" /><circle cx="50" cy="48" r="18" fill={a} stroke="#dc2626" strokeWidth="2.8" /><circle cx="42" cy="44" r="3.5" fill="#ef4444" /><circle cx="58" cy="44" r="3.5" fill="#ef4444" /><rect x="40" y="54" width="20" height="6" fill="#ef4444" /></svg>);
+    }
+    case 'odin_rune_920': {
+      const a = color === 'w' ? '#38bdf8' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#081424" /><polygon points="26,28 50,8 74,28 70,56 30,56" fill="#1e293b" stroke={a} strokeWidth="2.4" /><circle cx="42" cy="44" r="3.6" fill="#38bdf8" /><line x1="54" y1="40" x2="62" y2="48" stroke="#fbbf24" strokeWidth="3" /><path d="M18 96 L30 60 L70 60 L82 96 Z" fill="#1e3a8a" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'thor_runeking_920': {
+      const a = color === 'w' ? '#60a5fa' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0a162c" /><rect x="34" y="10" width="32" height="18" rx="3" fill="#94a3b8" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="48" r="16" fill="#fde68a" stroke="#1e293b" strokeWidth="2" /><path d="M20 96 L32 62 L68 62 L80 96 Z" fill="#1d4ed8" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'ra_eternal_920': {
+      const a = color === 'w' ? '#f59e0b' : '#fef08a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1e1204" /><circle cx="50" cy="24" r="16" fill={a} stroke="#b45309" strokeWidth="2.4" /><circle cx="50" cy="52" r="15" fill="#fef3c7" stroke="#92400e" strokeWidth="2" /><path d="M22 96 L34 66 L66 66 L78 96 Z" fill="#d97706" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'anubis_scales_920': {
+      const a = color === 'w' ? '#fbbf24' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0f0c14" /><polygon points="34,54 26,10 42,32 58,32 74,10 66,54" fill="#09090b" stroke={a} strokeWidth="2.4" /><circle cx="43" cy="42" r="3" fill={a} /><circle cx="57" cy="42" r="3" fill={a} /><path d="M22 96 L34 60 L66 60 L78 96 Z" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'amaterasu_dawn_920': {
+      const a = color === 'w' ? '#fde047' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#200b04" /><circle cx="50" cy="46" r="34" fill="#fde047" fillOpacity="0.24" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="46" r="16" fill="#fefce8" stroke="#dc2626" strokeWidth="2.2" /><path d="M22 96 L34 62 L66 62 L78 96 Z" fill="#dc2626" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'susanoo_storm_920': {
+      const a = color === 'w' ? '#38bdf8' : '#0ea5e9';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041020" /><polygon points="18,86 82,14 86,22 24,90" fill={a} /><circle cx="50" cy="48" r="16" fill="#0f172a" stroke={a} strokeWidth="2.4" /><circle cx="43" cy="46" r="3" fill={a} /><circle cx="57" cy="46" r="3" fill={a} /></svg>);
+    }
+    case 'vishnu_preserve_920': {
+      const a = color === 'w' ? '#3b82f6' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06122c" /><circle cx="50" cy="24" r="12" fill="none" stroke="#fde047" strokeWidth="3" /><circle cx="50" cy="48" r="16" fill="#2563eb" stroke={a} strokeWidth="2.2" /><path d="M22 96 L34 64 L66 64 L78 96 Z" fill="#1e3a8a" stroke="#fde047" strokeWidth="2.4" /></svg>);
+    }
+    case 'brahma_create_920': {
+      const a = color === 'w' ? '#fb7185' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0814" /><circle cx="32" cy="46" r="11" fill="#fde68a" stroke={a} strokeWidth="2" /><circle cx="68" cy="46" r="11" fill="#fde68a" stroke={a} strokeWidth="2" /><circle cx="50" cy="44" r="15" fill="#fef3c7" stroke={a} strokeWidth="2.2" /></svg>);
+    }
+    case 'fenrir_unbound_920': {
+      const a = color === 'w' ? '#94a3b8' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#101218" /><polygon points="24,44 30,12 46,34 54,34 70,12 76,44 64,66 36,66" fill="#334155" stroke={a} strokeWidth="2.4" /><circle cx="42" cy="44" r="3.4" fill="#ef4444" /><circle cx="58" cy="44" r="3.4" fill="#ef4444" /></svg>);
+    }
+    case 'loki_ragnarok_920': {
+      const a = color === 'w' ? '#22c55e' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06160c" /><path d="M24 38 C16 6 38 10 42 36 M76 38 C84 6 62 10 58 36" fill="none" stroke={a} strokeWidth="4.5" /><circle cx="50" cy="48" r="15" fill="#14532d" stroke={a} strokeWidth="2.2" /><path d="M22 96 L34 62 L66 62 L78 96 Z" fill="#166534" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'pale_king_wyrm_920': {
+      const a = color === 'w' ? '#f8fafc' : '#94a3b8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0c1018" /><polygon points="24,42 30,10 42,30 50,6 58,30 70,10 76,42 64,62 36,62" fill="#f8fafc" stroke="#334155" strokeWidth="2" /><ellipse cx="44" cy="48" rx="3" ry="5" fill="#09090b" /><ellipse cx="56" cy="48" rx="3" ry="5" fill="#09090b" /></svg>);
+    }
+    case 'radiance_empress_920': {
+      const a = color === 'w' ? '#fef08a' : '#f97316';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1004" /><polygon points="50,4 58,28 84,22 66,42 84,62 58,56 50,82 42,56 16,62 34,42 16,22 42,28" fill={a} opacity="0.65" /><circle cx="50" cy="44" r="14" fill="#ffffff" stroke="#ea580c" strokeWidth="2" /></svg>);
+    }
+    case 'pure_vessel_920': {
+      const a = color === 'w' ? '#e2e8f0' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#080e1a" /><path d="M26 12 Q34 40 50 40 Q66 40 74 12 L68 58 L32 58 Z" fill="#f8fafc" stroke="#1e293b" strokeWidth="2.2" /><ellipse cx="43" cy="46" rx="3.4" ry="6" fill="#09090b" /><ellipse cx="57" cy="46" rx="3.4" ry="6" fill="#09090b" /><path d="M22 96 L34 60 L66 60 L78 96 Z" fill="#475569" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'asriel_dreamer_920': {
+      const a = color === 'w' ? '#f472b6' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#120820" /><polygon points="50,6 60,26 84,26 66,40 72,62 50,48 28,62 34,40 16,26 40,26" fill={a} opacity="0.45" /><circle cx="50" cy="48" r="16" fill="#f8fafc" stroke="#7c3aed" strokeWidth="2.2" /><path d="M22 96 L34 64 L66 64 L78 96 Z" fill="#4c1d95" stroke="#fde047" strokeWidth="2.4" /></svg>);
+    }
+    case 'chara_erase_920': {
+      const a = color === 'w' ? '#ef4444' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#180408" /><circle cx="50" cy="46" r="18" fill="#fef3c7" stroke="#09090b" strokeWidth="2" /><circle cx="43" cy="44" r="3.4" fill="#ef4444" /><circle cx="57" cy="44" r="3.4" fill="#ef4444" /><path d="M24 96 L34 66 L66 66 L76 96 Z" fill="#15803d" stroke={a} strokeWidth="2.6" /></svg>);
+    }
+    case 'gaster_shatter_920': {
+      const a = color === 'w' ? '#cbd5e1' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06040e" /><ellipse cx="50" cy="46" rx="20" ry="24" fill="#f8fafc" stroke="#09090b" strokeWidth="2.2" /><line x1="42" y1="22" x2="42" y2="54" stroke="#09090b" strokeWidth="2.4" /><line x1="58" y1="40" x2="58" y2="70" stroke="#09090b" strokeWidth="2.4" /><circle cx="42" cy="42" r="4" fill="#09090b" /><circle cx="58" cy="42" r="4" fill={a} /></svg>);
+    }
+    case 'error404_god_920': {
+      const a = color === 'w' ? '#38bdf8' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050b18" /><circle cx="50" cy="46" r="22" fill="#09090b" stroke={a} strokeWidth="2.6" /><circle cx="42" cy="44" r="4.5" fill="#38bdf8" /><circle cx="58" cy="44" r="4.5" fill="#ef4444" /><line x1="16" y1="22" x2="84" y2="76" stroke={a} strokeWidth="1.8" opacity="0.65" /></svg>);
+    }
+    case 'moon_lord_celestial_920': {
+      const a = color === 'w' ? '#2dd4bf' : '#fef08a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#04191e" /><ellipse cx="50" cy="44" rx="22" ry="26" fill="#0e7490" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="28" r="5" fill="#fef08a" /><circle cx="40" cy="46" r="4.5" fill={a} /><circle cx="60" cy="46" r="4.5" fill={a} /></svg>);
+    }
+    case 'calamitas_brimstone_920': {
+      const a = color === 'w' ? '#fb7185' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1e060a" /><polygon points="34,26 50,8 66,26" fill="#7f1d1d" stroke={a} strokeWidth="2" /><circle cx="50" cy="46" r="16" fill="#18181b" stroke={a} strokeWidth="2.4" /><circle cx="44" cy="44" r="3.4" fill={a} /><circle cx="56" cy="44" r="3.4" fill={a} /></svg>);
+    }
+    case 'singularity_sovereign_920': {
+      const a = color === 'w' ? '#c084fc' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#070316" /><circle cx="50" cy="48" r="44" fill="none" stroke={a} strokeWidth="3.2" strokeDasharray="10 3" /><polygon points="50,2 60,24 84,22 66,40 76,64 50,50 24,64 34,40 16,22 40,24" fill="#a855f7" opacity="0.52" /><path d="M16 96 L28 56 L72 56 L84 96 Z" fill="#0f172a" stroke="#fde047" strokeWidth="2.8" /><circle cx="50" cy="48" r="24" fill="#09090b" stroke="#c084fc" strokeWidth="2.8" /><text x="50" y="54" textAnchor="middle" fill="#fde047" fontSize="14" fontWeight="900">920+</text></svg>);
+    }
+    case 'goku_true_omni_980': {
+      const a = color === 'w' ? '#e0f2fe' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#071324" /><polygon points="50,4 62,24 86,18 70,38 88,52 64,54 50,76 36,54 12,52 30,38 14,18 38,24" fill="#38bdf8" opacity="0.45" /><circle cx="50" cy="46" r="18" fill="#0f172a" stroke={a} strokeWidth="2.6" /><path d="M36 44 L46 46 M64 44 L54 46" stroke="#f8fafc" strokeWidth="3" /><circle cx="50" cy="84" r="16" fill="#1e293b" stroke={a} strokeWidth="2" /></svg>);
+    }
+    case 'vegeta_omni_ego_980': {
+      const a = color === 'w' ? '#c084fc' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#170826" /><polygon points="22,40 34,6 50,24 66,6 78,40 62,50 38,50" fill="#581c87" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="48" r="16" fill="#1e1b4b" stroke={a} strokeWidth="2.4" /><circle cx="43" cy="46" r="3" fill="#f43f5e" /><circle cx="57" cy="46" r="3" fill="#f43f5e" /></svg>);
+    }
+    case 'luffy_sun_god_980': {
+      const a = color === 'w' ? '#fef08a' : '#f97316';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1104" /><circle cx="50" cy="48" r="38" fill="none" stroke={a} strokeWidth="2.4" strokeDasharray="6 4" /><ellipse cx="50" cy="36" rx="28" ry="8" fill="#fef08a" stroke="#f97316" strokeWidth="2" /><circle cx="50" cy="52" r="15" fill="#fff7ed" stroke={a} strokeWidth="2.2" /><path d="M40 58 Q50 66 60 58" stroke="#ea580c" strokeWidth="2.6" fill="none" /></svg>);
+    }
+    case 'ichigo_mugetsu_980': {
+      const a = color === 'w' ? '#38bdf8' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#05080f" /><rect x="46" y="4" width="8" height="92" fill={a} opacity="0.28" transform="rotate(-18 50 50)" /><path d="M22 86 L40 22 L62 22 L78 86 Z" fill="#09090b" stroke={a} strokeWidth="2.4" /><circle cx="44" cy="44" r="3.4" fill="#38bdf8" /><circle cx="56" cy="44" r="3.4" fill="#38bdf8" /></svg>);
+    }
+    case 'naruto_rikudo_980': {
+      const a = color === 'w' ? '#fb923c' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0e03" /><circle cx="24" cy="26" r="6" fill="#09090b" stroke={a} strokeWidth="2" /><circle cx="76" cy="26" r="6" fill="#09090b" stroke={a} strokeWidth="2" /><circle cx="50" cy="14" r="6" fill="#09090b" stroke={a} strokeWidth="2" /><circle cx="50" cy="48" r="18" fill="#7c2d12" stroke={a} strokeWidth="2.6" /><circle cx="43" cy="46" r="3.2" fill="#fde047" /><circle cx="57" cy="46" r="3.2" fill="#fde047" /></svg>);
+    }
+    case 'sasuke_indra_980': {
+      const a = color === 'w' ? '#a855f7' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0d081f" /><path d="M12 52 L88 22 L52 88 Z" fill="#3b0764" opacity="0.55" stroke={a} strokeWidth="2.2" /><circle cx="50" cy="48" r="16" fill="#0f172a" stroke={a} strokeWidth="2.6" /><circle cx="43" cy="46" r="3.6" fill="#c084fc" /><circle cx="57" cy="46" r="3.6" fill="#ef4444" /></svg>);
+    }
+    case 'tanjiro_sun_king_980': {
+      const a = color === 'w' ? '#ef4444' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0606" /><circle cx="50" cy="48" r="34" fill="none" stroke={a} strokeWidth="4" strokeDasharray="8 4" /><polygon points="34,30 50,12 66,30" fill="#7f1d1d" stroke="#fde047" strokeWidth="2" /><circle cx="50" cy="48" r="16" fill="#18181b" stroke={a} strokeWidth="2.4" /><path d="M36 62 L64 62" stroke="#22c55e" strokeWidth="3" /></svg>);
+    }
+    case 'gojo_beyond_980': {
+      const a = color === 'w' ? '#67e8f9' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050b1c" /><circle cx="38" cy="42" r="24" fill="#38bdf8" opacity="0.32" /><circle cx="62" cy="42" r="24" fill="#c084fc" opacity="0.32" /><circle cx="50" cy="48" r="17" fill="#0f172a" stroke={a} strokeWidth="2.6" /><rect x="34" y="42" width="32" height="8" rx="4" fill="#020617" stroke={a} strokeWidth="1.6" /><circle cx="43" cy="46" r="2.6" fill="#67e8f9" /><circle cx="57" cy="46" r="2.6" fill="#67e8f9" /></svg>);
+    }
+    case 'sukuna_heian_980': {
+      const a = color === 'w' ? '#fb7185' : '#991b1b';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0509" /><path d="M18 32 L82 68 M82 32 L18 68" stroke={a} strokeWidth="3.2" opacity="0.6" /><circle cx="50" cy="48" r="17" fill="#2b0a10" stroke={a} strokeWidth="2.6" /><circle cx="42" cy="44" r="2.8" fill="#fde047" /><circle cx="58" cy="44" r="2.8" fill="#fde047" /><circle cx="44" cy="52" r="2" fill="#fb7185" /><circle cx="56" cy="52" r="2" fill="#fb7185" /></svg>);
+    }
+    case 'rimuru_akashic_980': {
+      const a = color === 'w' ? '#38bdf8' : '#2dd4bf';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041524" /><ellipse cx="50" cy="54" rx="28" ry="20" fill="#0284c7" stroke={a} strokeWidth="2.6" /><circle cx="42" cy="50" r="3.4" fill="#fde047" /><circle cx="58" cy="50" r="3.4" fill="#fde047" /><circle cx="50" cy="22" r="10" fill="none" stroke="#2dd4bf" strokeWidth="2.2" /></svg>);
+    }
+    case 'lucifer_morningstar_980': {
+      const a = color === 'w' ? '#fde047' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0912" /><path d="M50 48 L8 22 L18 64 Z M50 48 L92 22 L82 64 Z" fill="#fef08a" opacity="0.35" stroke={a} strokeWidth="2" /><polygon points="50,12 58,28 50,24 42,28" fill={a} /><circle cx="50" cy="48" r="16" fill="#0f172a" stroke={a} strokeWidth="2.6" /><circle cx="44" cy="46" r="3" fill={a} /><circle cx="56" cy="46" r="3" fill={a} /></svg>);
+    }
+    case 'michael_demiurgos_980': {
+      const a = color === 'w' ? '#facc15' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0d1424" /><circle cx="50" cy="48" r="32" fill="none" stroke={a} strokeWidth="3" /><polygon points="50,8 60,36 50,46 40,36" fill={a} opacity="0.7" /><circle cx="50" cy="50" r="15" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'presence_source_980': {
+      const a = color === 'w' ? '#fef08a' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#181204" /><circle cx="50" cy="50" r="38" fill="#fef08a" opacity="0.22" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="50" r="22" fill="#fde047" opacity="0.45" /><circle cx="50" cy="50" r="10" fill="#ffffff" /></svg>);
+    }
+    case 'cas_thought_980': {
+      const a = color === 'w' ? '#3b82f6' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#091326" /><polygon points="50,16 74,36 64,66 36,66 26,36" fill="#1d4ed8" stroke="#ef4444" strokeWidth="2.8" /><circle cx="42" cy="44" r="3.6" fill="#ef4444" /><circle cx="58" cy="44" r="3.6" fill="#ef4444" /><polygon points="50,56 62,74 38,74" fill={a} /></svg>);
+    }
+    case 'dr_manhattan_980': {
+      const a = color === 'w' ? '#22d3ee' : '#e0f2fe';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041522" /><circle cx="50" cy="48" r="20" fill="#06b6d4" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="36" r="5" fill="none" stroke="#e0f2fe" strokeWidth="2" /><circle cx="50" cy="31" r="1.8" fill="#e0f2fe" /><circle cx="43" cy="50" r="3" fill="#ffffff" /><circle cx="57" cy="50" r="3" fill="#ffffff" /></svg>);
+    }
+    case 'darkest_knight_980': {
+      const a = color === 'w' ? '#a855f7' : '#14b8a6';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0a0414" /><polygon points="28,36 32,10 46,32 54,32 68,10 72,36" fill="#020617" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="50" r="18" fill="#18181b" stroke="#a855f7" strokeWidth="2.6" /><circle cx="43" cy="48" r="2.8" fill="#14b8a6" /><circle cx="57" cy="48" r="2.8" fill="#14b8a6" /></svg>);
+    }
+    case 'mandrakk_monitor_980': {
+      const a = color === 'w' ? '#ef4444' : '#7f1d1d';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#190404" /><path d="M50 48 L12 18 L24 68 Z M50 48 L88 18 L76 68 Z" fill="#450a0a" stroke={a} strokeWidth="2.2" /><circle cx="50" cy="48" r="16" fill="#09090b" stroke={a} strokeWidth="2.8" /><circle cx="44" cy="46" r="3" fill="#ef4444" /><circle cx="56" cy="46" r="3" fill="#ef4444" /></svg>);
+    }
+    case 'knull_abyss_980': {
+      const a = color === 'w' ? '#f43f5e' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#090308" /><polygon points="50,8 58,40 88,48 58,56 50,88 42,56 12,48 42,40" fill="#881337" opacity="0.5" stroke={a} strokeWidth="2" /><circle cx="50" cy="48" r="16" fill="#09090b" stroke={a} strokeWidth="2.6" /><path d="M38 46 L46 48 M62 46 L54 48" stroke="#f43f5e" strokeWidth="3" /></svg>);
+    }
+    case 'god_doom_980': {
+      const a = color === 'w' ? '#22c55e' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06140c" /><path d="M24 88 L30 30 L70 30 L76 88 Z" fill="#14532d" stroke={a} strokeWidth="2.4" /><rect x="34" y="34" width="32" height="30" rx="6" fill="#e2e8f0" stroke="#fde047" strokeWidth="2.2" /><rect x="39" y="44" width="8" height="4" fill="#09090b" /><rect x="53" y="44" width="8" height="4" fill="#09090b" /></svg>);
+    }
+    case 'galactus_lifebringer_980': {
+      const a = color === 'w' ? '#eab308' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#111005" /><path d="M18 46 L26 14 L42 36 L58 36 L74 14 L82 46" fill="#a16207" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="52" r="16" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.4" /><circle cx="44" cy="50" r="2.8" fill="#fef08a" /><circle cx="56" cy="50" r="2.8" fill="#fef08a" /></svg>);
+    }
+    case 'kratos_hope_980': {
+      const a = color === 'w' ? '#ef4444' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0707" /><circle cx="50" cy="48" r="19" fill="#f1f5f9" stroke={a} strokeWidth="2.6" /><path d="M38 28 L46 66" stroke="#ef4444" strokeWidth="5" /><circle cx="44" cy="46" r="2.8" fill="#09090b" /><circle cx="58" cy="46" r="2.8" fill="#09090b" /></svg>);
+    }
+    case 'doom_slayer_980': {
+      const a = color === 'w' ? '#22c55e' : '#f97316';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#07160b" /><path d="M26 74 L30 28 L50 18 L70 28 L74 74 Z" fill="#166534" stroke={a} strokeWidth="2.6" /><polygon points="34,42 66,42 62,56 38,56" fill="#f97316" stroke="#fde047" strokeWidth="1.8" /></svg>);
+    }
+    case 'dante_sdt_980': {
+      const a = color === 'w' ? '#dc2626' : '#fb923c';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0606" /><polygon points="20,44 36,16 50,36 64,16 80,44" fill="#7f1d1d" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="50" r="16" fill="#18181b" stroke="#fb923c" strokeWidth="2.4" /><circle cx="43" cy="48" r="3" fill="#fde047" /><circle cx="57" cy="48" r="3" fill="#fde047" /></svg>);
+    }
+    case 'vergil_sdt_980': {
+      const a = color === 'w' ? '#38bdf8' : '#6366f1';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#060c1f" /><polygon points="20,44 34,14 50,36 66,14 80,44" fill="#1e3a8a" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="50" r="16" fill="#0f172a" stroke="#6366f1" strokeWidth="2.4" /><circle cx="43" cy="48" r="3" fill="#38bdf8" /><circle cx="57" cy="48" r="3" fill="#38bdf8" /></svg>);
+    }
+    case 'sephiroth_safer_980': {
+      const a = color === 'w' ? '#a855f7' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#11071f" /><path d="M50 48 L92 14 L82 64 Z" fill="#0f172a" stroke={a} strokeWidth="2.4" /><path d="M50 48 L8 24 L18 68 Z" fill="#f8fafc" opacity="0.5" stroke="#fde047" strokeWidth="2" /><circle cx="50" cy="48" r="15" fill="#1e293b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'radahn_consort_980': {
+      const a = color === 'w' ? '#fde047' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#181205" /><path d="M22 44 L16 14 L40 34 M78 44 L84 14 L60 34" stroke={a} strokeWidth="4" fill="none" /><circle cx="50" cy="48" r="17" fill="#7c2d12" stroke="#c084fc" strokeWidth="2.6" /><circle cx="44" cy="46" r="3" fill="#fde047" /><circle cx="56" cy="46" r="3" fill="#fde047" /></svg>);
+    }
+    case 'miquella_god_980': {
+      const a = color === 'w' ? '#fef08a' : '#fde68a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1808" /><circle cx="50" cy="36" r="24" fill="none" stroke={a} strokeWidth="3.2" /><circle cx="50" cy="50" r="15" fill="#fef9c3" stroke="#ca8a04" strokeWidth="2.2" /><circle cx="45" cy="48" r="2.2" fill="#78350f" /><circle cx="55" cy="48" r="2.2" fill="#78350f" /></svg>);
+    }
+    case 'marika_eternal_980': {
+      const a = color === 'w' ? '#facc15' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#121006" /><circle cx="50" cy="38" r="20" fill="none" stroke={a} strokeWidth="3" /><circle cx="50" cy="52" r="20" fill="none" stroke={a} strokeWidth="3" /><path d="M50 18 L50 76" stroke="#38bdf8" strokeWidth="3" /></svg>);
+    }
+    case 'maliketh_death_980': {
+      const a = color === 'w' ? '#dc2626' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#140404" /><polygon points="30,34 40,12 50,28 60,12 70,34" fill="#18181b" stroke={a} strokeWidth="2.2" /><circle cx="50" cy="50" r="16" fill="#09090b" stroke="#dc2626" strokeWidth="2.6" /><rect x="20" y="68" width="60" height="6" fill="#dc2626" transform="rotate(-14 50 70)" /></svg>);
+    }
+    case 'isshin_saint_980': {
+      const a = color === 'w' ? '#e2e8f0' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0a121f" /><path d="M18 76 L82 20" stroke={a} strokeWidth="3.5" /><circle cx="50" cy="48" r="16" fill="#1e293b" stroke={a} strokeWidth="2.4" /><path d="M36 32 L64 32" stroke="#38bdf8" strokeWidth="3" /></svg>);
+    }
+    case 'scarlet_king_980': {
+      const a = color === 'w' ? '#ef4444' : '#facc15';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0202" /><polygon points="22,36 30,8 42,28 50,6 58,28 70,8 78,36" fill="#7f1d1d" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="52" r="17" fill="#09090b" stroke="#ef4444" strokeWidth="2.8" /><circle cx="43" cy="50" r="3" fill="#facc15" /><circle cx="57" cy="50" r="3" fill="#facc15" /></svg>);
+    }
+    case 'scp_3812_ascend_980': {
+      const a = color === 'w' ? '#c084fc' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0f071f" /><rect x="18" y="64" width="64" height="10" fill="#4c1d95" stroke={a} strokeWidth="1.8" /><rect x="26" y="46" width="48" height="10" fill="#6d28d9" stroke={a} strokeWidth="1.8" /><rect x="34" y="28" width="32" height="10" fill="#a855f7" stroke={a} strokeWidth="1.8" /><polygon points="50,8 60,22 40,22" fill={a} /></svg>);
+    }
+    case 'scp_6820_adapt_980': {
+      const a = color === 'w' ? '#4ade80' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#071a10" /><circle cx="50" cy="48" r="26" fill="none" stroke={a} strokeWidth="2.8" strokeDasharray="8 4" /><polygon points="50,22 72,48 50,74 28,48" fill="#14532d" stroke="#a855f7" strokeWidth="2.4" /><circle cx="50" cy="48" r="7" fill="#4ade80" /></svg>);
+    }
+    case 'yog_sothoth_980': {
+      const a = color === 'w' ? '#a855f7' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0c0417" /><circle cx="34" cy="36" r="14" fill="#6b21a8" stroke={a} strokeWidth="2" /><circle cx="66" cy="38" r="16" fill="#7e22ce" stroke={a} strokeWidth="2" /><circle cx="50" cy="60" r="18" fill="#581c87" stroke="#fde047" strokeWidth="2.4" /><circle cx="50" cy="48" r="9" fill="#fde047" /></svg>);
+    }
+    case 'shub_niggurath_980': {
+      const a = color === 'w' ? '#10b981' : '#a3e635';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041811" /><path d="M24 84 C20 40 36 22 50 18 C64 22 80 40 76 84 Z" fill="#064e3b" stroke={a} strokeWidth="2.4" /><circle cx="42" cy="44" r="3.6" fill="#a3e635" /><circle cx="58" cy="44" r="3.6" fill="#a3e635" /></svg>);
+    }
+    case 'scp_001_swann_980': {
+      const a = color === 'w' ? '#f8fafc' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0b1220" /><rect x="24" y="18" width="52" height="64" rx="4" fill="#f8fafc" stroke={a} strokeWidth="2.6" /><path d="M34 34 H66 M34 48 H66 M34 62 H54" stroke="#0f172a" strokeWidth="3" /></svg>);
+    }
+    case 'scp_001_gate_980': {
+      const a = color === 'w' ? '#fbbf24' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0d04" /><path d="M50 46 L10 22 L20 68 Z M50 46 L90 22 L80 68 Z" fill="#fef08a" opacity="0.4" stroke={a} strokeWidth="2" /><rect x="46" y="16" width="8" height="68" fill="#ef4444" stroke="#fef08a" strokeWidth="1.8" /></svg>);
+    }
+    case 'gabriel_mandela_980': {
+      const a = color === 'w' ? '#e2e8f0' : '#6366f1';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#090914" /><circle cx="50" cy="48" r="24" fill="#1e293b" stroke={a} strokeWidth="2.6" /><ellipse cx="42" cy="46" rx="4" ry="7" fill="#020617" /><ellipse cx="58" cy="46" rx="4" ry="7" fill="#020617" /><path d="M38 62 Q50 56 62 62" stroke="#f8fafc" strokeWidth="2.4" fill="none" /></svg>);
+    }
+    case 'backrooms_entity_980': {
+      const a = color === 'w' ? '#facc15' : '#ca8a04';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#3a2f08" /><rect x="20" y="20" width="60" height="60" fill="#713f12" stroke={a} strokeWidth="2.6" /><rect x="34" y="34" width="32" height="32" fill="#09090b" stroke={a} strokeWidth="2" /><circle cx="50" cy="50" r="4" fill="#facc15" /></svg>);
+    }
+    case 'slenderman_void_980': {
+      const a = color === 'w' ? '#94a3b8' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#090b10" /><path d="M26 92 L34 54 L66 54 L74 92 Z" fill="#020617" stroke={a} strokeWidth="2.2" /><ellipse cx="50" cy="34" rx="14" ry="18" fill="#f8fafc" stroke="#94a3b8" strokeWidth="2" /><polygon points="46,54 54,54 50,74" fill="#ef4444" /></svg>);
+    }
+    case 'zeus_olympus_980': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0a1628" /><polygon points="56,10 34,48 52,48 42,90 70,42 52,42" fill={a} stroke="#38bdf8" strokeWidth="2" /><circle cx="50" cy="48" r="34" fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" /></svg>);
+    }
+    case 'poseidon_tide_980': {
+      const a = color === 'w' ? '#0ea5e9' : '#2dd4bf';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#031522" /><path d="M30 22 V48 H70 V22 M50 14 V88" stroke={a} strokeWidth="5" fill="none" strokeLinecap="round" /><circle cx="50" cy="48" r="34" fill="none" stroke="#2dd4bf" strokeWidth="2" opacity="0.5" /></svg>);
+    }
+    case 'hades_underworld_980': {
+      const a = color === 'w' ? '#a855f7' : '#94a3b8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0d0618" /><path d="M34 18 V50 H66 V18 M50 50 V88" stroke={a} strokeWidth="5" fill="none" strokeLinecap="round" /><circle cx="50" cy="36" r="10" fill="#581c87" stroke={a} strokeWidth="2" /></svg>);
+    }
+    case 'shiva_tandava_980': {
+      const a = color === 'w' ? '#38bdf8' : '#f97316';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#081426" /><circle cx="50" cy="50" r="36" fill="none" stroke={a} strokeWidth="3.2" strokeDasharray="8 4" /><circle cx="50" cy="48" r="16" fill="#0284c7" stroke="#f97316" strokeWidth="2.4" /><ellipse cx="50" cy="40" rx="3" ry="6" fill="#fde047" /></svg>);
+    }
+    case 'kali_mahakali_980': {
+      const a = color === 'w' ? '#ec4899' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0615" /><polygon points="32,26 50,8 68,26" fill="#831843" stroke={a} strokeWidth="2.2" /><circle cx="50" cy="48" r="17" fill="#18181b" stroke={a} strokeWidth="2.6" /><ellipse cx="50" cy="40" rx="3" ry="5" fill="#fbbf24" /></svg>);
+    }
+    case 'sun_wukong_buddha_980': {
+      const a = color === 'w' ? '#fbbf24' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0c04" /><circle cx="50" cy="48" r="32" fill="none" stroke={a} strokeWidth="3" /><rect x="16" y="70" width="68" height="8" rx="4" fill="#ef4444" stroke={a} strokeWidth="2" /><circle cx="50" cy="46" r="16" fill="#92400e" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'chronos_titan_980': {
+      const a = color === 'w' ? '#2dd4bf' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041817" /><circle cx="50" cy="50" r="34" fill="#0f172a" stroke={a} strokeWidth="3.2" /><path d="M50 50 L50 24 M50 50 L68 58" stroke="#fde047" strokeWidth="4" strokeLinecap="round" /></svg>);
+    }
+    case 'nyx_primordial_980': {
+      const a = color === 'w' ? '#6366f1' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050412" /><path d="M56 18 A30 30 0 1 0 56 82 A22 22 0 1 1 56 18 Z" fill={a} /><circle cx="64" cy="36" r="3" fill="#fef08a" /><circle cx="72" cy="58" r="2.2" fill="#f8fafc" /></svg>);
+    }
+    case 'horus_solar_980': {
+      const a = color === 'w' ? '#f59e0b' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#181004" /><path d="M16 48 Q50 20 84 48 Q50 74 16 48 Z" fill="#0f172a" stroke={a} strokeWidth="3" /><circle cx="50" cy="48" r="10" fill="#38bdf8" stroke="#f59e0b" strokeWidth="2.4" /></svg>);
+    }
+    case 'izanagi_creation_980': {
+      const a = color === 'w' ? '#67e8f9' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061822" /><rect x="46" y="10" width="8" height="80" rx="4" fill={a} stroke="#fde047" strokeWidth="2" /><circle cx="50" cy="48" r="26" fill="none" stroke="#67e8f9" strokeWidth="2.4" /></svg>);
+    }
+    case 'alien_x_omni_980': {
+      const a = color === 'w' ? '#38bdf8' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#020309" /><circle cx="50" cy="48" r="22" fill="#09090b" stroke={a} strokeWidth="2.6" /><circle cx="38" cy="36" r="1.8" fill="#ffffff" /><circle cx="60" cy="32" r="2.2" fill="#38bdf8" /><circle cx="46" cy="60" r="1.8" fill="#c084fc" /><path d="M40 48 L48 48 M52 48 L60 48" stroke="#f8fafc" strokeWidth="2.6" /></svg>);
+    }
+    case 'unicron_chaos_980': {
+      const a = color === 'w' ? '#f97316' : '#94a3b8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#180b04" /><circle cx="50" cy="50" r="24" fill="#334155" stroke={a} strokeWidth="3.2" /><path d="M18 38 L24 14 L38 30 M82 38 L76 14 L62 30" stroke={a} strokeWidth="4" fill="none" /><circle cx="50" cy="50" r="9" fill="#f97316" /></svg>);
+    }
+    case 'emperor_mankind_980': {
+      const a = color === 'w' ? '#facc15' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#181203" /><circle cx="50" cy="44" r="34" fill="none" stroke={a} strokeWidth="3" strokeDasharray="8 3" /><path d="M22 86 L34 32 L66 32 L78 86 Z" fill="#a16207" stroke={a} strokeWidth="2.6" /><polygon points="50,14 58,32 42,32" fill="#fef08a" /></svg>);
+    }
+    case 'the_doctor_980': {
+      const a = color === 'w' ? '#60a5fa' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><rect x="30" y="18" width="40" height="68" fill="#1d4ed8" stroke={a} strokeWidth="2.6" /><rect x="36" y="28" width="12" height="12" fill="#fde047" /><rect x="52" y="28" width="12" height="12" fill="#fde047" /><circle cx="50" cy="14" r="4" fill="#fef08a" /></svg>);
+    }
+    case 'shade_lord_980': {
+      const a = color === 'w' ? '#94a3b8' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#040609" /><path d="M26 36 C18 14 34 6 42 26 M74 36 C82 14 66 6 58 26" stroke={a} strokeWidth="4" fill="none" /><circle cx="50" cy="48" r="18" fill="#020617" stroke={a} strokeWidth="2.4" /><circle cx="43" cy="46" r="3.4" fill="#f8fafc" /><circle cx="57" cy="46" r="3.4" fill="#f8fafc" /></svg>);
+    }
+    case 'nkg_nightmare_980': {
+      const a = color === 'w' ? '#f43f5e' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0308" /><path d="M26 42 L18 12 L42 32 M74 42 L82 12 L58 32" stroke={a} strokeWidth="4" fill="none" /><circle cx="50" cy="48" r="17" fill="#09090b" stroke={a} strokeWidth="2.6" /><ellipse cx="42" cy="46" rx="4" ry="7" fill="#f43f5e" /><ellipse cx="58" cy="46" rx="4" ry="7" fill="#f43f5e" /></svg>);
+    }
+    case 'yukari_boundary_980': {
+      const a = color === 'w' ? '#c084fc' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#110620" /><ellipse cx="50" cy="48" rx="34" ry="14" fill="#09090b" stroke="#f43f5e" strokeWidth="3" /><circle cx="40" cy="48" r="3.6" fill={a} /><circle cx="50" cy="48" r="4.2" fill="#fde047" /><circle cx="60" cy="48" r="3.6" fill={a} /></svg>);
+    }
+    case 'reimu_fantasy_980': {
+      const a = color === 'w' ? '#ef4444' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0606" /><circle cx="50" cy="50" r="28" fill="#f8fafc" stroke={a} strokeWidth="3" /><path d="M50 22 A14 14 0 0 1 50 50 A14 14 0 0 0 50 78 A28 28 0 0 1 50 22 Z" fill="#ef4444" /></svg>);
+    }
+    case 'steve_creative_980': {
+      const a = color === 'w' ? '#22d3ee' : '#4ade80';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#07191a" /><rect x="26" y="24" width="48" height="48" fill="#15803d" stroke={a} strokeWidth="3" /><rect x="34" y="40" width="10" height="6" fill="#22d3ee" /><rect x="56" y="40" width="10" height="6" fill="#22d3ee" /><rect x="40" y="56" width="20" height="6" fill="#14532d" /></svg>);
+    }
+    case 'infinity_sovereign_980': {
+      const a = color === 'w' ? '#38bdf8' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#040818" /><circle cx="50" cy="48" r="44" fill="none" stroke={a} strokeWidth="3.4" strokeDasharray="10 3" /><polygon points="50,2 60,24 84,22 66,40 76,64 50,50 24,64 34,40 16,22 40,24" fill="#38bdf8" opacity="0.52" /><path d="M16 96 L28 56 L72 56 L84 96 Z" fill="#0f172a" stroke="#fde047" strokeWidth="2.8" /><circle cx="50" cy="48" r="24" fill="#09090b" stroke="#38bdf8" strokeWidth="2.8" /><text x="50" y="54" textAnchor="middle" fill="#fde047" fontSize="14" fontWeight="900">980+</text></svg>);
+    }
+    case 'goku_cosmic_milat_1040': {
+      const a = color === 'w' ? '#7dd3fc' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050b1c" /><circle cx="50" cy="48" r="40" fill="none" stroke={a} strokeWidth="2.6" strokeDasharray="7 3" /><polygon points="50,10 62,32 82,28 68,46 80,64 56,58 50,82 44,58 20,64 32,46 18,28 38,32" fill="#e2e8f0" stroke={a} strokeWidth="2" /><circle cx="50" cy="52" r="14" fill="#0f172a" stroke="#fde047" strokeWidth="2.2" /><circle cx="44" cy="50" r="2.6" fill="#7dd3fc" /><circle cx="56" cy="50" r="2.6" fill="#7dd3fc" /></svg>);
+    }
+    case 'vegeta_milat_ego_1040': {
+      const a = color === 'w' ? '#c084fc' : '#fb7185';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#140620" /><polygon points="50,8 74,34 64,46 72,72 50,62 28,72 36,46 26,34" fill="#4c1d95" stroke={a} strokeWidth="2.8" /><path d="M36 44 L48 50 M64 44 L52 50" stroke="#fde047" strokeWidth="3" /><circle cx="50" cy="78" r="10" fill={a} opacity="0.7" /></svg>);
+    }
+    case 'gohan_beast_milat_1040': {
+      const a = color === 'w' ? '#e2e8f0' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#120718" /><polygon points="50,4 66,30 88,24 68,52 74,82 50,68 26,82 32,52 12,24 34,30" fill="#e2e8f0" stroke={a} strokeWidth="2.4" /><circle cx="43" cy="52" r="3.4" fill="#ef4444" /><circle cx="57" cy="52" r="3.4" fill="#ef4444" /></svg>);
+    }
+    case 'broly_omega_milat_1040': {
+      const a = color === 'w' ? '#4ade80' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#04190c" /><circle cx="50" cy="50" r="36" fill="#14532d" stroke={a} strokeWidth="3" /><polygon points="24,80 50,18 76,80" fill={a} opacity="0.75" /><circle cx="50" cy="52" r="12" fill="#052e16" stroke="#fde047" strokeWidth="2" /></svg>);
+    }
+    case 'luffy_dawn_milat_1040': {
+      const a = color === 'w' ? '#f8fafc' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1104" /><path d="M18 52 C24 22 76 22 82 52" fill="none" stroke="#f8fafc" strokeWidth="8" strokeLinecap="round" /><circle cx="50" cy="54" r="20" fill="#fde047" stroke={a} strokeWidth="2.8" /><path d="M38 58 Q50 70 62 58" stroke="#09090b" strokeWidth="3" fill="none" /></svg>);
+    }
+    case 'zoro_enma_milat_1040': {
+      const a = color === 'w' ? '#22c55e' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#07190e" /><line x1="16" y1="84" x2="84" y2="16" stroke={a} strokeWidth="6" strokeLinecap="round" /><line x1="16" y1="16" x2="84" y2="84" stroke="#f8fafc" strokeWidth="4" strokeLinecap="round" /><line x1="50" y1="12" x2="50" y2="88" stroke="#a855f7" strokeWidth="3.5" /><circle cx="50" cy="50" r="14" fill="#09090b" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'ichigo_bankai_milat_1040': {
+      const a = color === 'w' ? '#fb923c' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#190806" /><polygon points="50,10 68,46 50,88 32,46" fill="#09090b" stroke={a} strokeWidth="3" /><path d="M24 38 L76 38 M34 24 L66 64" stroke="#f8fafc" strokeWidth="3.2" /><circle cx="50" cy="48" r="8" fill={a} /></svg>);
+    }
+    case 'aizen_hogyoku_milat_1040': {
+      const a = color === 'w' ? '#a855f7' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#100622" /><circle cx="50" cy="50" r="30" fill="none" stroke={a} strokeWidth="2.6" strokeDasharray="6 4" /><polygon points="50,18 76,50 50,82 24,50" fill="#1e1b4b" stroke="#f8fafc" strokeWidth="2.4" /><circle cx="50" cy="50" r="10" fill="#38bdf8" stroke="#e879f9" strokeWidth="2.6" /></svg>);
+    }
+    case 'saitama_milat_zero_1040': {
+      const a = color === 'w' ? '#fde047' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c1504" /><ellipse cx="50" cy="46" rx="22" ry="26" fill="#fde68a" stroke={a} strokeWidth="3" /><path d="M22 86 L34 64 L66 64 L78 86 Z" fill="#ef4444" /><path d="M38 44 L46 44 M54 44 L62 44" stroke="#09090b" strokeWidth="3" /></svg>);
+    }
+    case 'jinwoo_monarch_milat_1040': {
+      const a = color === 'w' ? '#818cf8' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06071a" /><path d="M22 76 L34 22 L50 38 L66 22 L78 76 Z" fill="#0f172a" stroke={a} strokeWidth="2.8" /><circle cx="42" cy="48" r="3.5" fill="#38bdf8" /><circle cx="58" cy="48" r="3.5" fill="#818cf8" /><polygon points="50,10 56,22 44,22" fill={a} /></svg>);
+    }
+    case 'toaa_milat_source_1040': {
+      const a = color === 'w' ? '#fef08a' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#161204" /><circle cx="50" cy="50" r="38" fill="#f59e0b" opacity="0.22" stroke={a} strokeWidth="2.6" /><polygon points="50,12 58,40 88,50 58,60 50,88 42,60 12,50 42,40" fill={a} /><circle cx="50" cy="50" r="10" fill="#ffffff" /></svg>);
+    }
+    case 'presence_milat_crown_1040': {
+      const a = color === 'w' ? '#fde047' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#141106" /><path d="M22 42 L34 18 L50 32 L66 18 L78 42 Z" fill={a} /><circle cx="50" cy="60" r="22" fill="#1e293b" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="60" r="7" fill="#fef08a" /></svg>);
+    }
+    case 'lucifer_milat_dawn_1040': {
+      const a = color === 'w' ? '#fb7185' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a060e" /><path d="M14 34 Q36 16 46 56 M86 34 Q64 16 54 56" stroke="#f8fafc" strokeWidth="4.5" fill="none" /><polygon points="50,14 64,46 50,82 36,46" fill={a} stroke="#fde047" strokeWidth="2" /></svg>);
+    }
+    case 'beyonder_milat_omega_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#e879f9';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061124" /><polygon points="50,12 84,32 84,68 50,88 16,68 16,32" fill="#0f172a" stroke={a} strokeWidth="3" /><circle cx="50" cy="50" r="18" fill="none" stroke="#e879f9" strokeWidth="2.6" /><circle cx="50" cy="50" r="6" fill="#f8fafc" /></svg>);
+    }
+    case 'living_tribunal_milat_1040': {
+      const a = color === 'w' ? '#f59e0b' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#161105" /><circle cx="34" cy="48" r="14" fill="#92400e" stroke={a} strokeWidth="2.4" /><circle cx="66" cy="48" r="14" fill="#92400e" stroke={a} strokeWidth="2.4" /><circle cx="50" cy="48" r="18" fill="#fbbf24" stroke="#f8fafc" strokeWidth="2.6" /></svg>);
+    }
+    case 'molecule_man_milat_1040': {
+      const a = color === 'w' ? '#22d3ee' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#05161e" /><circle cx="50" cy="50" r="12" fill={a} /><circle cx="24" cy="30" r="8" fill="#c084fc" /><circle cx="76" cy="30" r="8" fill="#22d3ee" /><circle cx="50" cy="80" r="8" fill="#fde047" /><path d="M50 50 L24 30 M50 50 L76 30 M50 50 L50 80" stroke="#f8fafc" strokeWidth="2.4" /></svg>);
+    }
+    case 'sentry_golden_milat_1040': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#191303" /><circle cx="50" cy="48" r="34" fill="#f59e0b" opacity="0.28" stroke={a} strokeWidth="3" /><polygon points="50,18 68,52 50,82 32,52" fill={a} stroke="#09090b" strokeWidth="2" /><circle cx="50" cy="48" r="7" fill="#09090b" /></svg>);
+    }
+    case 'spectre_wrath_milat_1040': {
+      const a = color === 'w' ? '#4ade80' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#04190c" /><path d="M22 86 L38 22 L50 14 L62 22 L78 86 Z" fill="#14532d" stroke={a} strokeWidth="2.8" /><circle cx="43" cy="44" r="3.4" fill="#f8fafc" /><circle cx="57" cy="44" r="3.4" fill="#f8fafc" /></svg>);
+    }
+    case 'perpetua_multiverse_1040': {
+      const a = color === 'w' ? '#c084fc' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#13051e" /><circle cx="50" cy="50" r="30" fill="none" stroke={a} strokeWidth="3" /><circle cx="50" cy="50" r="14" fill="#581c87" stroke="#fde047" strokeWidth="2.4" /><circle cx="24" cy="50" r="6" fill="#38bdf8" /><circle cx="76" cy="50" r="6" fill="#fde047" /></svg>);
+    }
+    case 'thanos_astral_milat_1040': {
+      const a = color === 'w' ? '#a855f7' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#12051f" /><rect x="30" y="24" width="40" height="52" rx="14" fill="#6b21a8" stroke={a} strokeWidth="3" /><circle cx="38" cy="70" r="4" fill="#ef4444" /><circle cx="50" cy="70" r="4" fill="#fde047" /><circle cx="62" cy="70" r="4" fill="#38bdf8" /><circle cx="50" cy="36" r="5" fill="#4ade80" /></svg>);
+    }
+    case 'kratos_milat_sparta_1040': {
+      const a = color === 'w' ? '#ef4444' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0606" /><circle cx="50" cy="50" r="30" fill="#e2e8f0" stroke={a} strokeWidth="3" /><path d="M26 24 L56 76" stroke="#dc2626" strokeWidth="8" strokeLinecap="round" /><path d="M40 42 L62 42" stroke="#09090b" strokeWidth="3" /></svg>);
+    }
+    case 'doom_slayer_milat_1040': {
+      const a = color === 'w' ? '#4ade80' : '#f97316';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#06170b" /><polygon points="30,22 70,22 80,60 50,84 20,60" fill="#166534" stroke={a} strokeWidth="3" /><polygon points="32,42 68,42 60,56 40,56" fill="#09090b" stroke="#f97316" strokeWidth="2.2" /></svg>);
+    }
+    case 'dante_milat_rebellion_1040': {
+      const a = color === 'w' ? '#ef4444' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0606" /><rect x="46" y="14" width="8" height="72" fill={a} /><path d="M28 66 L72 66" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" /><circle cx="50" cy="66" r="7" fill="#dc2626" /></svg>);
+    }
+    case 'vergil_yamato_milat_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#c084fc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><line x1="16" y1="84" x2="84" y2="16" stroke={a} strokeWidth="5.5" strokeLinecap="round" /><path d="M26 26 Q50 50 74 74" stroke="#c084fc" strokeWidth="2.8" fill="none" strokeDasharray="5 3" /><circle cx="50" cy="50" r="10" fill="#0f172a" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'malenia_bloom_milat_1040': {
+      const a = color === 'w' ? '#fb7185' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c050c" /><path d="M18 32 Q42 18 50 48 Q58 18 82 32" stroke="#fbbf24" strokeWidth="4.5" fill="none" /><circle cx="50" cy="56" r="22" fill="#881337" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="56" r="8" fill="#fbbf24" /></svg>);
+    }
+    case 'messmer_impaler_1040': {
+      const a = color === 'w' ? '#f97316' : '#dc2626';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0704" /><polygon points="50,8 62,48 50,90 38,48" fill={a} stroke="#fde047" strokeWidth="2" /><path d="M26 66 C26 36 74 36 74 66" stroke="#dc2626" strokeWidth="4.5" fill="none" /></svg>);
+    }
+    case 'bayle_tyrant_milat_1040': {
+      const a = color === 'w' ? '#fb923c' : '#facc15';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b0a04" /><path d="M16 42 L34 18 L50 38 L66 18 L84 42 L72 78 L28 78 Z" fill="#7c2d12" stroke={a} strokeWidth="2.8" /><circle cx="40" cy="52" r="4" fill="#facc15" /><circle cx="60" cy="52" r="4" fill="#facc15" /></svg>);
+    }
+    case 'knight_void_milat_1040': {
+      const a = color === 'w' ? '#94a3b8' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#05070b" /><path d="M28 38 C18 16 32 8 42 26 M72 38 C82 16 68 8 58 26" stroke={a} strokeWidth="4" fill="none" /><ellipse cx="50" cy="54" rx="22" ry="20" fill="#f8fafc" stroke={a} strokeWidth="2.4" /><ellipse cx="42" cy="54" rx="4.5" ry="6.5" fill="#09090b" /><ellipse cx="58" cy="54" rx="4.5" ry="6.5" fill="#09090b" /></svg>);
+    }
+    case 'hornet_silksong_milat_1040': {
+      const a = color === 'w' ? '#f43f5e' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b050b" /><path d="M36 52 L28 14 L50 38 L72 14 L64 52 Z" fill="#f8fafc" stroke={a} strokeWidth="2.4" /><path d="M24 84 L50 50 L76 84 Z" fill="#be123c" stroke={a} strokeWidth="2.4" /></svg>);
+    }
+    case 'v1_ultrakill_milat_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><path d="M12 36 L34 48 M16 58 L34 54 M88 36 L66 48 M84 58 L66 54" stroke={a} strokeWidth="4.5" strokeLinecap="round" /><polygon points="34,26 66,26 60,72 40,72" fill="#1d4ed8" stroke="#f8fafc" strokeWidth="2.4" /><circle cx="50" cy="44" r="9" fill="#fde047" /></svg>);
+    }
+    case 'scarlet_king_milat_1040': {
+      const a = color === 'w' ? '#ef4444' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0305" /><path d="M20 44 L28 14 L42 32 L50 10 L58 32 L72 14 L80 44 Z" fill={a} /><circle cx="50" cy="64" r="20" fill="#450a0a" stroke="#fbbf24" strokeWidth="2.8" /><circle cx="42" cy="60" r="3" fill="#fde047" /><circle cx="58" cy="60" r="3" fill="#fde047" /></svg>);
+    }
+    case 'scp_3812_milat_1040': {
+      const a = color === 'w' ? '#c084fc' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0d061c" /><rect x="18" y="18" width="64" height="64" fill="none" stroke={a} strokeWidth="2.4" /><rect x="28" y="28" width="44" height="44" fill="none" stroke="#38bdf8" strokeWidth="2.4" transform="rotate(15 50 50)" /><circle cx="50" cy="50" r="12" fill="#f8fafc" stroke={a} strokeWidth="2.8" /></svg>);
+    }
+    case 'scp_2747_anafabula_1040': {
+      const a = color === 'w' ? '#1e293b' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#130408" /><polygon points="50,10 60,36 86,28 66,50 82,76 50,62 18,76 34,50 14,28 40,36" fill="#09090b" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="50" r="10" fill="#f43f5e" /></svg>);
+    }
+    case 'scp_3125_fifth_1040': {
+      const a = color === 'w' ? '#f43f5e' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#15041a" /><polygon points="50,12 62,38 90,38 68,56 76,84 50,68 24,84 32,56 10,38 38,38" fill="none" stroke={a} strokeWidth="3.2" /><circle cx="50" cy="52" r="10" fill="#f43f5e" /></svg>);
+    }
+    case 'azathoth_milat_dream_1040': {
+      const a = color === 'w' ? '#a855f7' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0e041c" /><circle cx="50" cy="50" r="32" fill="#3b0764" stroke={a} strokeWidth="3" strokeDasharray="5 4" /><circle cx="38" cy="44" r="5" fill="#fde047" /><circle cx="62" cy="44" r="5" fill="#fde047" /><circle cx="50" cy="60" r="6" fill="#f43f5e" /></svg>);
+    }
+    case 'nyarlathotep_milat_1040': {
+      const a = color === 'w' ? '#dc2626' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#14040a" /><polygon points="50,12 78,44 64,86 36,86 22,44" fill="#0f172a" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="46" r="12" fill="#dc2626" /><circle cx="50" cy="46" r="5" fill="#38bdf8" /></svg>);
+    }
+    case 'hastur_yellow_milat_1040': {
+      const a = color === 'w' ? '#eab308' : '#1e293b';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1403" /><circle cx="50" cy="48" r="28" fill="none" stroke={a} strokeWidth="3.6" /><path d="M50 18 L50 78 M24 44 L76 44 M32 66 L68 30" stroke="#fde047" strokeWidth="3" /><circle cx="50" cy="48" r="7" fill={a} /></svg>);
+    }
+    case 'cthulhu_milat_abyss_1040': {
+      const a = color === 'w' ? '#10b981' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041914" /><circle cx="50" cy="42" r="22" fill="#065f46" stroke={a} strokeWidth="2.8" /><path d="M36 58 L30 86 M46 62 L44 88 M54 62 L56 88 M64 58 L70 86" stroke={a} strokeWidth="4.2" strokeLinecap="round" /><circle cx="42" cy="40" r="3.4" fill="#f43f5e" /><circle cx="58" cy="40" r="3.4" fill="#f43f5e" /></svg>);
+    }
+    case 'zalgo_hivemind_milat_1040': {
+      const a = color === 'w' ? '#f43f5e' : '#0f172a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#140307" /><circle cx="50" cy="50" r="30" fill="#09090b" stroke={a} strokeWidth="3.2" /><circle cx="38" cy="42" r="4" fill="#f43f5e" /><circle cx="62" cy="42" r="4" fill="#f43f5e" /><path d="M30 62 L40 56 L50 64 L60 56 L70 62" stroke="#f43f5e" strokeWidth="3.2" fill="none" /></svg>);
+    }
+    case 'boiled_one_milat_1040': {
+      const a = color === 'w' ? '#fb7185' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#190407" /><ellipse cx="50" cy="52" rx="22" ry="30" fill="#881337" stroke={a} strokeWidth="2.8" /><circle cx="42" cy="42" r="5" fill="#f8fafc" /><circle cx="58" cy="42" r="5" fill="#f8fafc" /><ellipse cx="50" cy="64" rx="8" ry="11" fill="#09090b" /></svg>);
+    }
+    case 'zeus_milat_thunder_1040': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0c1324" /><circle cx="50" cy="50" r="36" fill="none" stroke={a} strokeWidth="2.6" strokeDasharray="8 3" /><polygon points="56,12 34,52 50,52 40,88 70,44 52,44" fill={a} stroke="#f8fafc" strokeWidth="2" /></svg>);
+    }
+    case 'odin_milat_yggdrasil_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#f59e0b';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#071222" /><polygon points="50,14 64,46 50,86 36,46" fill="#0f172a" stroke={a} strokeWidth="2.8" /><circle cx="42" cy="44" r="4" fill="#38bdf8" /><rect x="55" y="40" width="8" height="7" fill="#f59e0b" /></svg>);
+    }
+    case 'thor_milat_mjolnir_1040': {
+      const a = color === 'w' ? '#60a5fa' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><rect x="24" y="22" width="52" height="30" rx="6" fill="#475569" stroke={a} strokeWidth="3" /><rect x="45" y="52" width="10" height="34" rx="3" fill="#92400e" stroke="#fde047" strokeWidth="2" /></svg>);
+    }
+    case 'ra_amun_milat_1040': {
+      const a = color === 'w' ? '#f59e0b' : '#fef08a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1b1204" /><circle cx="50" cy="34" r="18" fill={a} stroke="#fef08a" strokeWidth="2.4" /><path d="M18 68 Q50 86 82 68 L74 56 L26 56 Z" fill="#b45309" stroke="#fef08a" strokeWidth="2.4" /></svg>);
+    }
+    case 'anubis_scales_milat_1040': {
+      const a = color === 'w' ? '#fbbf24' : '#6366f1';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#0b081b" /><path d="M36 46 L32 14 L46 34 L54 34 L68 14 L64 46 Z" fill="#09090b" stroke={a} strokeWidth="2.6" /><circle cx="50" cy="60" r="18" fill="#1e1b4b" stroke="#fbbf24" strokeWidth="2.4" /><path d="M28 74 L72 74" stroke="#fbbf24" strokeWidth="3" /></svg>);
+    }
+    case 'brahma_cosmos_milat_1040': {
+      const a = color === 'w' ? '#fb923c' : '#fef08a';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0d04" /><circle cx="50" cy="48" r="24" fill="none" stroke={a} strokeWidth="2.8" /><ellipse cx="50" cy="68" rx="28" ry="12" fill="#f97316" opacity="0.65" stroke="#fef08a" strokeWidth="2" /><circle cx="50" cy="44" r="10" fill={a} /></svg>);
+    }
+    case 'vishnu_preserver_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#051322" /><circle cx="50" cy="50" r="30" fill="none" stroke="#fde047" strokeWidth="4" strokeDasharray="8 4" /><circle cx="50" cy="50" r="16" fill={a} stroke="#f8fafc" strokeWidth="2.4" /><circle cx="50" cy="50" r="5" fill="#09090b" /></svg>);
+    }
+    case 'wukong_victorious_milat_1040': {
+      const a = color === 'w' ? '#fde047' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1104" /><rect x="14" y="46" width="72" height="8" rx="4" fill={a} stroke="#ef4444" strokeWidth="2" /><circle cx="50" cy="48" r="18" fill="#7c2d12" stroke="#fde047" strokeWidth="2.6" /><path d="M34 32 Q50 24 66 32" stroke="#fde047" strokeWidth="4" fill="none" /></svg>);
+    }
+    case 'quetzalcoatl_solar_milat_1040': {
+      const a = color === 'w' ? '#2dd4bf' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#041917" /><circle cx="50" cy="50" r="28" fill="none" stroke={a} strokeWidth="6" strokeDasharray="10 4" /><circle cx="50" cy="50" r="14" fill="#fbbf24" stroke="#0f766e" strokeWidth="2.6" /></svg>);
+    }
+    case 'emperor_gold_milat_1040': {
+      const a = color === 'w' ? '#fbbf24' : '#f43f5e';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a1203" /><circle cx="50" cy="42" r="34" fill="none" stroke={a} strokeWidth="3.2" strokeDasharray="7 3" /><path d="M20 88 L34 34 L66 34 L80 88 Z" fill="#b45309" stroke={a} strokeWidth="2.6" /><polygon points="50,14 58,34 42,34" fill="#fef08a" /></svg>);
+    }
+    case 'alien_x_milat_forge_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#e2e8f0';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#02040d" /><circle cx="50" cy="48" r="26" fill="#09090b" stroke={a} strokeWidth="2.8" /><circle cx="38" cy="36" r="2" fill="#ffffff" /><circle cx="62" cy="34" r="2.2" fill="#38bdf8" /><circle cx="48" cy="60" r="2" fill="#c084fc" /><path d="M38 48 L47 48 M53 48 L62 48" stroke="#f8fafc" strokeWidth="2.6" /></svg>);
+    }
+    case 'primus_cybertron_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#fbbf24';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><polygon points="50,14 82,36 70,80 30,80 18,36" fill="#1e293b" stroke={a} strokeWidth="3" /><circle cx="50" cy="48" r="14" fill={a} stroke="#fbbf24" strokeWidth="2.6" /></svg>);
+    }
+    case 'simon_sttgl_milat_1040': {
+      const a = color === 'w' ? '#ef4444' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#09061a" /><polygon points="50,8 78,76 50,64 22,76" fill={a} stroke="#fde047" strokeWidth="2.4" /><path d="M22 46 L46 52 L50 46 L54 52 L78 46" stroke="#ef4444" strokeWidth="4" fill="none" /></svg>);
+    }
+    case 'anos_venuzdonoa_milat_1040': {
+      const a = color === 'w' ? '#c084fc' : '#ef4444';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#13051c" /><line x1="20" y1="82" x2="80" y2="18" stroke={a} strokeWidth="6" strokeLinecap="round" /><circle cx="50" cy="50" r="22" fill="none" stroke="#ef4444" strokeWidth="2.8" /><circle cx="50" cy="50" r="8" fill="#f8fafc" /></svg>);
+    }
+    case 'featherine_script_1040': {
+      const a = color === 'w' ? '#fb7185' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1a0612" /><path d="M24 38 A28 28 0 0 1 76 38" stroke="#fde047" strokeWidth="4" fill="none" /><rect x="30" y="34" width="40" height="44" rx="6" fill="#3b0764" stroke={a} strokeWidth="2.6" /><line x1="38" y1="48" x2="62" y2="48" stroke="#fde047" strokeWidth="3" /></svg>);
+    }
+    case 'reimu_milat_border_1040': {
+      const a = color === 'w' ? '#ef4444' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#1c0606" /><circle cx="50" cy="50" r="28" fill="#f8fafc" stroke={a} strokeWidth="3" /><path d="M50 22 A14 14 0 0 1 50 50 A14 14 0 0 0 50 78 A28 28 0 0 1 50 22 Z" fill="#ef4444" /></svg>);
+    }
+    case 'marisa_master_milat_1040': {
+      const a = color === 'w' ? '#fde047' : '#a855f7';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#14071e" /><polygon points="50,12 60,38 88,38 66,54 74,82 50,64 26,82 34,54 12,38 40,38" fill={a} stroke="#f8fafc" strokeWidth="2.2" /><circle cx="50" cy="50" r="9" fill="#09090b" /></svg>);
+    }
+    case 'sans_milat_judgment_1040': {
+      const a = color === 'w' ? '#38bdf8' : '#f8fafc';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#061224" /><circle cx="50" cy="48" r="26" fill="#f8fafc" stroke={a} strokeWidth="3" /><circle cx="40" cy="46" r="5" fill="#09090b" /><circle cx="60" cy="46" r="5" fill="#38bdf8" /><path d="M36 62 L64 62" stroke="#09090b" strokeWidth="3" /></svg>);
+    }
+    case 'asriel_hyperdeath_milat_1040': {
+      const a = color === 'w' ? '#e879f9' : '#fde047';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#160620" /><polygon points="20,24 44,50 20,76" fill="#38bdf8" opacity="0.7" /><polygon points="80,24 56,50 80,76" fill="#e879f9" opacity="0.7" /><circle cx="50" cy="50" r="18" fill="#f8fafc" stroke={a} strokeWidth="2.8" /><circle cx="50" cy="50" r="6" fill="#fde047" /></svg>);
+    }
+    case 'transcendent_emperor_1040': {
+      const a = color === 'w' ? '#fde047' : '#38bdf8';
+      return (<svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true"><rect width="100" height="100" fill="#050816" /><circle cx="50" cy="48" r="44" fill="none" stroke={a} strokeWidth="3.4" strokeDasharray="10 3" /><polygon points="50,2 60,24 84,22 66,40 76,64 50,50 24,64 34,40 16,22 40,24" fill="#fde047" opacity="0.5" /><path d="M16 96 L28 56 L72 56 L84 96 Z" fill="#0f172a" stroke="#38bdf8" strokeWidth="2.8" /><circle cx="50" cy="48" r="24" fill="#09090b" stroke={a} strokeWidth="2.8" /><text x="50" y="54" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="900">1040+</text></svg>);
+    }
 
     default: {
       const crest = color === 'w' ? '#38bdf8' : '#f43f5e';

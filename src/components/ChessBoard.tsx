@@ -43,6 +43,9 @@ interface ChessBoardProps {
   shakeLevel: 'none' | 'light' | 'heavy';
   flippedSquares: Set<Square>;
   vfxEvent: VfxEvent | null;
+  showThreatRadar?: boolean;
+  enemyAttackedSquares?: Set<Square>;
+  threatenedWhiteSquares?: Set<Square>;
   onSquareClick: (sq: Square) => void;
 }
 
@@ -63,6 +66,9 @@ export function ChessBoard({
   shakeLevel,
   flippedSquares,
   vfxEvent,
+  showThreatRadar = false,
+  enemyAttackedSquares,
+  threatenedWhiteSquares,
   onSquareClick,
 }: ChessBoardProps) {
   const [hoveredSquare, setHoveredSquare] = useState<Square | null>(null);
@@ -206,6 +212,17 @@ export function ChessBoard({
                   <span
                     className="pointer-events-none absolute inset-0 z-10 opacity-35"
                     style={{ backgroundColor: activeAbility.accentColor }}
+                  />
+                )}
+
+                {showThreatRadar && enemyAttackedSquares?.has(sq) && (
+                  <span className="pointer-events-none absolute inset-0 bg-rose-500/18 border border-rose-400/35 z-[5]" />
+                )}
+
+                {showThreatRadar && threatenedWhiteSquares?.has(sq) && (
+                  <span
+                    className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-rose-500 bg-rose-500/22 z-[11] animate-pulse"
+                    title="Tehdit altında!"
                   />
                 )}
 
@@ -425,6 +442,42 @@ export function ChessBoard({
                   <span
                     className="pointer-events-none absolute inset-0 z-0 bg-cyan-400/24 border border-yellow-200/95"
                     title={`Apex Kalkan Kubbesi (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe staz!)`}
+                  />
+                )}
+                {marker?.type === 'singularity_seal' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-purple-500/26 border border-purple-300/95"
+                    title={`Tekillik Mührü (${marker.turnsRemaining ?? 3} tur — rakip piyonu siler, diğerlerini tekillik kilidine alır!)`}
+                  />
+                )}
+                {marker?.type === 'sovereign_bastion' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-teal-400/24 border border-amber-200/95"
+                    title={`Egemen Hisar (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe donma!)`}
+                  />
+                )}
+                {marker?.type === 'eclipse_rune' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-rose-500/26 border border-amber-300/95"
+                    title={`Tutulma Rünü (${marker.turnsRemaining ?? 3} tur — rakip piyonu siler, diğerlerini tutulma kilidine alır!)`}
+                  />
+                )}
+                {marker?.type === 'astral_bulwark' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-emerald-400/24 border border-sky-200/95"
+                    title={`Astral Burç (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe staz!)`}
+                  />
+                )}
+                {marker?.type === 'horizon_rune' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-amber-400/24 border border-sky-300/95"
+                    title={`Ufuk Rünü (${marker.turnsRemaining ?? 4} tur — rakip piyonu siler, diğerlerini ufuk kilidine alır!)`}
+                  />
+                )}
+                {marker?.type === 'eternity_bastion' && (
+                  <span
+                    className="pointer-events-none absolute inset-0 z-0 bg-cyan-400/24 border border-yellow-300/95"
+                    title={`Ebedi Hisar (${marker.turnsRemaining ?? 4} tur — dostlara +2 CE, arınma ve +1 kalkan, rakibe staz!)`}
                   />
                 )}
 
@@ -865,6 +918,83 @@ export function ChessBoard({
                       <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#083344" fillOpacity="0.9" stroke="#22d3ee" strokeWidth="2.5" />
                       <polygon points="32,16 44,23 44,41 32,48 20,41 20,23" fill="none" stroke="#fde047" strokeWidth="2.2" />
                       <circle cx="32" cy="32" r="6" fill="#fef08a" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'singularity_seal' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Tekillik Mührü"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <circle cx="32" cy="32" r="25" fill="#1e1b4b" fillOpacity="0.94" stroke="#c084fc" strokeWidth="2.6" />
+                      <circle cx="32" cy="32" r="14" fill="#09090b" stroke="#fde047" strokeWidth="2.2" strokeDasharray="5 3" />
+                      <circle cx="32" cy="32" r="5" fill="#f43f5e" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'sovereign_bastion' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Egemen Hisar"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <polygon points="14,16 24,8 32,16 40,8 50,16 48,50 32,58 16,50" fill="#042f2e" fillOpacity="0.92" stroke="#2dd4bf" strokeWidth="2.4" />
+                      <polygon points="32,20 40,34 32,46 24,34" fill="#fde047" stroke="#0f766e" strokeWidth="1.8" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'eclipse_rune' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Tutulma Rünü"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <circle cx="32" cy="32" r="24" fill="#2a0a16" fillOpacity="0.94" stroke="#fb7185" strokeWidth="2.8" />
+                      <circle cx="36" cy="32" r="14" fill="#09090b" stroke="#fde047" strokeWidth="2" />
+                      <polygon points="32,10 36,20 32,18 28,20" fill="#fde047" />
+                      <polygon points="32,54 36,44 32,46 28,44" fill="#fde047" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'astral_bulwark' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Astral Burç"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <polygon points="32,6 54,18 54,44 32,58 10,44 10,18" fill="#052e16" fillOpacity="0.92" stroke="#4ade80" strokeWidth="2.6" />
+                      <circle cx="32" cy="32" r="12" fill="#0ea5e9" fillOpacity="0.4" stroke="#38bdf8" strokeWidth="2.2" />
+                      <circle cx="32" cy="32" r="4" fill="#fde047" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'horizon_rune' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Ufuk Rünü (1040+)"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <circle cx="32" cy="32" r="24" fill="#172554" fillOpacity="0.94" stroke="#fde047" strokeWidth="2.8" />
+                      <polygon points="32,12 38,26 52,32 38,38 32,52 26,38 12,32 26,26" fill="#38bdf8" stroke="#fde047" strokeWidth="1.6" />
+                    </svg>
+                  </div>
+                )}
+
+                {!piece && marker?.type === 'eternity_bastion' && (
+                  <div
+                    className="animate-marker-pulse pointer-events-none relative z-10 w-[80%] h-[80%] flex items-center justify-center"
+                    title="Ebedi Hisar (1040+)"
+                  >
+                    <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
+                      <polygon points="32,6 54,18 54,44 32,58 10,44 10,18" fill="#083344" fillOpacity="0.92" stroke="#22d3ee" strokeWidth="2.6" />
+                      <rect x="22" y="22" width="20" height="20" fill="#fde047" fillOpacity="0.32" stroke="#fde047" strokeWidth="2" />
+                      <circle cx="32" cy="32" r="4.5" fill="#fde047" />
                     </svg>
                   </div>
                 )}

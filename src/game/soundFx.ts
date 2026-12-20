@@ -794,7 +794,19 @@ class SoundEngine {
       type === 'infinity_nova_burst' ||
       type === 'apex_dome_pulse' ||
       type === 'eclipse_rift_wave' ||
-      type === 'transcend_warp_arc'
+      type === 'transcend_warp_arc' ||
+      type === 'singularity_nova_wave' ||
+      type === 'sovereign_bastion_pulse' ||
+      type === 'chrono_abyss_burst' ||
+      type === 'omega_horizon_flash' ||
+      type === 'omni_eclipse_wave' ||
+      type === 'astral_bulwark_dome' ||
+      type === 'reality_fracture_burst' ||
+      type === 'zenith_rift_flash' ||
+      type === 'celestial_horizon_wave' ||
+      type === 'eternity_bastion_dome' ||
+      type === 'chronos_fracture_burst' ||
+      type === 'transcendent_apex_flash'
     ) {
       const freqs =
         type === 'omniversal_ascension' ||
@@ -802,7 +814,10 @@ class SoundEngine {
         type === 'galaxia_vortex' ||
         type === 'imperial_star_nova' ||
         type === 'eternity_star_burst' ||
-        type === 'infinity_nova_burst'
+        type === 'infinity_nova_burst' ||
+        type === 'singularity_nova_wave' ||
+        type === 'omni_eclipse_wave' ||
+        type === 'celestial_horizon_wave'
           ? [293.7, 440, 587.3, 880]
           : type === 'astral_obelisk_pulse' ||
               type === 'chrono_nexus_wave' ||
@@ -814,7 +829,13 @@ class SoundEngine {
               type === 'omega_sanctuary_aura' ||
               type === 'phase_ascension_flash' ||
               type === 'apex_dome_pulse' ||
-              type === 'transcend_warp_arc'
+              type === 'transcend_warp_arc' ||
+              type === 'sovereign_bastion_pulse' ||
+              type === 'omega_horizon_flash' ||
+              type === 'astral_bulwark_dome' ||
+              type === 'zenith_rift_flash' ||
+              type === 'eternity_bastion_dome' ||
+              type === 'transcendent_apex_flash'
             ? [329.6, 493.9, 659.3, 987.7]
             : type === 'chain_lightning_arc'
               ? [523.3, 698.5, 1046.5]
@@ -823,7 +844,10 @@ class SoundEngine {
                   type === 'rift_cataclysm' ||
                   type === 'singularity_collapse' ||
                   type === 'oblivion_cascade_wave' ||
-                  type === 'eclipse_rift_wave'
+                  type === 'eclipse_rift_wave' ||
+                  type === 'chrono_abyss_burst' ||
+                  type === 'reality_fracture_burst' ||
+                  type === 'chronos_fracture_burst'
                 ? [110, 164.8, 220]
                 : type === 'hydra_maelstrom'
                   ? [92.5, 138.6, 185, 277.2]
@@ -846,7 +870,16 @@ class SoundEngine {
         type === 'phase_ascension_flash' ||
         type === 'infinity_nova_burst' ||
         type === 'apex_dome_pulse' ||
-        type === 'transcend_warp_arc';
+        type === 'transcend_warp_arc' ||
+        type === 'singularity_nova_wave' ||
+        type === 'sovereign_bastion_pulse' ||
+        type === 'omega_horizon_flash' ||
+        type === 'omni_eclipse_wave' ||
+        type === 'astral_bulwark_dome' ||
+        type === 'zenith_rift_flash' ||
+        type === 'celestial_horizon_wave' ||
+        type === 'eternity_bastion_dome' ||
+        type === 'transcendent_apex_flash';
       for (const freq of freqs) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -997,6 +1030,78 @@ class SoundEngine {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.38);
+  }
+
+  public playRelicProc() {
+    const ctx = this.getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+      gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.045);
+      osc.stop(now + idx * 0.045 + 0.17);
+    });
+  }
+
+  public playArenaEvent() {
+    const ctx = this.getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(220, now + 0.36);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.4);
+  }
+
+  public playMissionComplete() {
+    const ctx = this.getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [587.33, 739.99, 880, 1174.66].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+      gain.gain.setValueAtTime(0.18, now + idx * 0.065);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.065);
+      osc.stop(now + idx * 0.065 + 0.25);
+    });
+  }
+
+  public playAchievementUnlock() {
+    const ctx = this.getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [440, 554.37, 659.25, 880, 1108.73].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+      gain.gain.setValueAtTime(0.17, now + idx * 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.06);
+      osc.stop(now + idx * 0.06 + 0.33);
+    });
   }
 }
 

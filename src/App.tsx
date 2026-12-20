@@ -3,12 +3,15 @@ import type { Color, Square } from 'chess.js';
 import {
   ArrowUpDown,
   Clock,
+  FlaskConical,
   History,
   Palette,
   Pause,
+  Radar,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
+  Trophy,
   Undo2,
   Volume2,
   VolumeX,
@@ -21,6 +24,8 @@ import { ChessSetEditorModal } from './components/ChessSetEditorModal';
 import { ClassicChessPiece } from './components/ClassicChessPiece';
 import { DomainBackdropCanvas } from './components/DomainBackdropCanvas';
 import { GameOverModal, PauseModal, PromotionModal } from './components/GameModals';
+import { RelicIcon } from './components/RelicIcon';
+import { CareerModal, RelicDraftModal, RelicPickerModal } from './components/SystemsModals';
 import { TitleScreen } from './components/TitleScreen';
 import {
   ALL_SQUARES,
@@ -45,8 +50,41 @@ import {
   tickMarkersAndInfections,
   type SavedBoardLayout,
 } from './game/abilitiesEngine';
-import { ALL_BOTS, getBotById, pickBotDialogue } from './game/bots';
+import { ALL_BOTS, BOSS_BOTS, getBotById, pickBotDialogue } from './game/bots';
 import { BOARD_THEMES, CHARACTERS, LAYOUT_PRESETS } from './game/characters';
+import {
+  ELIXIR_BY_ID,
+  MAX_EQUIPPED_RELICS,
+  RELIC_BY_ID,
+  SHOP_ELIXIRS,
+  TOWER_STAGES,
+  applyArenaEvent,
+  applyElixirAction,
+  computeThreatMap,
+  createMatchMissions,
+  evaluateMissions,
+  getLevelFromXp,
+  getNextRelicSafeSquare,
+  isRelicUnlocked,
+  loadCareerProfile,
+  makeRelicResurrectPiece,
+  pickRandomArenaEvent,
+  pickRelicDraftOptions,
+  purchaseElixir,
+  purchaseShopRelic,
+  recordMatchOutcome,
+  saveCareerProfile,
+  type AchievementDef,
+  type ArenaEventId,
+  type CareerProfile,
+  type ElixirId,
+  type GameModeId,
+  type MatchMission,
+  type RelicDef,
+  type RelicId,
+} from './game/gameSystems';
+import { WAVE24_CHARACTER_IDS } from './game/wave24Data';
+const WAVE24_ID_SET = new Set<string>(WAVE24_CHARACTER_IDS);
 import { soundFx } from './game/soundFx';
 import { StockfishService } from './game/stockfishService';
 import type {
@@ -170,6 +208,36 @@ export default function App() {
   const [mobileHistoryOpen, setMobileHistoryOpen] = useState<boolean>(false);
   const [themeToast, setThemeToast] = useState<string | null>(null);
 
+  // Anime Satranç 2.0: Modes, Relics, Boss Rush Tower, Chaos Events, Missions & Career
+  const [gameMode, setGameMode] = useState<GameModeId>('classic');
+  const [equippedRelics, setEquippedRelics] = useState<RelicId[]>(['sun_core']);
+  const [isRelicPickerOpen, setIsRelicPickerOpen] = useState<boolean>(false);
+  const [isCareerOpen, setIsCareerOpen] = useState<boolean>(false);
+  const [careerInitialTab, setCareerInitialTab] = useState<'career' | 'shop'>('career');
+  const [career, setCareer] = useState<CareerProfile>(() => loadCareerProfile());
+  const [elixirsUsedThisMatch, setElixirsUsedThisMatch] = useState<ElixirId[]>([]);
+  const [bestSynergyThisMatch, setBestSynergyThisMatch] = useState<number>(0);
+  const [towerFloor, setTowerFloor] = useState<number | null>(null);
+  const [relicDraftOptions, setRelicDraftOptions] = useState<RelicDef[] | null>(null);
+  const [missions, setMissions] = useState<MatchMission[]>([]);
+  const [checksGivenCount, setChecksGivenCount] = useState<number>(0);
+  const [lastArenaEventId, setLastArenaEventId] = useState<ArenaEventId | null>(null);
+  const [systemBanner, setSystemBanner] = useState<{
+    title: string;
+    subtitle: string;
+    color: string;
+  } | null>(null);
+  const [crimsonBladeUsed, setCrimsonBladeUsed] = useState<boolean>(false);
+  const [phoenixAshUsed, setPhoenixAshUsed] = useState<boolean>(false);
+  const [runeShieldUsed, setRuneShieldUsed] = useState<boolean>(false);
+  const [showThreatRadar, setShowThreatRadar] = useState<boolean>(false);
+  const [lastMatchRewards, setLastMatchRewards] = useState<{
+    xpEarned: number;
+    goldEarned: number;
+    leveledUp: boolean;
+    newlyUnlocked: AchievementDef[];
+  } | null>(null);
+
   const [gameOverInfo, setGameOverInfo] = useState<{
     winner: 'w' | 'b' | 'draw';
     reason: string;
@@ -179,16 +247,42 @@ export default function App() {
   const stockfishRef = useRef<StockfishService | null>(null);
   const botTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const themeToastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const systemBannerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const outcomeRecordedRef = useRef<boolean>(false);
 
   const playerColor: Color = 'w';
   const botColor: Color = 'b';
+  const energyCap = equippedRelics.includes('cosmic_crown') ? 14 : 10;
+
+  const pushSystemBanner = useCallback((title: string, subtitle: string, color = '#f59e0b') => {
+    setSystemBanner({ title, subtitle, color });
+    if (systemBannerTimerRef.current) clearTimeout(systemBannerTimerRef.current);
+    systemBannerTimerRef.current = setTimeout(() => setSystemBanner(null), 2800);
+  }, []);
 
   const chessStatus = useMemo(() => {
     return getBoardGameStatus(board, turn, castlingMask);
   }, [board, turn, castlingMask]);
 
+  const threatMap = useMemo(() => {
+    if (!showThreatRadar || screenState !== 'PLAYING') {
+      return {
+        enemyAttackedSquares: new Set<Square>(),
+        threatenedWhiteSquares: new Set<Square>(),
+      };
+    }
+    return computeThreatMap(board, stunnedSquares);
+  }, [showThreatRadar, screenState, board, stunnedSquares]);
+
   const playerSynergy = useMemo(() => getActiveTeamSynergy(board, 'w'), [board]);
   const botSynergy = useMemo(() => getActiveTeamSynergy(board, 'b'), [board]);
+  const careerLvl = useMemo(() => getLevelFromXp(career.xp), [career.xp]);
+
+  useEffect(() => {
+    if (screenState === 'PLAYING' && playerSynergy) {
+      setBestSynergyThisMatch((prev) => Math.max(prev, playerSynergy.bonusCe));
+    }
+  }, [screenState, playerSynergy]);
 
   // Sync document.body.dataset.state
   useEffect(() => {
@@ -334,7 +428,19 @@ export default function App() {
         evt.vfxType === 'infinity_nova_burst' ||
         evt.vfxType === 'apex_dome_pulse' ||
         evt.vfxType === 'eclipse_rift_wave' ||
-        evt.vfxType === 'transcend_warp_arc'
+        evt.vfxType === 'transcend_warp_arc' ||
+        evt.vfxType === 'singularity_nova_wave' ||
+        evt.vfxType === 'sovereign_bastion_pulse' ||
+        evt.vfxType === 'chrono_abyss_burst' ||
+        evt.vfxType === 'omega_horizon_flash' ||
+        evt.vfxType === 'omni_eclipse_wave' ||
+        evt.vfxType === 'astral_bulwark_dome' ||
+        evt.vfxType === 'reality_fracture_burst' ||
+        evt.vfxType === 'zenith_rift_flash' ||
+        evt.vfxType === 'celestial_horizon_wave' ||
+        evt.vfxType === 'eternity_bastion_dome' ||
+        evt.vfxType === 'chronos_fracture_burst' ||
+        evt.vfxType === 'transcendent_apex_flash'
       ) {
         triggerShake('heavy');
       } else {
@@ -348,17 +454,62 @@ export default function App() {
   );
 
   const resetMatch = useCallback(
-    (layoutOverride?: SavedBoardLayout) => {
+    (
+      layoutOverride?: SavedBoardLayout,
+      botIdOverride?: BotId,
+      opts?: { modeOverride?: GameModeId; towerFloorOverride?: number | null; relicsOverride?: RelicId[] }
+    ) => {
       if (botTimerRef.current) clearTimeout(botTimerRef.current);
+      const targetMode = opts?.modeOverride ?? gameMode;
+      const targetRelics = opts?.relicsOverride ?? equippedRelics;
+      const nextFloor =
+        opts?.towerFloorOverride !== undefined
+          ? opts.towerFloorOverride
+          : targetMode === 'boss_rush'
+          ? 1
+          : null;
+      const stage = nextFloor ? TOWER_STAGES[nextFloor - 1] : null;
       const targetLayout = layoutOverride ?? savedLayout;
-      setBoard(cloneBoard(targetLayout.pieces));
+      const targetBotId = botIdOverride ?? stage?.botId ?? selectedBotId;
+      if (targetMode === 'boss_rush' && stage && !botIdOverride) {
+        setSelectedBotId(stage.botId);
+      }
+      const startEnergyCap = targetRelics.includes('cosmic_crown') ? 14 : 10;
+      const startBonus =
+        (targetRelics.includes('cosmic_crown') ? 2 : 0) +
+        (targetRelics.includes('tactical_compass') ? 1 : 0) +
+        (targetRelics.includes('storm_battery') ? 3 : 0) +
+        (stage?.bonusStartCe ?? 0);
+
+      const initialBoard = cloneBoard(targetLayout.pieces);
+      if (targetRelics.includes('celestial_anvil')) {
+        const wk = findRoyalKingSquare(initialBoard, 'w') ?? ('e1' as Square);
+        const wkFile = wk.charCodeAt(0);
+        const wkRank = Number(wk[1]);
+        const allyAnime = ALL_SQUARES.filter((sq) => {
+          const p = initialBoard[sq];
+          return p && p.color === 'w' && p.kind === 'anime';
+        }).sort((a, b) => {
+          const da = Math.abs(a.charCodeAt(0) - wkFile) + Math.abs(Number(a[1]) - wkRank);
+          const db = Math.abs(b.charCodeAt(0) - wkFile) + Math.abs(Number(b[1]) - wkRank);
+          return da - db;
+        });
+        for (const sq of allyAnime.slice(0, 2)) {
+          const p = initialBoard[sq];
+          if (p && p.kind === 'anime') {
+            initialBoard[sq] = { ...p, counterShields: Math.min(4, (p.counterShields ?? 0) + 1) };
+          }
+        }
+      }
+
+      setBoard(initialBoard);
       setTurn('w');
       setCastlingMask('KQkq');
       setSelectedSquare(null);
       setActiveAbility(null);
       setLastMove(null);
       setPendingPromotion(null);
-      setPlayerEnergy(5);
+      setPlayerEnergy(Math.min(startEnergyCap, 5 + startBonus));
       setBotEnergy(4);
       setCooldowns({});
       setActiveDomains([]);
@@ -380,10 +531,33 @@ export default function App() {
       setComboBanner(null);
       setUndoStack([]);
       setGameOverInfo(null);
-      setBotSpeech(pickBotDialogue(selectedBotId, 'greeting'));
+      setLastMatchRewards(null);
+      setRelicDraftOptions(null);
+      setTowerFloor(nextFloor);
+      setMissions(targetMode === 'quest_duel' ? createMatchMissions() : []);
+      setChecksGivenCount(0);
+      setLastArenaEventId(null);
+      setCrimsonBladeUsed(false);
+      setPhoenixAshUsed(false);
+      setRuneShieldUsed(false);
+      setElixirsUsedThisMatch([]);
+      setBestSynergyThisMatch(getActiveTeamSynergy(initialBoard, 'w')?.bonusCe ?? 0);
+      setShowThreatRadar(targetRelics.includes('tactical_compass'));
+      outcomeRecordedRef.current = false;
+      setBotSpeech(pickBotDialogue(targetBotId, 'greeting'));
       setScreenState('PLAYING');
+
+      if (targetMode === 'boss_rush' && stage) {
+        pushSystemBanner(stage.title, stage.subtitle, stage.accentColor);
+      } else if (targetMode === 'chaos_arena') {
+        pushSystemBanner('KAOS ARENASI', 'Her 3 hamlede canlı Arena Olayı devreye girer!', '#f43f5e');
+      } else if (targetMode === 'quest_duel') {
+        pushSystemBanner('GÖREVLİ DÜELLO', '3 canlı görevi tamamlayıp ekstra CE & altın kazan!', '#10b981');
+      } else {
+        setSystemBanner(null);
+      }
     },
-    [savedLayout, selectedBotId]
+    [savedLayout, selectedBotId, gameMode, equippedRelics, pushSystemBanner]
   );
 
   const toggleMute = () => {
@@ -498,6 +672,39 @@ export default function App() {
         setTimeStopMovesRemaining(0);
         setInfiniteVoidTurnsRemaining(0);
         triggerBotDialogue(winner === 'b' ? 'win' : 'lose');
+        if (!outcomeRecordedRef.current) {
+          outcomeRecordedRef.current = true;
+          const completedMissions = missions.filter((m) => m.completed);
+          const usedWave24Char = Object.values(targetBoard).some(
+            (p) => p?.kind === 'anime' && p.color === 'w' && WAVE24_ID_SET.has(p.characterId)
+          );
+          const reward = recordMatchOutcome(career, {
+            winner,
+            mode: gameMode,
+            towerFloor: towerFloor ?? 0,
+            botElo: activeBot.elo,
+            abilitiesUsed: abilitiesUsedCount,
+            enemiesDefeated: enemiesDefeatedCount,
+            maxCombo,
+            equippedRelicCount: equippedRelics.length,
+            missionsCompleted: completedMissions.length,
+            missionBonusGold: completedMissions.reduce((acc, m) => acc + m.rewardGold, 0),
+            elixirsUsedInMatch: elixirsUsedThisMatch.length,
+            bestSynergyInMatch: bestSynergyThisMatch,
+            usedWave24Char,
+          });
+          setCareer(reward.nextProfile);
+          saveCareerProfile(reward.nextProfile);
+          setLastMatchRewards({
+            xpEarned: reward.xpEarned,
+            goldEarned: reward.goldEarned,
+            leveledUp: reward.leveledUp,
+            newlyUnlocked: reward.newlyUnlocked,
+          });
+          if (reward.newlyUnlocked.length > 0) {
+            soundFx.playAchievementUnlock();
+          }
+        }
         setTimeout(() => {
           setGameOverInfo({
             winner,
@@ -515,6 +722,36 @@ export default function App() {
       if (probeStatus.isDraw || probeStatus.isStalemate) {
         setTimeStopMovesRemaining(0);
         setInfiniteVoidTurnsRemaining(0);
+        if (!outcomeRecordedRef.current) {
+          outcomeRecordedRef.current = true;
+          const completedMissions = missions.filter((m) => m.completed);
+          const usedWave24Char = Object.values(targetBoard).some(
+            (p) => p?.kind === 'anime' && p.color === 'w' && WAVE24_ID_SET.has(p.characterId)
+          );
+          const reward = recordMatchOutcome(career, {
+            winner: 'draw',
+            mode: gameMode,
+            towerFloor: towerFloor ?? 0,
+            botElo: activeBot.elo,
+            abilitiesUsed: abilitiesUsedCount,
+            enemiesDefeated: enemiesDefeatedCount,
+            maxCombo,
+            equippedRelicCount: equippedRelics.length,
+            missionsCompleted: completedMissions.length,
+            missionBonusGold: completedMissions.reduce((acc, m) => acc + m.rewardGold, 0),
+            elixirsUsedInMatch: elixirsUsedThisMatch.length,
+            bestSynergyInMatch: bestSynergyThisMatch,
+            usedWave24Char,
+          });
+          setCareer(reward.nextProfile);
+          saveCareerProfile(reward.nextProfile);
+          setLastMatchRewards({
+            xpEarned: reward.xpEarned,
+            goldEarned: reward.goldEarned,
+            leveledUp: reward.leveledUp,
+            newlyUnlocked: reward.newlyUnlocked,
+          });
+        }
         setGameOverInfo({
           winner: 'draw',
           reason: probeStatus.isStalemate
@@ -527,7 +764,22 @@ export default function App() {
       }
       return false;
     },
-    [triggerVfx, triggerBotDialogue, activeBot.name, activeBot.elo]
+    [
+      triggerVfx,
+      triggerBotDialogue,
+      activeBot.name,
+      activeBot.elo,
+      missions,
+      career,
+      gameMode,
+      towerFloor,
+      abilitiesUsedCount,
+      enemiesDefeatedCount,
+      maxCombo,
+      equippedRelics.length,
+      elixirsUsedThisMatch.length,
+      bestSynergyThisMatch,
+    ]
   );
 
   const tickCooldowns = (prev: Record<string, number>): Record<string, number> => {
@@ -603,21 +855,118 @@ export default function App() {
 
       const kills = capturedList?.length ?? 0;
       const comboBonusCe =
-        powerMode === 'balanced' && kills >= 4
+        (powerMode === 'balanced' && kills >= 4
           ? 2
           : powerMode === 'balanced' && kills >= 2
           ? 1
-          : 0;
+          : 0) + (kills >= 2 && equippedRelics.includes('shadow_bell') ? 2 : 0);
 
-      setBoard(nextBoard);
+      // Relic passives on every player action
+      const playerTurnNumber = Math.floor(moveLog.length / 2) + 1;
+      const hasSunCore = equippedRelics.includes('sun_core');
+      const hasFateDice = equippedRelics.includes('fate_dice') && playerTurnNumber % 4 === 0;
+      const hasIronSeal = equippedRelics.includes('iron_seal') && playerTurnNumber <= 5;
+      const hasVampire = equippedRelics.includes('vampire_chalice') && kills > 0;
+      const hasInfinityMirror = equippedRelics.includes('infinity_mirror') && playerTurnNumber % 3 === 0;
+      const hasTemporalCatalyst = equippedRelics.includes('temporal_catalyst') && playerTurnNumber % 5 === 0;
+      const relicBonusCe =
+        (hasSunCore ? 1 : 0) +
+        (hasIronSeal ? 1 : 0) +
+        (hasVampire ? 1 : 0) +
+        (hasFateDice ? 2 : 0) +
+        (hasInfinityMirror ? 1 : 0) +
+        (hasTemporalCatalyst ? 2 : 0);
+
+      // Chaos Arena dynamic event every 3 player moves
+      let workingBoard = nextBoard;
+      let workingStunned = finalStunned;
+      let workingMarkers = nextMarkers ?? markers;
+      let eventEnergyDelta = 0;
+      let eventResetCd = false;
+
+      if (gameMode === 'chaos_arena' && playerTurnNumber % 3 === 0) {
+        const picked = pickRandomArenaEvent(lastArenaEventId);
+        const evRes = applyArenaEvent(
+          picked.id,
+          workingBoard,
+          workingStunned,
+          workingMarkers,
+          capturedByBlack
+        );
+        workingBoard = evRes.nextBoard;
+        workingStunned = evRes.nextStunned;
+        workingMarkers = evRes.nextMarkers;
+        eventEnergyDelta = evRes.playerEnergyDelta;
+        eventResetCd = evRes.resetCooldowns;
+        if (evRes.botEnergyDelta !== 0) {
+          setBotEnergy((e) => Math.max(0, Math.min(10, e + evRes.botEnergyDelta)));
+        }
+        if (evRes.resurrectedFromBlackCapIndex !== null) {
+          const revIdx = evRes.resurrectedFromBlackCapIndex;
+          setCapturedByBlack((prev) => prev.filter((_, idx) => idx !== revIdx));
+        }
+        setLastArenaEventId(picked.id);
+        soundFx.playArenaEvent();
+        pushSystemBanner(`⚡ ${picked.name.toUpperCase()}`, evRes.bannerText, picked.accentColor);
+      } else if (hasTemporalCatalyst) {
+        soundFx.playRelicProc();
+        pushSystemBanner('⏳ ZAMAN KATALİZÖRÜ', '+2 CE enerji yüklendi!', '#a855f7');
+      } else if (hasFateDice) {
+        soundFx.playRelicProc();
+        pushSystemBanner('🎲 KADER ZARI', '+2 CE ve 1 bekleme süresi sıfırlandı!', '#c084fc');
+      } else if (hasInfinityMirror) {
+        soundFx.playRelicProc();
+        pushSystemBanner('🪞 SONSUZLUK AYNASI', '+1 CE ve en uzun bekleme -1 tur kısaldı!', '#38bdf8');
+      }
+
+      // Live Quest Duel mission evaluation
+      let missionBonusCe = 0;
+      const nextAbilitiesCount = abilitiesUsedCount + (logEntry.isAbility ? 1 : 0);
+      const nextKillsTotal = enemiesDefeatedCount + kills;
+      const nextMaxCombo = Math.max(maxCombo, kills);
+      const nextChecksCount =
+        checksGivenCount + (getBoardGameStatus(workingBoard, 'b', nextCastlingMask).inCheck ? 1 : 0);
+      if (getBoardGameStatus(workingBoard, 'b', nextCastlingMask).inCheck) {
+        setChecksGivenCount(nextChecksCount);
+      }
+      if (gameMode === 'quest_duel' && missions.length > 0) {
+        const evalRes = evaluateMissions(missions, {
+          abilitiesUsed: nextAbilitiesCount,
+          enemiesDefeated: nextKillsTotal,
+          maxCombo: nextMaxCombo,
+          playerMoves: playerTurnNumber,
+          checksGiven: nextChecksCount,
+        });
+        if (evalRes.newlyCompleted.length > 0) {
+          missionBonusCe = evalRes.newlyCompleted.reduce((acc, m) => acc + m.rewardCe, 0);
+          soundFx.playMissionComplete();
+          const first = evalRes.newlyCompleted[0];
+          pushSystemBanner(
+            `🏆 GÖREV TAMAMLANDI!`,
+            `${first.label} (+${first.rewardCe} CE · +${first.rewardGold} Altın)`,
+            '#10b981'
+          );
+        }
+        setMissions(evalRes.nextMissions);
+      }
+
+      setBoard(workingBoard);
       setTurn(resolvedTurn);
       setCastlingMask(nextCastlingMask);
-      if (nextMarkers) setMarkers(nextMarkers);
+      if (nextMarkers || gameMode === 'chaos_arena') setMarkers(workingMarkers);
       setTimeStopMovesRemaining(remainingTimeStop);
       setInfiniteVoidTurnsRemaining(remainingVoid);
-      setPlayerEnergy((e) => Math.max(0, Math.min(10, e + energyDelta + comboBonusCe)));
+      setPlayerEnergy((e) =>
+        Math.max(
+          0,
+          Math.min(
+            energyCap,
+            e + energyDelta + comboBonusCe + relicBonusCe + eventEnergyDelta + missionBonusCe
+          )
+        )
+      );
       setActiveDomains(finalDomains);
-      setStunnedSquares(finalStunned);
+      setStunnedSquares(workingStunned);
       setSelectedSquare(null);
       setActiveAbility(null);
       if (moveHighlight) setLastMove(moveHighlight);
@@ -635,16 +984,56 @@ export default function App() {
       setMoveLog((prev) => [...prev, logEntry]);
 
       setCooldowns((prev) => {
+        if (eventResetCd) return {};
         const ticked = consumeFreeze && freezeActive ? { ...prev } : tickCooldowns(prev);
+        if (hasFateDice) {
+          const keys = Object.keys(ticked);
+          if (keys.length > 0) delete ticked[keys[0]];
+        }
+        if (hasInfinityMirror) {
+          let maxKey: string | null = null;
+          let maxVal = 0;
+          for (const [k, v] of Object.entries(ticked)) {
+            if (v > maxVal) {
+              maxVal = v;
+              maxKey = k;
+            }
+          }
+          if (maxKey) {
+            if (maxVal <= 1) delete ticked[maxKey];
+            else ticked[maxKey] = maxVal - 1;
+          }
+        }
         if (newCooldown && newCooldown.turns > 0) {
-          ticked[newCooldown.key] = newCooldown.turns;
+          const reduced = equippedRelics.includes('hourglass')
+            ? Math.max(1, newCooldown.turns - 1)
+            : newCooldown.turns;
+          ticked[newCooldown.key] = reduced;
         }
         return ticked;
       });
 
-      checkAndTriggerGameOver(nextBoard, resolvedTurn, nextCastlingMask, 'w', usedDio);
+      checkAndTriggerGameOver(workingBoard, resolvedTurn, nextCastlingMask, 'w', usedDio);
     },
-    [timeStopMovesRemaining, infiniteVoidTurnsRemaining, powerMode, checkAndTriggerGameOver]
+    [
+      timeStopMovesRemaining,
+      infiniteVoidTurnsRemaining,
+      powerMode,
+      checkAndTriggerGameOver,
+      equippedRelics,
+      moveLog.length,
+      gameMode,
+      lastArenaEventId,
+      markers,
+      capturedByBlack,
+      pushSystemBanner,
+      abilitiesUsedCount,
+      enemiesDefeatedCount,
+      maxCombo,
+      checksGivenCount,
+      missions,
+      energyCap,
+    ]
   );
 
   // Execute a normal chess / anime movement by player
@@ -722,11 +1111,16 @@ export default function App() {
         ]);
       }
 
-      const playerSynergyBonus = getActiveTeamSynergy(markerTick.nextBoard, 'w')?.bonusCe ?? 0;
+      const activeSyn = getActiveTeamSynergy(markerTick.nextBoard, 'w');
+      const playerSynergyBonus =
+        (activeSyn?.bonusCe ?? 0) +
+        (activeSyn && equippedRelics.includes('lightning_crown') ? 1 : 0) +
+        (activeSyn && equippedRelics.includes('sovereign_crest') ? 2 : 0);
       const energyGain =
         (capturedList.length > 0 || moveRes.isCheck ? 2 : 1) +
         markerTick.beaconEnergyBonus +
-        playerSynergyBonus;
+        playerSynergyBonus +
+        (equippedRelics.includes('thunder_boots') ? 1 : 0);
 
       if (moveRes.isCheck) {
         triggerBotDialogue('playerCheck');
@@ -780,6 +1174,7 @@ export default function App() {
       moveLog.length,
       timeStopMovesRemaining,
       infiniteVoidTurnsRemaining,
+      equippedRelics,
       commitPlayerAction,
     ]
   );
@@ -863,7 +1258,13 @@ export default function App() {
         triggerBotDialogue('abilityHit');
       }
 
-      const cost = powerMode === 'unlimited' ? 0 : ability.cost;
+      const useFreeBlade = equippedRelics.includes('crimson_blade') && !crimsonBladeUsed;
+      if (useFreeBlade) {
+        setCrimsonBladeUsed(true);
+        soundFx.playRelicProc();
+        pushSystemBanner('⚔️ KIZIL KILIÇ', 'İlk özel gücün 0 CE (ücretsiz) harcadı!', '#ef4444');
+      }
+      const cost = powerMode === 'unlimited' || useFreeBlade ? 0 : ability.cost;
       const capturedList = sim.capturedPieces.map((c) => c.piece);
       for (const v of markerTick.victims) {
         if (v.piece.color === 'b') capturedList.push(v.piece);
@@ -877,6 +1278,26 @@ export default function App() {
             : 0
           : 0;
       const cooldownPenalty = piece.cooldownPenalty ?? 0;
+
+      // Arcane Orb relic: every 2nd ability freezes 1 random enemy piece
+      let extraArcaneStun: StunnedSquare[] = [];
+      if (equippedRelics.includes('arcane_orb') && (abilitiesUsedCount + 1) % 2 === 0) {
+        const enemies = ALL_SQUARES.filter((sq) => {
+          const ep = markerTick.nextBoard[sq];
+          return ep && ep.color === 'b' && !(ep.kind === 'chess' && ep.type === 'k');
+        });
+        if (enemies.length > 0) {
+          const picked = enemies[Math.floor(Math.random() * enemies.length)];
+          extraArcaneStun = [{ square: picked, turnsRemaining: 2, reason: 'time_stop' }];
+          soundFx.playRelicProc();
+          pushSystemBanner('🔮 BÜYÜCÜ KÜRESİ', `${picked.toUpperCase()} rakip taşı donduruldu!`, '#818cf8');
+        }
+      }
+
+      const voidGrimoireRefund =
+        equippedRelics.includes('void_grimoire') && capturedList.length > 0 ? 1 : 0;
+      const abilitySovereignCe =
+        equippedRelics.includes('sovereign_crest') && getActiveTeamSynergy(markerTick.nextBoard, 'w') ? 2 : 0;
 
       commitPlayerAction({
         nextBoard: markerTick.nextBoard,
@@ -892,9 +1313,9 @@ export default function App() {
           abilityName:
             comboRefund > 0 ? `${ability.name} (+${comboRefund} Kombo CE)` : ability.name,
         },
-        energyDelta: -cost + markerTick.beaconEnergyBonus + comboRefund,
+        energyDelta: -cost + markerTick.beaconEnergyBonus + comboRefund + voidGrimoireRefund + abilitySovereignCe,
         nextDomains: mergedDomains,
-        nextStunned: mergedStunned,
+        nextStunned: [...mergedStunned, ...extraArcaneStun],
         newCooldown: { key: `${charId}_${ability.id}`, turns: ability.cooldownTurns + cooldownPenalty },
         consumeFreeze: !isSelfFreezeCast && (timeStopMovesRemaining > 0 || infiniteVoidTurnsRemaining > 0),
         newTimeStopMoves: sim.grantsTimeStopMoves,
@@ -917,6 +1338,10 @@ export default function App() {
       triggerBotDialogue,
       powerMode,
       moveLog.length,
+      equippedRelics,
+      crimsonBladeUsed,
+      abilitiesUsedCount,
+      pushSystemBanner,
       commitPlayerAction,
     ]
   );
@@ -1464,22 +1889,62 @@ export default function App() {
           }));
         }
 
-        setBoard(markerTick.nextBoard);
+        // Phoenix Ash relic: resurrect the first captured anime piece next to the king!
+        const finalBotBoard = markerTick.nextBoard;
+        const survivingCaps: BoardPiece[] = [...capList];
+        if (equippedRelics.includes('phoenix_ash') && !phoenixAshUsed) {
+          const rev = makeRelicResurrectPiece(survivingCaps);
+          const safeSq = getNextRelicSafeSquare(finalBotBoard, 'w');
+          if (rev && safeSq) {
+            finalBotBoard[safeSq] = rev.piece;
+            survivingCaps.splice(rev.index, 1);
+            setPhoenixAshUsed(true);
+            soundFx.playRelicProc();
+            pushSystemBanner(
+              '🔥 ANKA KÜLÜ',
+              `${getPieceDisplayName(rev.piece)} ${safeSq.toUpperCase()} karesine dirildi!`,
+              '#f97316'
+            );
+          }
+        }
+
+        // Rune Shield relic: grant +3 CE and reset 1 cooldown when enemy gives check!
+        if (botMove.isCheck && equippedRelics.includes('rune_shield') && !runeShieldUsed) {
+          setRuneShieldUsed(true);
+          setPlayerEnergy((e) => Math.min(energyCap, e + 3));
+          setCooldowns((prev) => {
+            const next = { ...prev };
+            const firstKey = Object.keys(next)[0];
+            if (firstKey) delete next[firstKey];
+            return next;
+          });
+          soundFx.playRelicProc();
+          pushSystemBanner('🛡️ RÜN KALKANI', 'Şah tehdidine karşı +3 CE ve 1 bekleme sıfırlandı!', '#2dd4bf');
+        }
+
+        setBoard(finalBotBoard);
         setTurn('w');
         if (botMove.grantsExtraMoves && botMove.grantsExtraMoves > 0) {
           setTimeStopMovesRemaining((prev) => Math.max(prev, 1 + botMove.grantsExtraMoves!));
         }
         setCastlingMask(botMove.nextCastlingMask);
         setMarkers(markerTick.nextMarkers);
-        const botSynergyBonus = getActiveTeamSynergy(markerTick.nextBoard, 'b')?.bonusCe ?? 0;
+        const botSynergyBonus = getActiveTeamSynergy(finalBotBoard, 'b')?.bonusCe ?? 0;
+        const botRelicPenalty = equippedRelics.includes('dark_goblet') ? -1 : 0;
         setBotEnergy((e) =>
-          Math.min(10, e + (capList.length > 0 ? 2 : 1) + markerTick.beaconEnergyBonus + botSynergyBonus)
+          Math.max(
+            0,
+            Math.min(
+              10,
+              e + (survivingCaps.length > 0 ? 2 : 1) + markerTick.beaconEnergyBonus + botSynergyBonus + botRelicPenalty
+            )
+          )
         );
         setActiveDomains(tick.nextDomains);
         setStunnedSquares(nextBotStunned);
         setLastMove({ from: fromSq, to: toSq });
-        if (capList.length > 0) {
-          setCapturedByBlack((prev) => [...prev, ...capList]);
+        if (survivingCaps.length > 0) {
+          setCapturedByBlack((prev) => [...prev, ...survivingCaps]);
         }
         if (botMove.defenderCapturedPieces.length > 0 || whiteCapsFromTick.length > 0) {
           setCapturedByWhite((prev) => [
@@ -1543,6 +2008,11 @@ export default function App() {
     triggerVfx,
     triggerBotDialogue,
     checkAndTriggerGameOver,
+    equippedRelics,
+    phoenixAshUsed,
+    runeShieldUsed,
+    energyCap,
+    pushSystemBanner,
   ]);
 
   const handleSaveLayout = (nextLayout: SavedBoardLayout) => {
@@ -1586,12 +2056,127 @@ export default function App() {
     setBoard(cloneBoard(nextLayout.pieces));
   };
 
+  const handleQuickClash = () => {
+    const randomBot = BOSS_BOTS[Math.floor(Math.random() * BOSS_BOTS.length)] ?? ALL_BOTS[0];
+    const recentPresets = LAYOUT_PRESETS.slice(-24);
+    const pool = recentPresets.length > 0 ? recentPresets : LAYOUT_PRESETS;
+    const preset = pool[Math.floor(Math.random() * pool.length)];
+    const themeKeys = Object.keys(BOARD_THEMES) as Array<keyof typeof BOARD_THEMES>;
+    const themeId = themeKeys[Math.floor(Math.random() * themeKeys.length)] ?? preset.boardThemeId;
+    const nextLayout: SavedBoardLayout = {
+      name: preset.name,
+      boardThemeId: themeId,
+      pieces: cloneBoard(preset.pieces),
+    };
+    setSelectedBotId(randomBot.id);
+    setSavedLayout(nextLayout);
+    saveBoardLayout(nextLayout);
+    resetMatch(nextLayout, randomBot.id);
+  };
+
   const arenaTheme = BOARD_THEMES[savedLayout.boardThemeId] || BOARD_THEMES.obsidian;
   const evalPercent = useMemo(() => {
     if (evalCp === null) return 50;
     const clamped = Math.max(-800, Math.min(800, evalCp));
     return Math.round(50 + (clamped / 800) * 45);
   }, [evalCp]);
+
+  const handleToggleRelic = (id: RelicId) => {
+    if (!isRelicUnlocked(id, career.unlockedRelics)) return;
+    setEquippedRelics((prev) => {
+      if (prev.includes(id)) return prev.filter((r) => r !== id);
+      if (prev.length >= MAX_EQUIPPED_RELICS) return prev;
+      return [...prev, id];
+    });
+  };
+
+  const handleBuyRelic = (relicId: RelicId) => {
+    const res = purchaseShopRelic(career, relicId);
+    if (!res.ok) return;
+    setCareer(res.nextProfile);
+    saveCareerProfile(res.nextProfile);
+    soundFx.playRelicProc();
+    if (res.newlyUnlocked.length > 0) soundFx.playAchievementUnlock();
+  };
+
+  const handleBuyElixir = (elixirId: ElixirId) => {
+    const res = purchaseElixir(career, elixirId);
+    if (!res.ok) return;
+    setCareer(res.nextProfile);
+    saveCareerProfile(res.nextProfile);
+    soundFx.playRelicProc();
+    if (res.newlyUnlocked.length > 0) soundFx.playAchievementUnlock();
+  };
+
+  const handleUseElixir = (elixirId: ElixirId) => {
+    if (screenState !== 'PLAYING' || turn !== 'w' || isBotThinking || gameOverInfo) return;
+    const stock = career.elixirs[elixirId] ?? 0;
+    if (stock <= 0 || elixirsUsedThisMatch.includes(elixirId)) return;
+
+    const applied = applyElixirAction(
+      elixirId,
+      board,
+      stunnedSquares,
+      playerEnergy,
+      energyCap,
+      cooldowns
+    );
+    setBoard(applied.nextBoard);
+    setStunnedSquares(applied.nextStunned);
+    setPlayerEnergy(applied.nextPlayerEnergy);
+    setCooldowns(applied.nextCooldowns);
+    setElixirsUsedThisMatch((prev) => [...prev, elixirId]);
+
+    const nextCareer: CareerProfile = {
+      ...career,
+      elixirs: {
+        ...career.elixirs,
+        [elixirId]: Math.max(0, stock - 1),
+      },
+      elixirsUsedTotal: career.elixirsUsedTotal + 1,
+    };
+    setCareer(nextCareer);
+    saveCareerProfile(nextCareer);
+    soundFx.playRelicProc();
+    const def = ELIXIR_BY_ID[elixirId];
+    pushSystemBanner(`🧪 ${def.name.toUpperCase()}`, applied.bannerText, def.color);
+  };
+
+  const handleOpenNextTowerDraft = () => {
+    const opts = pickRelicDraftOptions(equippedRelics, 3, Math.random, career.unlockedRelics);
+    setRelicDraftOptions(opts);
+  };
+
+  const handlePickTowerRelic = (relicId: RelicId) => {
+    const nextRelics = equippedRelics.includes(relicId)
+      ? equippedRelics
+      : [...equippedRelics, relicId];
+    setEquippedRelics(nextRelics);
+    setRelicDraftOptions(null);
+    const nextFloor = Math.min(TOWER_STAGES.length, (towerFloor ?? 1) + 1);
+    const nextStage = TOWER_STAGES[nextFloor - 1];
+    if (nextStage) {
+      setSelectedBotId(nextStage.botId);
+      resetMatch(undefined, nextStage.botId, {
+        modeOverride: 'boss_rush',
+        towerFloorOverride: nextFloor,
+        relicsOverride: nextRelics,
+      });
+    }
+  };
+
+  const handleSkipTowerRelic = () => {
+    setRelicDraftOptions(null);
+    const nextFloor = Math.min(TOWER_STAGES.length, (towerFloor ?? 1) + 1);
+    const nextStage = TOWER_STAGES[nextFloor - 1];
+    if (nextStage) {
+      setSelectedBotId(nextStage.botId);
+      resetMatch(undefined, nextStage.botId, {
+        modeOverride: 'boss_rush',
+        towerFloorOverride: nextFloor,
+      });
+    }
+  };
 
   if (screenState === 'TITLE') {
     return (
@@ -1601,8 +2186,25 @@ export default function App() {
           powerMode={powerMode}
           botPowersEnabled={botPowersEnabled}
           activeLayoutName={savedLayout.name}
+          gameMode={gameMode}
+          equippedRelics={equippedRelics}
+          careerLevel={careerLvl.level}
+          careerGold={career.gold}
+          unlockedAchievementsCount={career.unlockedAchievements.length}
+          onSelectMode={(m) => {
+            setGameMode(m);
+            if (m === 'boss_rush') {
+              setSelectedBotId(TOWER_STAGES[0].botId);
+            }
+          }}
+          onOpenRelics={() => setIsRelicPickerOpen(true)}
+          onOpenCareer={() => {
+            setCareerInitialTab('career');
+            setIsCareerOpen(true);
+          }}
           onSelectPreset={handleSelectPreset}
           onRandomizeSquad={handleRandomizeSquad}
+          onQuickClash={handleQuickClash}
           onSelectBot={setSelectedBotId}
           onChangePowerMode={setPowerMode}
           onToggleBotPowers={setBotPowersEnabled}
@@ -1614,6 +2216,26 @@ export default function App() {
           initialLayout={savedLayout}
           onSave={handleSaveLayout}
           onClose={() => setIsEditorOpen(false)}
+        />
+        <RelicPickerModal
+          isOpen={isRelicPickerOpen}
+          equipped={equippedRelics}
+          unlockedShopRelics={career.unlockedRelics}
+          onToggleRelic={handleToggleRelic}
+          onOpenShop={() => {
+            setIsRelicPickerOpen(false);
+            setCareerInitialTab('shop');
+            setIsCareerOpen(true);
+          }}
+          onClose={() => setIsRelicPickerOpen(false)}
+        />
+        <CareerModal
+          isOpen={isCareerOpen}
+          profile={career}
+          initialTab={careerInitialTab}
+          onBuyRelic={handleBuyRelic}
+          onBuyElixir={handleBuyElixir}
+          onClose={() => setIsCareerOpen(false)}
         />
       </>
     );
@@ -1661,8 +2283,28 @@ export default function App() {
 
           <div className="inline-flex items-center gap-1 rounded-md bg-[#161c2c] border border-white/10 px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-mono-num font-bold text-amber-300 whitespace-nowrap">
             <Zap className="w-3.5 h-3.5 text-amber-400" />
-            <span>{powerMode === 'unlimited' ? '∞ CE' : `${playerEnergy}/10`}</span>
+            <span>{powerMode === 'unlimited' ? '∞ CE' : `${playerEnergy}/${energyCap}`}</span>
           </div>
+
+          {towerFloor !== null && (
+            <div
+              data-testid="tower-floor-pill"
+              className="hidden sm:inline-flex items-center gap-1 rounded-md bg-purple-500/20 border border-purple-400/50 px-2 py-1 text-[11px] font-mono-num font-bold text-purple-200 whitespace-nowrap"
+            >
+              <Trophy className="w-3 h-3" />
+              <span>KAT {towerFloor}/{TOWER_STAGES.length}</span>
+            </div>
+          )}
+
+          {gameMode === 'chaos_arena' && (
+            <div
+              data-testid="chaos-countdown-pill"
+              className="hidden sm:inline-flex items-center gap-1 rounded-md bg-rose-500/20 border border-rose-400/50 px-2 py-1 text-[11px] font-mono-num font-bold text-rose-200 whitespace-nowrap"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Olay: {3 - ((Math.floor(moveLog.length / 2)) % 3)} tur</span>
+            </div>
+          )}
 
           <div
             data-testid="match-stat-pill"
@@ -1677,6 +2319,21 @@ export default function App() {
 
         {/* Compact Arena Actions */}
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            data-testid="threat-radar-toggle"
+            onClick={() => setShowThreatRadar((v) => !v)}
+            title="Tehdit Haritası (Rakip Saldırı Kareleri)"
+            aria-label="Tehdit Haritasını Aç veya Kapat"
+            className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-colors ${
+              showThreatRadar
+                ? 'border-rose-400 bg-rose-500/25 text-rose-200'
+                : 'border-white/15 bg-[#161c2c] text-slate-200 hover:bg-white/10'
+            }`}
+          >
+            <Radar className="w-4 h-4" />
+          </button>
+
           <button
             type="button"
             onClick={() => setIsEditorOpen(true)}
@@ -1756,6 +2413,19 @@ export default function App() {
           className="fixed top-14 left-1/2 -translate-x-1/2 z-40 rounded-lg border border-amber-400/50 bg-[#121623]/95 px-3.5 py-1.5 text-xs font-semibold text-amber-200 shadow-lg pointer-events-none"
         >
           Tema: {themeToast}
+        </div>
+      )}
+
+      {systemBanner && (
+        <div
+          data-testid="system-banner"
+          className="fixed top-14 left-1/2 -translate-x-1/2 z-40 rounded-xl border bg-[#101524]/95 px-4 py-2 shadow-2xl pointer-events-none text-center max-w-[92vw]"
+          style={{ borderColor: `${systemBanner.color}99` }}
+        >
+          <div className="text-xs font-display font-extrabold tracking-wide" style={{ color: systemBanner.color }}>
+            {systemBanner.title}
+          </div>
+          <div className="text-[11px] text-slate-200">{systemBanner.subtitle}</div>
         </div>
       )}
 
@@ -1844,6 +2514,9 @@ export default function App() {
             shakeLevel={shakeLevel}
             flippedSquares={flippedSquares}
             vfxEvent={vfxEvent}
+            showThreatRadar={showThreatRadar}
+            enemyAttackedSquares={threatMap.enemyAttackedSquares}
+            threatenedWhiteSquares={threatMap.threatenedWhiteSquares}
             onSquareClick={handleSquareClick}
           />
 
@@ -1897,6 +2570,8 @@ export default function App() {
             activeAbility={activeAbility}
             playerColor={playerColor}
             playerEnergy={playerEnergy}
+            energyCap={energyCap}
+            freeAbilityReady={equippedRelics.includes('crimson_blade') && !crimsonBladeUsed}
             powerMode={powerMode}
             cooldowns={cooldowns}
             markers={markers}
@@ -1954,6 +2629,116 @@ export default function App() {
             </div>
           </div>
 
+          {/* Tactical Elixirs Quick-Use Bar */}
+          <div data-testid="active-elixirs-panel">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">
+              <FlaskConical className="w-3.5 h-3.5" />
+              <span>Savaş İksirleri</span>
+            </h3>
+            <div className="grid grid-cols-3 gap-1.5">
+              {SHOP_ELIXIRS.map((elx) => {
+                const stock = career.elixirs[elx.id] ?? 0;
+                const used = elixirsUsedThisMatch.includes(elx.id);
+                const ready = stock > 0 && !used && turn === 'w' && !isBotThinking && !gameOverInfo;
+                return (
+                  <button
+                    key={elx.id}
+                    type="button"
+                    data-testid={`use-elixir-${elx.id}`}
+                    title={`${elx.name}: ${elx.shortDesc}`}
+                    disabled={!ready}
+                    onClick={() => handleUseElixir(elx.id)}
+                    className={`rounded-lg border px-2 py-1.5 text-left transition-all ${
+                      ready
+                        ? 'bg-[#172033] hover:bg-[#1f2b44] cursor-pointer'
+                        : 'border-white/5 bg-[#121622] opacity-50 cursor-not-allowed'
+                    }`}
+                    style={ready ? { borderColor: `${elx.color}88` } : undefined}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[10px] font-mono-num font-bold" style={{ color: elx.color }}>
+                        {elx.badge}
+                      </span>
+                      <span className="text-[10px] font-mono-num text-slate-300">
+                        {used ? 'OK' : `×${stock}`}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Equipped Relics Bar */}
+          {equippedRelics.length > 0 && (
+            <div data-testid="active-relics-panel">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Aktif Yadigârlar ({equippedRelics.length})
+              </h3>
+              <div className="space-y-1">
+                {equippedRelics.map((id) => {
+                  const r = RELIC_BY_ID[id];
+                  if (!r) return null;
+                  return (
+                    <div
+                      key={id}
+                      className="flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11px]"
+                      style={{ borderColor: `${r.color}55`, backgroundColor: `${r.color}14` }}
+                    >
+                      <RelicIcon iconKey={r.iconKey} className="w-3.5 h-3.5 shrink-0" style={{ color: r.color }} />
+                      <div className="min-w-0">
+                        <div className="font-bold text-white leading-tight truncate">{r.name}</div>
+                        <div className="text-[10px] text-slate-300 truncate">{r.shortDesc}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Live Missions Tracker (Quest Duel Mode) */}
+          {gameMode === 'quest_duel' && missions.length > 0 && (
+            <div data-testid="active-missions-panel">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">
+                Canlı Görevler
+              </h3>
+              <div className="space-y-1.5">
+                {missions.map((m) => {
+                  const pct = Math.min(100, Math.round((m.progress / m.target) * 100));
+                  return (
+                    <div
+                      key={m.id}
+                      className={`rounded-lg border px-2.5 py-1.5 text-[11px] ${
+                        m.completed
+                          ? 'border-emerald-400/60 bg-emerald-950/40'
+                          : 'border-white/10 bg-[#171c2b]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={m.completed ? 'font-bold text-emerald-300 line-through' : 'font-semibold text-white'}>
+                          {m.label}
+                        </span>
+                        <span className="font-mono-num text-[10px] text-amber-300 shrink-0">
+                          {m.completed ? 'TAMAM!' : `${m.progress}/${m.target}`}
+                        </span>
+                      </div>
+                      <div className="mt-1 h-1 w-full rounded-full bg-slate-900/80 overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all"
+                          style={{
+                            width: `${pct}%`,
+                            backgroundColor: m.completed ? '#10b981' : '#f59e0b',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Active Domains List */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
@@ -1977,10 +2762,35 @@ export default function App() {
                       color: '#f8fafc',
                     }}
                   >
-                    <span className="font-bold" style={{ color: playerSynergy.color }}>
-                      TAKIM SİNERJİSİ
-                    </span>{' '}
-                    · {playerSynergy.label} ({playerSynergy.count} taş · {playerSynergy.bonusText})
+                    <div className="flex items-center justify-between gap-2">
+                      <span>
+                        <span className="font-bold" style={{ color: playerSynergy.color }}>
+                          TAKIM SİNERJİSİ
+                        </span>{' '}
+                        · {playerSynergy.label} ({playerSynergy.count} taş · {playerSynergy.bonusText})
+                      </span>
+                    </div>
+                    {playerSynergy.nextThreshold && playerSynergy.nextBonusCe && (
+                      <div className="mt-1.5">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-900/75">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${Math.min(100, Math.round((playerSynergy.count / playerSynergy.nextThreshold) * 100))}%`,
+                              backgroundColor: playerSynergy.color,
+                            }}
+                          />
+                        </div>
+                        <div className="mt-0.5 text-[10px] text-slate-300/90">
+                          Sonraki seviye: {playerSynergy.count}/{playerSynergy.nextThreshold} taş (+{playerSynergy.nextBonusCe} CE/tur)
+                        </div>
+                      </div>
+                    )}
+                    {!playerSynergy.nextThreshold && (
+                      <div className="mt-0.5 text-[10px] font-semibold text-amber-300">
+                        MAKSİMUM SİNERJİ SEVİYESİ ({playerSynergy.bonusText})
+                      </div>
+                    )}
                   </div>
                 )}
                 {botSynergy && (
@@ -2168,6 +2978,36 @@ export default function App() {
                     APEX KUBBESİ · {markers.filter((m) => m.type === 'apex_dome').length} aktif kubbe (+2 CE, arınma, kalkan &amp; staz)
                   </div>
                 )}
+                {markers.filter((m) => m.type === 'singularity_seal').length > 0 && (
+                  <div className="rounded-lg border border-purple-300/70 bg-purple-950/45 px-3 py-2 text-xs text-purple-100">
+                    TEKİLLİK MÜHRÜ · {markers.filter((m) => m.type === 'singularity_seal').length} aktif mühür (piyonu siler, rakibi kilitler)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'sovereign_bastion').length > 0 && (
+                  <div className="rounded-lg border border-teal-300/70 bg-teal-950/45 px-3 py-2 text-xs text-teal-100">
+                    EGEMEN HİSAR · {markers.filter((m) => m.type === 'sovereign_bastion').length} aktif hisar (+2 CE, arınma, kalkan &amp; donma)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'eclipse_rune').length > 0 && (
+                  <div className="rounded-lg border border-rose-300/70 bg-rose-950/45 px-3 py-2 text-xs text-rose-100">
+                    TUTULMA RÜNÜ · {markers.filter((m) => m.type === 'eclipse_rune').length} aktif rün (piyonu siler, rakibi kilitler)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'astral_bulwark').length > 0 && (
+                  <div className="rounded-lg border border-emerald-300/70 bg-emerald-950/45 px-3 py-2 text-xs text-emerald-100">
+                    ASTRAL BURÇ · {markers.filter((m) => m.type === 'astral_bulwark').length} aktif burç (+2 CE, arınma, kalkan &amp; staz)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'horizon_rune').length > 0 && (
+                  <div className="rounded-lg border border-amber-300/70 bg-amber-950/45 px-3 py-2 text-xs text-amber-100">
+                    UFUK RÜNÜ (1040+) · {markers.filter((m) => m.type === 'horizon_rune').length} aktif rün (piyonu siler, rakibi kilitler)
+                  </div>
+                )}
+                {markers.filter((m) => m.type === 'eternity_bastion').length > 0 && (
+                  <div className="rounded-lg border border-cyan-300/70 bg-cyan-950/45 px-3 py-2 text-xs text-cyan-100">
+                    EBEDİ HİSAR (1040+) · {markers.filter((m) => m.type === 'eternity_bastion').length} aktif hisar (+2 CE, arınma, kalkan &amp; staz)
+                  </div>
+                )}
                 {activeDomains
                   .filter((dom) => dom.type !== 'infinite_void')
                   .map((dom) => (
@@ -2259,7 +3099,7 @@ export default function App() {
         />
       )}
 
-      {screenState === 'GAME_OVER' && gameOverInfo && (
+      {screenState === 'GAME_OVER' && gameOverInfo && !relicDraftOptions && (
         <GameOverModal
           winner={gameOverInfo.winner}
           reason={gameOverInfo.reason}
@@ -2273,8 +3113,24 @@ export default function App() {
           botNormalAvatarVariant={activeBot.normalAvatarVariant}
           botElo={activeBot.elo}
           botQuote={botSpeech}
+          xpEarned={lastMatchRewards?.xpEarned}
+          goldEarned={lastMatchRewards?.goldEarned}
+          leveledUp={lastMatchRewards?.leveledUp}
+          newAchievements={lastMatchRewards?.newlyUnlocked}
+          towerFloor={towerFloor}
+          towerTotalFloors={TOWER_STAGES.length}
+          onNextTowerFloor={handleOpenNextTowerDraft}
           onRestart={() => resetMatch()}
           onGoTitle={() => setScreenState('TITLE')}
+        />
+      )}
+
+      {relicDraftOptions && (
+        <RelicDraftModal
+          floorTitle={`Kat ${towerFloor ?? 1} Tamamlandı · Sıradaki Kat: ${(towerFloor ?? 1) + 1}/${TOWER_STAGES.length}`}
+          options={relicDraftOptions}
+          onSelect={handlePickTowerRelic}
+          onSkip={handleSkipTowerRelic}
         />
       )}
     </div>

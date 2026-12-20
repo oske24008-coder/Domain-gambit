@@ -23,12 +23,18 @@ import { WAVE18_CHARACTER_IDS } from '../game/wave18Data';
 import { WAVE19_CHARACTER_IDS } from '../game/wave19Data';
 import { WAVE20_CHARACTER_IDS } from '../game/wave20Data';
 import { WAVE21_CHARACTER_IDS } from '../game/wave21Data';
+import { WAVE22_CHARACTER_IDS } from '../game/wave22Data';
+import { WAVE23_CHARACTER_IDS } from '../game/wave23Data';
+import { WAVE24_CHARACTER_IDS } from '../game/wave24Data';
 const WAVE16_CHARACTER_ID_SET = new Set<string>(WAVE16_CHARACTER_IDS);
 const WAVE17_CHARACTER_ID_SET = new Set<string>(WAVE17_CHARACTER_IDS);
 const WAVE18_CHARACTER_ID_SET = new Set<string>(WAVE18_CHARACTER_IDS);
 const WAVE19_CHARACTER_ID_SET = new Set<string>(WAVE19_CHARACTER_IDS);
 const WAVE20_CHARACTER_ID_SET = new Set<string>(WAVE20_CHARACTER_IDS);
 const WAVE21_CHARACTER_ID_SET = new Set<string>(WAVE21_CHARACTER_IDS);
+const WAVE22_CHARACTER_ID_SET = new Set<string>(WAVE22_CHARACTER_IDS);
+const WAVE23_CHARACTER_ID_SET = new Set<string>(WAVE23_CHARACTER_IDS);
+const WAVE24_CHARACTER_ID_SET = new Set<string>(WAVE24_CHARACTER_IDS);
 import type { BoardPlacementMap, BoardPiece, BoardThemeId, CharacterId } from '../game/types';
 import { CharacterAvatar } from './CharacterAvatar';
 import { ClassicChessPiece } from './ClassicChessPiece';
@@ -66,7 +72,7 @@ export function ChessSetEditorModal({
   const [draftThemeId, setDraftThemeId] = useState<BoardThemeId>(initialLayout.boardThemeId);
   const [activeTab, setActiveTab] = useState<'w' | 'b' | 'presets'>('w');
   const [categoryFilter, setCategoryFilter] = useState<
-    'all' | 'wave21_860' | 'infinity_tier' | 'wave20_800' | 'omega_legends' | 'wave19_740' | 'myth_gods_apex' | 'wave18_680' | 'analog_cosmic' | 'wave17_620' | 'warhammer_scifi' | 'wave16_560' | 'scp_korku' | 'wave15_500' | 'mitoloji' | 'doom' | 'dc_cosmic' | 'gods_tier' | 'hollow_knight' | 'movie' | 'game' | 'myth_horror' | 'original' | 'anime_marvel' | 'beast' | 'survival'
+    'all' | 'wave24_1040' | 'milestone_1000' | 'wave23_980' | 'ascendant_tier' | 'wave22_920' | 'singularity_tier' | 'wave21_860' | 'infinity_tier' | 'wave20_800' | 'omega_legends' | 'wave19_740' | 'myth_gods_apex' | 'wave18_680' | 'analog_cosmic' | 'wave17_620' | 'warhammer_scifi' | 'wave16_560' | 'scp_korku' | 'wave15_500' | 'mitoloji' | 'doom' | 'dc_cosmic' | 'gods_tier' | 'hollow_knight' | 'movie' | 'game' | 'myth_horror' | 'original' | 'anime_marvel' | 'beast' | 'survival'
   >('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleLimit, setVisibleLimit] = useState(120);
@@ -503,6 +509,12 @@ export function ChessSetEditorModal({
                     {(
                       [
                         { id: 'all', label: 'Tümü' },
+                        { id: 'wave24_1040', label: '1040+ Milat' },
+                        { id: 'milestone_1000', label: '1000+ Efsane' },
+                        { id: 'wave23_980', label: '980+ Sonsuzluk' },
+                        { id: 'ascendant_tier', label: '980 Zirve' },
+                        { id: 'wave22_920', label: '920+ Tekillik' },
+                        { id: 'singularity_tier', label: '920 Zirve' },
                         { id: 'wave21_860', label: '860+ Sonsuzluk' },
                         { id: 'infinity_tier', label: '860 Zirve' },
                         { id: 'wave20_800', label: '800+ Ebediyet' },
@@ -552,6 +564,35 @@ export function ChessSetEditorModal({
                       const s = char.series.toLowerCase();
                       const isMythHorror =
                         s.includes('mitoloji') || s.includes('korku') || s.includes('çizgi film');
+                      if (categoryFilter === 'wave24_1040' && !WAVE24_CHARACTER_ID_SET.has(char.id)) return false;
+                      if (
+                        categoryFilter === 'milestone_1000' &&
+                        !WAVE24_CHARACTER_ID_SET.has(char.id) &&
+                        !WAVE23_CHARACTER_ID_SET.has(char.id) &&
+                        !s.includes('1040+')
+                      ) {
+                        return false;
+                      }
+                      if (categoryFilter === 'wave23_980' && !WAVE23_CHARACTER_ID_SET.has(char.id)) return false;
+                      if (
+                        categoryFilter === 'ascendant_tier' &&
+                        !char.name.includes('980') &&
+                        !char.name.includes('920') &&
+                        !char.name.includes('Sovereign') &&
+                        !s.includes('980+')
+                      ) {
+                        return false;
+                      }
+                      if (categoryFilter === 'wave22_920' && !WAVE22_CHARACTER_ID_SET.has(char.id)) return false;
+                      if (
+                        categoryFilter === 'singularity_tier' &&
+                        !char.name.includes('920') &&
+                        !char.name.includes('860') &&
+                        !char.name.includes('Sovereign') &&
+                        !s.includes('920+')
+                      ) {
+                        return false;
+                      }
                       if (categoryFilter === 'wave21_860' && !WAVE21_CHARACTER_ID_SET.has(char.id)) return false;
                       if (
                         categoryFilter === 'infinity_tier' &&
